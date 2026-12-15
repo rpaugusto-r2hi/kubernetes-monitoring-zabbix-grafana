@@ -84,6 +84,15 @@ Consolidated platform health and infrastructure capacity risk across multiple en
 - [Monitoring Strategy](docs/monitoring-strategy.md)
 - [Troubleshooting](docs/troubleshooting.md)
 
+## Roadmap
+
+The project follows a continuous improvement strategy,
+expanding infrastructure monitoring, operational
+visibility and Kubernetes monitoring capabilities.
+
+See the [Project Roadmap](ROADMAP.md) for planned
+features and future releases.
+
 ## Project Status
 
 Public reference implementation under development.
