@@ -1,0 +1,22 @@
+{
+  "summary": {
+    "total": 3,
+    "active": 3,
+    "terminating": 0,
+    "unknown": 0
+  },
+  "namespaces": [
+    {
+      "name": "demo-app",
+      "status": 1
+    },
+    {
+      "name": "kube-system",
+      "status": 1
+    },
+    {
+      "name": "monitoring",
+      "status": 1
+    }
+  ]
+}

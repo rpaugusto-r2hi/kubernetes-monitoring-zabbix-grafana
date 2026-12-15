@@ -1,0 +1,2296 @@
+{
+  "apiVersion": "dashboard.grafana.app/v2",
+  "kind": "Dashboard",
+  "metadata": {
+    "name": "rpqt9lp",
+    "namespace": "default",
+    "uid": "d9817f47-0a42-4055-82c3-c8eb65378cc5",
+    "resourceVersion": "1797295972856015",
+    "generation": 4,
+    "creationTimestamp": "2026-12-15T00:51:38Z",
+    "labels": {
+      "grafana.app/deprecatedInternalID": "2437063445921792"
+    },
+    "annotations": {
+      "grafana.app/createdBy": "user:der8ldg4ck1dsd",
+      "grafana.app/saved-from-ui": "Grafana v13.3.0 (6f8ce3c693)",
+      "grafana.app/updatedBy": "user:der8ldg4ck1dsd",
+      "grafana.app/updatedTimestamp": "2026-12-15T00:52:52Z"
+    }
+  },
+  "spec": {
+    "annotations": [
+      {
+        "kind": "AnnotationQuery",
+        "spec": {
+          "query": {
+            "kind": "DataQuery",
+            "group": "grafana",
+            "version": "v0",
+            "datasource": {
+              "name": "-- Grafana --"
+            },
+            "spec": {}
+          },
+          "enable": true,
+          "hide": true,
+          "iconColor": "rgba(0, 211, 255, 1)",
+          "name": "Annotations & Alerts",
+          "builtIn": true
+        }
+      }
+    ],
+    "cursorSync": "Off",
+    "description": "Provides operational visibility into Kubernetes infrastructure health across production and homologation environments.\nMonitors Control Plane and Worker nodes, infrastructure connectivity, Linux resource utilization, essential Kubernetes components, etcd member health and API Server certificate expiration.\nSupports proactive risk identification and infrastructure troubleshooting.",
+    "editable": true,
+    "elements": {
+      "panel-1": {
+        "kind": "Panel",
+        "spec": {
+          "id": 1,
+          "title": "",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "text",
+            "version": "13.3.0",
+            "spec": {
+              "options": {
+                "code": {
+                  "language": "plaintext",
+                  "showLineNumbers": false,
+                  "showMiniMap": false
+                },
+                "content": "<div style=\"\nbackground: linear-gradient(\n90deg,\n#111827 0%,\n#1e293b 35%,\n#164e63 70%,\n#0e7490 100%\n);\nborder-radius: 8px;\npadding: 10px 20px;\ndisplay: flex;\nalign-items: center;\nfont-family: 'Segoe UI', Roboto, sans-serif;\nbox-shadow: 0 0 10px rgba(0,0,0,0.15);\nmin-height: 76px;\n\">\n\n<div style=\"\ndisplay: flex;\nflex-direction: column;\njustify-content: center;\nalign-items: flex-start;\ntext-align: left;\n\">\n\n<div style=\"\ncolor: #f1f5f9;\nfont-size: 32px;\nfont-weight: 500;\nline-height: 1.1;\nletter-spacing: 0.5px;\nmargin: 0 0 6px 0;\n\">\n\n<h2 style=\"\ncolor: #f1f5f9;\nfont-size: 30px;\nfont-weight: 500;\nletter-spacing: 0.5px;\nmargin: 0 0 6px 0;\n\">\n${customer} ${__dashboard}\n</h2>\n\n</div>\n\n<div style=\"\ncolor: #cbd5e1;\nfont-size: 14px;\nfont-weight: 400;\nline-height: 1.2;\nletter-spacing: 0.25px;\n\">\nInfrastructure Health & Availability\n</div>\n\n</div>\n\n<div style=\"\nwidth: 190px;\nmin-width: 190px;\nmargin-left: auto;\ndisplay: flex;\nalign-items: center;\njustify-content: flex-end;\npadding-right: 10px;\n\">\n<img\nsrc=\"https://raw.githubusercontent.com/kubernetes/kubernetes/master/logo/logo.svg\"\nalt=\"Kubernetes\"\ntitle=\"Kubernetes\"\nstyle=\"\nwidth: 170px;\nheight: 48px;\nobject-fit: contain;\ndisplay: block;\n\"\n>\n</div>\n\n</div>",
+                "mode": "html"
+              },
+              "fieldConfig": {
+                "defaults": {},
+                "overrides": []
+              }
+            }
+          },
+          "transparent": true
+        }
+      },
+      "panel-5": {
+        "kind": "Panel",
+        "spec": {
+          "id": 5,
+          "title": "",
+          "description": "Provides a consolidated view of Kubernetes API Server certificate expiration across Control Plane nodes.\nDisplays remaining validity in days and highlights certificates approaching renewal thresholds or expiration.\n\nScope: Certificate expiration monitoring. Certificate trust chain validation is not included.",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "adyf7oz4cqvwgd"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Alias",
+                              "defaultParams": [
+                                "/(.*)/",
+                                "$1"
+                              ],
+                              "name": "replaceAlias",
+                              "params": [
+                                {
+                                  "name": "regexp",
+                                  "type": "string"
+                                },
+                                {
+                                  "name": "newAlias",
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "/^([^:]+):.*$/",
+                              "CONTROL-PLANE|CERTIFICATE|$1"
+                            ],
+                            "text": "replaceAlias(/(.*)/, $1)"
+                          }
+                        ],
+                        "group": {
+                          "filter": "/^$environment\\/CONTROL-PLANE$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "Kubernetes: API Server certificate expiration"
+                        },
+                        "itemTag": {
+                          "filter": "component: kubernetes"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 13,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "Control Plane Certificate",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [
+                {
+                  "kind": "Transformation",
+                  "group": "reduce",
+                  "spec": {
+                    "options": {
+                      "reducers": [
+                        "lastNotNull"
+                      ]
+                    }
+                  }
+                }
+              ],
+              "queryOptions": {
+                "timeFrom": "26h",
+                "interval": "1h",
+                "hideTimeOverride": true
+              }
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "marcusolsson-dynamictext-panel",
+            "version": "6.3.1",
+            "spec": {
+              "options": {
+                "afterRender": "\n(() => {\n\n    const root = context.element;\n\n    if (!root) return;\n\n    const grid = root.querySelector('[data-ref=\"certificates\"]');\n    const summary = root.querySelector('[data-ref=\"health-summary\"]');\n    const pager = root.querySelector('[data-ref=\"pager\"]');\n\n    if (!grid || !summary || !pager) return;\n\n    // ==================================================\n    // CONFIGURATION\n    // ==================================================\n\n    const PAGE_SIZE = 3;\n    const WARNING_DAYS = 30;\n    const CRITICAL_DAYS = 7;\n    const DAY_SECONDS = 86400;\n\n    const now = Math.floor(Date.now() / 1000);\n\n    const certificates = new Map();\n\n    const colors = {\n        valid: \"rgb(34,197,94)\",\n        warning: \"rgb(234,179,8)\",\n        critical: \"rgb(239,68,68)\",\n        expired: \"rgb(239,68,68)\",\n        unknown: \"rgb(148,163,184)\"\n    };\n\n    const backgrounds = {\n        valid: \"rgba(34,197,94,.09)\",\n        warning: \"rgba(234,179,8,.09)\",\n        critical: \"rgba(239,68,68,.09)\",\n        expired: \"rgba(239,68,68,.09)\",\n        unknown: \"rgba(148,163,184,.09)\"\n    };\n\n    const priority = {\n        expired: 0,\n        critical: 1,\n        warning: 2,\n        unknown: 3,\n        valid: 4\n    };\n\n    // ==================================================\n    // UTILITIES\n    // ==================================================\n\n    const escape = value =>\n        String(value ?? \"\").replace(/[&<>\"']/g, char => ({\n            \"&\": \"&amp;\",\n            \"<\": \"&lt;\",\n            \">\": \"&gt;\",\n            '\"': \"&quot;\",\n            \"'\": \"&#39;\"\n        })[char]);\n\n    function normalize(value) {\n\n        if (\n            value === null ||\n            value === undefined ||\n            typeof value === \"boolean\" ||\n            String(value).trim() === \"\"\n        ) return null;\n\n        const number = Number(value);\n\n        if (!Number.isInteger(number) || number <= 0) {\n            return null;\n        }\n\n        return Number.isFinite(\n            new Date(number * 1000).getTime()\n        ) ? number : null;\n    }\n\n    function fieldValue(field, index) {\n\n        if (!field?.values) return null;\n\n        return typeof field.values.get === \"function\"\n            ? field.values.get(index)\n            : field.values[index];\n    }\n\n    // ==================================================\n    // DATA COLLECTION\n    // ==================================================\n\n    function addMetric(alias, value) {\n\n        const parts = String(alias ?? \"\")\n            .replace(/\\\\\\|/g, \"|\")\n            .split(\"|\");\n\n        if (parts.length !== 3) return;\n\n        const role = parts[0].trim().toUpperCase();\n        const metric = parts[1].trim().toUpperCase();\n        const hostname = parts[2].trim();\n\n        if (role !== \"CONTROL-PLANE\") return;\n        if (metric !== \"CERTIFICATE\") return;\n        if (!hostname) return;\n\n        certificates.set(hostname, {\n            hostname,\n            expiration: normalize(value)\n        });\n    }\n\n    const frames = context.panel?.data?.series ?? [];\n\n    frames.forEach(frame => {\n\n        const fields = frame.fields ?? [];\n\n        const aliasField = fields.find(\n            field => field.name === \"Field\"\n        );\n\n        const valueField = fields.find(\n            field => /^Last(?:\\s*\\*)?$/i.test(field.name)\n        );\n\n        if (!aliasField || !valueField) return;\n\n        const length =\n            frame.length ??\n            aliasField.values?.length ??\n            0;\n\n        for (let i = 0; i < length; i++) {\n\n            addMetric(\n                fieldValue(aliasField, i),\n                fieldValue(valueField, i)\n            );\n        }\n    });\n\n    function readRows(input) {\n\n        if (Array.isArray(input)) {\n            input.forEach(readRows);\n            return;\n        }\n\n        if (!input || typeof input !== \"object\") {\n            return;\n        }\n\n        if (\"Field\" in input) {\n\n            addMetric(\n                input.Field,\n                input[\"Last *\"] ?? input.Last\n            );\n        }\n    }\n\n    if (certificates.size === 0) {\n        readRows(context.data);\n    }\n\n    // ==================================================\n    // CERTIFICATE CLASSIFICATION\n    // ==================================================\n\n    function getStatus(expiration) {\n\n        if (expiration === null) {\n\n            return {\n                status: \"unknown\",\n                label: \"UNKNOWN\",\n                days: null\n            };\n        }\n\n        const remaining = expiration - now;\n\n        const days = Math.floor(\n            remaining / DAY_SECONDS\n        );\n\n        if (remaining <= 0) {\n\n            return {\n                status: \"expired\",\n                label: \"EXPIRED\",\n                days\n            };\n        }\n\n        if (remaining < CRITICAL_DAYS * DAY_SECONDS) {\n\n            return {\n                status: \"critical\",\n                label: \"CRITICAL\",\n                days\n            };\n        }\n\n        if (remaining < WARNING_DAYS * DAY_SECONDS) {\n\n            return {\n                status: \"warning\",\n                label: \"EXPIRING\",\n                days\n            };\n        }\n\n        return {\n            status: \"valid\",\n            label: \"VALID\",\n            days\n        };\n    }\n\n    function formatDate(timestamp) {\n\n        if (timestamp === null) return \"—\";\n\n        return new Intl.DateTimeFormat(\"en-GB\", {\n            day: \"2-digit\",\n            month: \"short\",\n            year: \"numeric\",\n            timeZone: \"UTC\"\n        }).format(new Date(timestamp * 1000));\n    }\n\n    const inventory = Array.from(certificates.values())\n        .map(certificate => ({\n            ...certificate,\n            ...getStatus(certificate.expiration)\n        }))\n        .sort((a, b) =>\n            priority[a.status] - priority[b.status] ||\n            (a.expiration ?? Infinity) -\n            (b.expiration ?? Infinity) ||\n            a.hostname.localeCompare(b.hostname)\n        );\n\n    const total = inventory.length;\n\n    const valid = inventory.filter(\n        item => item.status === \"valid\"\n    ).length;\n\n    const warning = inventory.filter(\n        item => item.status === \"warning\"\n    ).length;\n\n    const critical = inventory.filter(\n        item =>\n            item.status === \"critical\" ||\n            item.status === \"expired\"\n    ).length;\n\n    const unknown = inventory.filter(\n        item => item.status === \"unknown\"\n    ).length;\n\n    // ==================================================\n    // HEADER SUMMARY\n    // ==================================================\n\n    const groupStatus = critical > 0\n        ? \"critical\"\n        : warning > 0\n            ? \"warning\"\n            : unknown > 0 || total === 0\n                ? \"unknown\"\n                : \"valid\";\n\n    summary.style.color = colors[groupStatus];\n\n    summary.textContent = total\n        ? `${valid} / ${total} Valid`\n        : \"Unknown\";\n\n    summary.title =\n        `Total: ${total} | Valid: ${valid} | Expiring: ${warning} | Critical: ${critical} | Unknown: ${unknown}`;\n\n    // ==================================================\n    // CARD RENDERING\n    // ==================================================\n\n    const certificateIcon = `<svg class=\"mr-node-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z\"/><path d=\"m9 12 2 2 4-4\"/></svg>`;\n\n    function renderCertificate(item) {\n\n        const color = colors[item.status];\n        const background = backgrounds[item.status];\n\n        const days = item.days === null\n            ? \"—\"\n            : item.days;\n\n        const date = formatDate(item.expiration);\n\n        return `<div class=\"mr-node\" data-hostname=\"${escape(item.hostname)}\" data-role=\"CONTROL-PLANE\" style=\"border-left-color:${color}\"><div class=\"mr-node-header\">${certificateIcon}<span class=\"mr-node-name\">${escape(item.hostname)}</span></div><div class=\"mr-certificate-value\"><span class=\"mr-certificate-days\" style=\"color:${color}\">${days}</span><span class=\"mr-certificate-label\">days remaining</span></div><div class=\"mr-certificate-date\">${date}</div><div class=\"mr-node-status\" style=\"color:${color};background:${background}\">${item.label}</div></div>`;\n    }\n\n    // ==================================================\n    // PAGINATION\n    // ==================================================\n\n    let page = 0;\n\n    const pages = Math.ceil(total / PAGE_SIZE);\n\n\n\n    function renderPage() {\n\n        pager.hidden = false;\n\n        if (total === 0) {\n\n            grid.innerHTML =\n                `<div class=\"mr-empty\">Certificate expiration data unavailable.</div>`;\n\n            pager.innerHTML =\n                `<span>0 certificates</span><div class=\"mr-pager-controls\"><button type=\"button\" disabled>&#8249;</button><span>0 / 0</span><button type=\"button\" disabled>&#8250;</button></div>`;\n\n            return;\n        }\n\n        page = Math.max(\n            0,\n            Math.min(page, pages - 1)\n        );\n\n        const start = page * PAGE_SIZE;\n        const end = Math.min(start + PAGE_SIZE, total);\n\n        grid.innerHTML = inventory\n            .slice(start, end)\n            .map(renderCertificate)\n            .join(\"\");\n\n        pager.innerHTML = `<span>${start + 1}–${end} of ${total} certificates</span><div class=\"mr-pager-controls\"><button type=\"button\" data-action=\"prev\" aria-label=\"Previous page\" ${page === 0 ? \"disabled\" : \"\"}>&#8249;</button><span>${page + 1} / ${pages}</span><button type=\"button\" data-action=\"next\" aria-label=\"Next page\" ${page >= pages - 1 ? \"disabled\" : \"\"}>&#8250;</button></div>`;\n\n        pager.querySelector('[data-action=\"prev\"]').onclick = () => {\n\n            if (page > 0) {\n                page--;\n                renderPage();\n            }\n        };\n\n        pager.querySelector('[data-action=\"next\"]').onclick = () => {\n\n            if (page < pages - 1) {\n                page++;\n                renderPage();\n            }\n        };\n    }\n\n    renderPage();\n\n})();\n",
+                "content": "\n<div class=\"mr-panel mr-panel-paged mr-certificate-panel\">\n<div class=\"mr-header mr-header-flex\">\n<div class=\"mr-title\">API SERVER CERTIFICATES</div>\n<div class=\"mr-header-summary\" data-ref=\"health-summary\">Unknown</div>\n</div>\n<div class=\"mr-panel-body\">\n<div class=\"mr-node-grid\" data-ref=\"certificates\"></div>\n</div>\n<div class=\"mr-pager\" data-ref=\"pager\"></div>\n</div>\n",
+                "contentPartials": [],
+                "defaultContent": "\r\n<div class=\"mr-panel mr-panel-paged mr-certificate-panel\">\r\n<div class=\"mr-header mr-header-flex\">\r\n<div class=\"mr-title\">API SERVER CERTIFICATES</div>\r\n<div class=\"mr-header-summary\" style=\"color:rgb(148,163,184)\">Unknown</div>\r\n</div>\r\n<div class=\"mr-panel-body\">\r\n<div class=\"mr-empty\">Certificate expiration data unavailable.</div>\r\n</div>\r\n<div class=\"mr-pager\">\r\n<span>0 certificates</span>\r\n<div class=\"mr-pager-controls\">\r\n<button type=\"button\" disabled>&#8249;</button>\r\n<span>0 / 0</span>\r\n<button type=\"button\" disabled>&#8250;</button>\r\n</div>\r\n</div>\r\n</div>\r\n",
+                "editor": {
+                  "format": "auto",
+                  "language": "html"
+                },
+                "editors": [
+                  "styles",
+                  "afterRender"
+                ],
+                "externalStyles": [],
+                "helpers": "",
+                "renderMode": "data",
+                "styles": "\r\n.mr-panel {\r\n    --mr-blue: rgb(59,130,246);\r\n    --mr-green: rgb(34,197,94);\r\n    --mr-red: rgb(239,68,68);\r\n    --mr-yellow: rgb(234,179,8);\r\n    --mr-gray: rgb(148,163,184);\r\n    --mr-border: rgba(148,163,184,.22);\r\n    --mr-surface: rgba(148,163,184,.045);\r\n    font-family: 'Segoe UI', Roboto, Arial, sans-serif;\r\n    width: 100%;\r\n    box-sizing: border-box;\r\n    overflow: visible;\r\n    font-size: 12px;\r\n}\r\n\r\n.mr-panel * {\r\n    box-sizing: border-box;\r\n}\r\n\r\n.mr-header {\r\n    background: linear-gradient(\r\n        90deg,\r\n        rgb(30,58,95),\r\n        rgb(22,30,44)\r\n    );\r\n    border: 1px solid rgba(59,130,246,.20);\r\n    border-left: 3px solid rgb(59,130,246);\r\n    border-radius: 5px;\r\n    padding: 8px 12px;\r\n    margin-bottom: 8px;\r\n    color: rgb(219,234,254);\r\n}\r\n\r\n.mr-title {\r\n    font-size: 13px;\r\n    font-weight: 700;\r\n    letter-spacing: .5px;\r\n    line-height: 1.2;\r\n}\r\n\r\n.mr-header-summary {\r\n    font-size: 11px;\r\n    font-weight: 600;\r\n    white-space: nowrap;\r\n}\r\n\r\n.mr-summary {\r\n    display: grid;\r\n    grid-template-columns: repeat(4,minmax(0,1fr));\r\n    gap: 8px;\r\n    margin-bottom: 12px;\r\n}\r\n\r\n.mr-kpi {\r\n    background: var(--mr-surface);\r\n    border: 1px solid var(--mr-border);\r\n    border-radius: 6px;\r\n    padding: 9px 12px;\r\n}\r\n\r\n.mr-kpi-label {\r\n    font-size: 10px;\r\n    font-weight: 600;\r\n    letter-spacing: .4px;\r\n    opacity: .75;\r\n}\r\n\r\n.mr-kpi-value {\r\n    font-size: 27px;\r\n    line-height: 1.2;\r\n    font-weight: 700;\r\n    margin-top: 4px;\r\n}\r\n\r\n.mr-section {\r\n    margin-top: 10px;\r\n}\r\n\r\n.mr-section-header {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    gap: 8px;\r\n    font-size: 11px;\r\n    font-weight: 700;\r\n    letter-spacing: .5px;\r\n    margin-bottom: 7px;\r\n}\r\n\r\n.mr-section-summary {\r\n    font-size: 11px;\r\n    font-weight: 600;\r\n}\r\n\r\n.mr-node-grid {\r\n    display: grid;\r\n    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));\r\n    gap: 8px;\r\n}\r\n\r\n.mr-node {\r\n    border: 1px solid var(--mr-border);\r\n    border-left: 3px solid var(--mr-gray);\r\n    border-radius: 6px;\r\n    background: var(--mr-surface);\r\n    padding: 10px;\r\n    min-width: 0;\r\n}\r\n\r\n.mr-node.healthy {\r\n    border-left-color: var(--mr-green);\r\n}\r\n\r\n.mr-node.unhealthy {\r\n    border-left-color: var(--mr-red);\r\n}\r\n\r\n.mr-node.unknown {\r\n    border-left-color: var(--mr-gray);\r\n}\r\n\r\n.mr-node-header {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 9px;\r\n    padding-bottom: 8px;\r\n    margin-bottom: 5px;\r\n    border-bottom: 1px solid var(--mr-border);\r\n}\r\n\r\n.mr-node-icon {\r\n    color: var(--mr-blue);\r\n    width: 25px;\r\n    height: 25px;\r\n    flex-shrink: 0;\r\n}\r\n\r\n.mr-node-name {\r\n    font-size: 13px;\r\n    font-weight: 700;\r\n    overflow-wrap: anywhere;\r\n}\r\n\r\n.mr-process {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    padding: 5px 0;\r\n    gap: 8px;\r\n}\r\n\r\n.mr-process-name {\r\n    font-size: 11px;\r\n    opacity: .85;\r\n}\r\n\r\n.mr-process-state {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 5px;\r\n    font-size: 11px;\r\n    font-weight: 600;\r\n}\r\n\r\n.mr-dot {\r\n    width: 7px;\r\n    height: 7px;\r\n    border-radius: 50%;\r\n    background: currentColor;\r\n}\r\n\r\n.mr-node-status {\r\n    margin-top: 7px;\r\n    padding: 5px;\r\n    border-radius: 4px;\r\n    text-align: center;\r\n    font-size: 10px;\r\n    font-weight: 700;\r\n    letter-spacing: .6px;\r\n}\r\n\r\n.mr-text-healthy {\r\n    color: var(--mr-green);\r\n}\r\n\r\n.mr-text-unhealthy {\r\n    color: var(--mr-red);\r\n}\r\n\r\n.mr-text-unknown {\r\n    color: var(--mr-gray);\r\n}\r\n\r\n.mr-bg-healthy {\r\n    background: rgba(34,197,94,.09);\r\n}\r\n\r\n.mr-bg-unhealthy {\r\n    background: rgba(239,68,68,.09);\r\n}\r\n\r\n.mr-bg-unknown {\r\n    background: rgba(148,163,184,.09);\r\n}\r\n\r\n.mr-empty {\r\n    padding: 16px;\r\n    text-align: center;\r\n    border: 1px dashed var(--mr-border);\r\n    border-radius: 6px;\r\n    color: var(--mr-gray);\r\n    font-size: 11px;\r\n}\r\n\r\n@media (max-width: 600px) {\r\n    .mr-summary {\r\n        grid-template-columns: repeat(2,minmax(0,1fr));\r\n    }\r\n\r\n    .mr-node-grid {\r\n        grid-template-columns: repeat(auto-fit,minmax(145px,1fr));\r\n    }\r\n}\r\n\r\n\r\n\r\n/* Compact Entity Cards */\r\n\r\n\r\n.mr-panel .mr-header-flex {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    gap: 8px;\r\n}\r\n\r\n.mr-panel .mr-header-summary {\r\n    font-size: 11px;\r\n    font-weight: 600;\r\n    text-align: right;\r\n    white-space: nowrap;\r\n}\r\n\r\n.mr-panel .mr-node-grid {\r\n    display: grid;\r\n    grid-template-columns: repeat(4,minmax(0,1fr));\r\n    gap: 6px;\r\n}\r\n\r\n.mr-panel .mr-node {\r\n    padding: 7px 8px;\r\n    min-width: 0;\r\n    transition: background .15s, border-color .15s;\r\n}\r\n\r\n.mr-panel .mr-node:hover {\r\n    background: rgba(148,163,184,.09);\r\n}\r\n\r\n.mr-panel .mr-node-header {\r\n    gap: 6px;\r\n    padding-bottom: 5px;\r\n    margin-bottom: 3px;\r\n}\r\n\r\n.mr-panel .mr-node-icon {\r\n    width: 18px;\r\n    height: 18px;\r\n}\r\n\r\n.mr-panel .mr-node-name {\r\n    font-size: 12px;\r\n    font-weight: 600;\r\n    overflow-wrap: anywhere;\r\n}\r\n\r\n.mr-panel .mr-process {\r\n    padding: 3px 0;\r\n    gap: 4px;\r\n}\r\n\r\n.mr-panel .mr-process-name {\r\n    font-size: 11px;\r\n    min-width: 0;\r\n    overflow-wrap: anywhere;\r\n}\r\n\r\n.mr-panel .mr-state-icon {\r\n    display: inline-flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    width: 16px;\r\n    height: 16px;\r\n    flex-shrink: 0;\r\n}\r\n\r\n.mr-panel .mr-state-icon svg {\r\n    width: 15px;\r\n    height: 15px;\r\n}\r\n\r\n.mr-panel .mr-node-status {\r\n    margin-top: 5px;\r\n    padding: 4px;\r\n    font-size: 9px;\r\n    letter-spacing: .4px;\r\n}\r\n\r\n.mr-panel .mr-pager {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    gap: 8px;\r\n    margin-top: 7px;\r\n    font-size: 10px;\r\n}\r\n\r\n.mr-panel .mr-pager[hidden] {\r\n    display: none !important;\r\n}\r\n\r\n.mr-panel .mr-pager-controls {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 8px;\r\n}\r\n\r\n.mr-panel .mr-pager button {\r\n    width: 25px;\r\n    height: 23px;\r\n    border: 1px solid var(--mr-border);\r\n    border-radius: 4px;\r\n    background: var(--mr-surface);\r\n    color: inherit;\r\n    cursor: pointer;\r\n}\r\n\r\n.mr-panel .mr-pager button:hover:not(:disabled) {\r\n    background: rgba(59,130,246,.15);\r\n}\r\n\r\n.mr-panel .mr-pager button:disabled {\r\n    opacity: .3;\r\n    cursor: default;\r\n}\r\n\r\n.mr-panel .mr-empty {\r\n    grid-column: 1 / -1;\r\n}\r\n\r\n.mr-panel.mr-panel-paged {display:flex;flex-direction:column;height:100%;min-height:0;overflow:visible;}\r\n.mr-panel.mr-panel-paged .mr-header {flex:0 0 auto;margin-bottom:7px;}\r\n.mr-panel.mr-panel-paged .mr-panel-body {flex:1 0 auto;min-height:0;}\r\n.mr-panel.mr-panel-paged .mr-pager {flex:0 0 auto;margin-top:auto;padding:6px 2px 0;border-top:1px solid var(--mr-border);min-height:30px;}\r\n.mr-panel .mr-node-grid {grid-template-columns:repeat(var(--mr-columns,3),minmax(0,1fr));grid-auto-rows:auto;align-items:stretch;gap:6px;}\r\n.mr-panel .mr-node {display:flex;flex-direction:column;}\r\n.mr-panel .mr-node-status {margin-top:auto;}\r\n.mr-worker-panel {--mr-columns:4;}\r\n.mr-worker-panel .mr-node {min-height:112px;}\r\n.mr-control-panel {--mr-columns:3;}\r\n.mr-certificate-panel {--mr-columns:3;}\r\n.mr-certificate-panel .mr-node {min-height:112px;}\r\n.mr-certificate-value {display:flex;align-items:baseline;gap:6px;padding:2px 0;}\r\n.mr-certificate-days {font-size:25px;font-weight:700;line-height:1.1;}\r\n.mr-certificate-label {font-size:10px;opacity:.75;}\r\n.mr-certificate-date {font-size:11px;opacity:.85;margin-bottom:5px;}\r\n\r\n\r\n/* ==================================================\r\n   M-RAY 2.0 — VISUAL REFINEMENT\r\n   ================================================== */\r\n\r\n.mr-panel {\r\n    font-family: \"Segoe UI\", Roboto, Arial, sans-serif;\r\n    font-size: 12px;\r\n\r\n    --mr-font-title: 14px;\r\n    --mr-font-host: 14px;\r\n    --mr-font-section: 10px;\r\n    --mr-font-label: 12px;\r\n    --mr-font-value: 14px;\r\n    --mr-font-detail: 10px;\r\n    --mr-font-status: 11px;\r\n}\r\n\r\n/* PANEL HEADER */\r\n\r\n.mr-panel .mr-header {\r\n    min-height: 36px;\r\n    padding: 8px 12px;\r\n    margin-bottom: 8px;\r\n}\r\n\r\n.mr-panel .mr-title {\r\n    font-size: var(--mr-font-title);\r\n    font-weight: 700;\r\n    letter-spacing: .4px;\r\n}\r\n\r\n.mr-panel .mr-header-summary {\r\n    font-size: 12px;\r\n    font-weight: 600;\r\n}\r\n\r\n/* NODE CARDS */\r\n\r\n.mr-panel .mr-node {\r\n    padding: 10px;\r\n    border-radius: 7px;\r\n    min-width: 0;\r\n    width: 100%;\r\n}\r\n\r\n.mr-panel .mr-node-header {\r\n    min-height: 27px;\r\n    padding-bottom: 7px;\r\n    margin-bottom: 5px;\r\n    gap: 8px;\r\n}\r\n\r\n.mr-panel .mr-node-name {\r\n    font-size: var(--mr-font-host);\r\n    font-weight: 600;\r\n    letter-spacing: .2px;\r\n}\r\n\r\n.mr-panel .mr-node-icon {\r\n    width: 20px;\r\n    height: 20px;\r\n}\r\n\r\n/* CONNECTIVITY */\r\n\r\n.mr-panel .mr-connectivity {\r\n    padding: 5px 0 7px;\r\n    margin-bottom: 7px;\r\n    gap: 10px;\r\n}\r\n\r\n.mr-panel .mr-connectivity-item {\r\n    font-size: 11px;\r\n    font-weight: 500;\r\n}\r\n\r\n/* SECTION TITLES */\r\n\r\n.mr-panel .mr-card-section-title {\r\n    font-size: var(--mr-font-section);\r\n    font-weight: 700;\r\n    letter-spacing: .6px;\r\n    opacity: .80;\r\n    margin-bottom: 7px;\r\n}\r\n\r\n/* LINUX RESOURCES */\r\n\r\n.mr-panel .mr-resource-section {\r\n    padding: 4px 0 8px;\r\n    margin-bottom: 6px;\r\n}\r\n\r\n.mr-panel .mr-resource {\r\n    margin-bottom: 7px;\r\n}\r\n\r\n.mr-panel .mr-resource-header {\r\n    margin-bottom: 4px;\r\n}\r\n\r\n.mr-panel .mr-resource-label {\r\n    font-size: var(--mr-font-label);\r\n    font-weight: 500;\r\n    opacity: .9;\r\n}\r\n\r\n.mr-panel .mr-resource-value {\r\n    font-size: var(--mr-font-value);\r\n    font-weight: 600;\r\n    font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.mr-panel .mr-resource-track {\r\n    height: 6px;\r\n    border-radius: 4px;\r\n    background: rgba(148,163,184,.15);\r\n}\r\n\r\n.mr-panel .mr-resource-fill {\r\n    border-radius: 4px;\r\n}\r\n\r\n.mr-panel .mr-fs-details {\r\n    font-size: var(--mr-font-detail);\r\n    opacity: .75;\r\n    margin-top: 4px;\r\n}\r\n\r\n/* KUBERNETES COMPONENTS */\r\n\r\n.mr-panel .mr-component-section {\r\n    padding: 4px 0 8px;\r\n}\r\n\r\n.mr-panel .mr-component-section .mr-process {\r\n    padding: 3px 0;\r\n    min-height: 23px;\r\n}\r\n\r\n.mr-panel .mr-process-name {\r\n    font-size: var(--mr-font-label);\r\n    font-weight: 400;\r\n    opacity: .9;\r\n}\r\n\r\n.mr-panel .mr-state-icon {\r\n    width: 17px;\r\n    height: 17px;\r\n}\r\n\r\n.mr-panel .mr-state-icon svg {\r\n    width: 16px;\r\n    height: 16px;\r\n}\r\n\r\n/* HEALTH STATUS */\r\n\r\n.mr-panel .mr-node-status {\r\n    font-size: var(--mr-font-status);\r\n    font-weight: 700;\r\n    letter-spacing: .5px;\r\n    padding: 6px;\r\n    min-height: 25px;\r\n    border-radius: 4px;\r\n    margin-top: auto;\r\n}\r\n\r\n/* CERTIFICATES */\r\n\r\n.mr-panel .mr-certificate-days {\r\n    font-size: 30px;\r\n    font-weight: 700;\r\n    line-height: 1.15;\r\n    font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.mr-panel .mr-certificate-label {\r\n    font-size: 11px;\r\n    opacity: .8;\r\n}\r\n\r\n.mr-panel .mr-certificate-date {\r\n    font-size: 12px;\r\n    margin-bottom: 8px;\r\n}\r\n\r\n/* PAGINATION */\r\n\r\n.mr-panel .mr-pager {\r\n    font-size: 11px;\r\n    min-height: 32px;\r\n    padding: 6px 2px 0;\r\n}\r\n\r\n.mr-panel .mr-pager button {\r\n    width: 27px;\r\n    height: 25px;\r\n}\r\n\r\n/* GRID STANDARD */\r\n\r\n.mr-panel .mr-node-grid {\r\n    gap: 8px;\r\n    align-items: stretch;\r\n    grid-auto-rows: auto;\r\n}\r\n\r\n.mr-control-panel {\r\n    --mr-columns: 3;\r\n}\r\n\r\n.mr-worker-panel {\r\n    --mr-columns: 2;\r\n}\r\n\r\n.mr-certificate-panel {\r\n    --mr-columns: 3;\r\n}\r\n\r\n.mr-control-panel .mr-node-grid {\r\n    grid-template-columns: repeat(3,minmax(0,1fr));\r\n}\r\n\r\n.mr-worker-panel .mr-node-grid {\r\n    grid-template-columns: repeat(2,minmax(0,1fr));\r\n}\r\n\r\n.mr-certificate-panel .mr-node-grid {\r\n    grid-template-columns: repeat(3,minmax(0,1fr));\r\n}\r\n",
+                "wrap": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  }
+                },
+                "overrides": []
+              }
+            }
+          },
+          "transparent": true
+        }
+      },
+      "panel-6": {
+        "kind": "Panel",
+        "spec": {
+          "id": 6,
+          "title": "",
+          "description": "Provides individual infrastructure health status for Kubernetes Control Plane nodes, consolidating essential node services, Control Plane process availability and local etcd member health.\nSupports dynamic controller visualization, health-based prioritization and pagination for scalable cluster monitoring.\nScope: Kubernetes Control Plane infrastructure health.",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "adyf7oz4cqvwgd"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Alias",
+                              "defaultParams": [],
+                              "name": "setAlias",
+                              "params": [
+                                {
+                                  "name": "alias",
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "CONTROL-PLANE|APISERVER|$__zbx_host_name"
+                            ],
+                            "text": "setAlias()"
+                          }
+                        ],
+                        "group": {
+                          "filter": "/^$environment\\/CONTROL-PLANE$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "Kubernetes: API Server process count"
+                        },
+                        "itemTag": {
+                          "filter": "component: kubernetes"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 13,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "Control Plane API",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "adyf7oz4cqvwgd"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Alias",
+                              "defaultParams": [],
+                              "name": "setAlias",
+                              "params": [
+                                {
+                                  "name": "alias",
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "CONTROL-PLANE|ETCD|$__zbx_host_name"
+                            ],
+                            "text": "setAlias()"
+                          }
+                        ],
+                        "group": {
+                          "filter": "/^$environment\\/CONTROL-PLANE$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "Kubernetes: Etcd process count"
+                        },
+                        "itemTag": {
+                          "filter": "component: kubernetes"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 13,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "Control Plane Etcd",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "adyf7oz4cqvwgd"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Alias",
+                              "defaultParams": [],
+                              "name": "setAlias",
+                              "params": [
+                                {
+                                  "name": "alias",
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "CONTROL-PLANE|SCHEDULER|$__zbx_host_name"
+                            ],
+                            "text": "setAlias()"
+                          }
+                        ],
+                        "group": {
+                          "filter": "/^$environment\\/CONTROL-PLANE$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "Kubernetes: Scheduler process count"
+                        },
+                        "itemTag": {
+                          "filter": "component: kubernetes"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 13,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "Control Plane Scheduler",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "adyf7oz4cqvwgd"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Alias",
+                              "defaultParams": [],
+                              "name": "setAlias",
+                              "params": [
+                                {
+                                  "name": "alias",
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "CONTROL-PLANE|CONTROLLER|$__zbx_host_name"
+                            ],
+                            "text": "setAlias()"
+                          }
+                        ],
+                        "group": {
+                          "filter": "/^$environment\\/CONTROL-PLANE$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "Kubernetes: Controller Manager process count"
+                        },
+                        "itemTag": {
+                          "filter": "component: kubernetes"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 13,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "Control Plane Controller Manage",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "adyf7oz4cqvwgd"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Alias",
+                              "defaultParams": [],
+                              "name": "setAlias",
+                              "params": [
+                                {
+                                  "name": "alias",
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "CONTROL-PLANE|ETCD-HEALTH|$__zbx_host_name"
+                            ],
+                            "text": "setAlias()"
+                          }
+                        ],
+                        "group": {
+                          "filter": "/^$environment\\/CONTROL-PLANE$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "Kubernetes: Etcd member health"
+                        },
+                        "itemTag": {
+                          "filter": "component: kubernetes"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 13,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "Control Plane Etcd member",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "adyf7oz4cqvwgd"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Alias",
+                              "defaultParams": [],
+                              "name": "setAlias",
+                              "params": [
+                                {
+                                  "name": "alias",
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "CONTROL-PLANE|KUBELET|$__zbx_host_name"
+                            ],
+                            "text": "setAlias()"
+                          }
+                        ],
+                        "group": {
+                          "filter": "/^$environment\\/CONTROL-PLANE$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "Kubernetes: Kubelet process count"
+                        },
+                        "itemTag": {
+                          "filter": "component: kubernetes"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 13,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "Control Plane Kubelet",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "adyf7oz4cqvwgd"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Alias",
+                              "defaultParams": [],
+                              "name": "setAlias",
+                              "params": [
+                                {
+                                  "name": "alias",
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "CONTROL-PLANE|RUNTIME|$__zbx_host_name"
+                            ],
+                            "text": "setAlias()"
+                          }
+                        ],
+                        "group": {
+                          "filter": "/^$environment\\/CONTROL-PLANE$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "Kubernetes: Containerd process count"
+                        },
+                        "itemTag": {
+                          "filter": "component: kubernetes"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 13,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "Control Plane Containerd",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "adyf7oz4cqvwgd"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Alias",
+                              "defaultParams": [],
+                              "name": "setAlias",
+                              "params": [
+                                {
+                                  "name": "alias",
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "CONTROL-PLANE|ICMP|$__zbx_host_name"
+                            ],
+                            "text": "setAlias()"
+                          }
+                        ],
+                        "group": {
+                          "filter": "/^$environment\\/CONTROL-PLANE$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "ICMP - Ping"
+                        },
+                        "itemTag": {
+                          "filter": "component: system"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 13,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "Control Plane Ping",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "adyf7oz4cqvwgd"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Alias",
+                              "defaultParams": [],
+                              "name": "setAlias",
+                              "params": [
+                                {
+                                  "name": "alias",
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "CONTROL-PLANE|AGENT|$__zbx_host_name"
+                            ],
+                            "text": "setAlias()"
+                          }
+                        ],
+                        "group": {
+                          "filter": "/^$environment\\/CONTROL-PLANE$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "Zabbix Agent - Availability"
+                        },
+                        "itemTag": {
+                          "filter": "component: zabbix"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 13,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "Control Plane Agent",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "adyf7oz4cqvwgd"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Alias",
+                              "defaultParams": [],
+                              "name": "setAlias",
+                              "params": [
+                                {
+                                  "name": "alias",
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "CONTROL-PLANE|CPU|$__zbx_host_name"
+                            ],
+                            "text": "setAlias()"
+                          }
+                        ],
+                        "group": {
+                          "filter": "/^$environment\\/CONTROL-PLANE$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "CPU Utilization"
+                        },
+                        "itemTag": {
+                          "filter": "component: cpu"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 13,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "Control Plane CPU",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "adyf7oz4cqvwgd"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Alias",
+                              "defaultParams": [],
+                              "name": "setAlias",
+                              "params": [
+                                {
+                                  "name": "alias",
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "CONTROL-PLANE|MEMORY|$__zbx_host_name"
+                            ],
+                            "text": "setAlias()"
+                          }
+                        ],
+                        "group": {
+                          "filter": "/^$environment\\/CONTROL-PLANE$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "Memory Utilization in %"
+                        },
+                        "itemTag": {
+                          "filter": "component: memory"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 13,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "Control Plane Memory",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "adyf7oz4cqvwgd"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Alias",
+                              "defaultParams": [
+                                "/(.*)/",
+                                "$1"
+                              ],
+                              "name": "replaceAlias",
+                              "params": [
+                                {
+                                  "name": "regexp",
+                                  "type": "string"
+                                },
+                                {
+                                  "name": "newAlias",
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "/^.*?File System\\s+(.+?)\\s+Used Space \\(percentage\\)$/",
+                              "CONTROL-PLANE|FS|$__zbx_host_name|$1"
+                            ],
+                            "text": "replaceAlias(/(.*)/, $1)"
+                          }
+                        ],
+                        "group": {
+                          "filter": "/^$environment\\/CONTROL-PLANE$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "/^File System .+ Used Space \\(percentage\\)$/"
+                        },
+                        "itemTag": {
+                          "filter": "component: filesystem"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 13,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "Control Plane Storage",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [
+                {
+                  "kind": "Transformation",
+                  "group": "reduce",
+                  "spec": {
+                    "options": {
+                      "reducers": [
+                        "lastNotNull"
+                      ]
+                    }
+                  }
+                }
+              ],
+              "queryOptions": {
+                "timeFrom": "1h",
+                "interval": "1m",
+                "hideTimeOverride": true
+              }
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "marcusolsson-dynamictext-panel",
+            "version": "6.3.1",
+            "spec": {
+              "options": {
+                "afterRender": "\n(() => {\n\n    const root = context.element;\n\n    if (!root) return;\n\n    const grid = root.querySelector('[data-ref=\"nodes\"]');\n    const summary = root.querySelector('[data-ref=\"health-summary\"]');\n    const pager = root.querySelector('[data-ref=\"pager\"]');\n\n    if (!grid || !summary || !pager) return;\n\n    // ==================================================\n    // CONFIGURATION\n    // ==================================================\n\n    const ROLE = \"CONTROL-PLANE\";\n    const PAGE_SIZE = 3;\n    const MAX_COLUMNS = 3;\n\n    const thresholds = {\n        CPU:    { warning: 95, critical: 99 },\n        MEMORY: { warning: 90, critical: 99 },\n        FS:     { warning: 90, critical: 95 }\n    };\n\n    const connectivity = [\n        { key: \"ICMP\", label: \"ICMP\" },\n        { key: \"AGENT\", label: \"Agent\" }\n    ];\n\n    const components = [\n        { key: \"APISERVER\", label: \"API Server\" },\n        { key: \"ETCD\", label: \"Etcd Process\" },\n        { key: \"ETCD-HEALTH\", label: \"Etcd Health\" },\n        { key: \"SCHEDULER\", label: \"Scheduler\" },\n        { key: \"CONTROLLER\", label: \"Controller Manager\" },\n        { key: \"KUBELET\", label: \"Kubelet\" },\n        { key: \"RUNTIME\", label: \"Containerd\" }\n    ];\n\n    const colors = {\n        healthy: \"var(--mr-green)\",\n        degraded: \"var(--mr-yellow)\",\n        unhealthy: \"var(--mr-red)\",\n        unknown: \"var(--mr-gray)\",\n        normal: \"var(--mr-blue)\"\n    };\n\n    const priority = {\n        unhealthy: 0,\n        unknown: 1,\n        degraded: 2,\n        healthy: 3\n    };\n\n    const nodes = new Map();\n\n    let invalidAliases = 0;\n\n    // ==================================================\n    // UTILITIES\n    // ==================================================\n\n    const escape = value =>\n        String(value ?? \"\").replace(/[&<>\"']/g, char => ({\n            \"&\": \"&amp;\",\n            \"<\": \"&lt;\",\n            \">\": \"&gt;\",\n            '\"': \"&quot;\",\n            \"'\": \"&#39;\"\n        })[char]);\n\n    function normalize(value) {\n\n        if (\n            value === null ||\n            value === undefined ||\n            typeof value === \"boolean\" ||\n            String(value).trim() === \"\"\n        ) return null;\n\n        const number = Number(value);\n\n        return Number.isFinite(number) && number >= 0\n            ? number\n            : null;\n    }\n\n    function normalizePercentage(value) {\n\n        const number = normalize(value);\n\n        return number !== null && number <= 100\n            ? number\n            : null;\n    }\n\n    function normalizeInteger(value) {\n\n        const number = normalize(value);\n\n        return Number.isInteger(number)\n            ? number\n            : null;\n    }\n\n    function formatPercentage(value) {\n\n        return value === null\n            ? \"—\"\n            : `${value.toFixed(1)}%`;\n    }\n\n    function fieldValue(field, index) {\n\n        if (!field?.values) return null;\n\n        return typeof field.values.get === \"function\"\n            ? field.values.get(index)\n            : field.values[index];\n    }\n\n    // ==================================================\n    // NODE INVENTORY\n    // ==================================================\n\n    function createNode(hostname) {\n\n        return {\n            hostname,\n            role: ROLE,\n\n            connectivity: {\n                ICMP: null,\n                AGENT: null\n            },\n\n            capacity: {\n                CPU: null,\n                MEMORY: null,\n                filesystems: new Map()\n            },\n\n            components: {\n                APISERVER: null,\n                ETCD: null,\n                \"ETCD-HEALTH\": null,\n                SCHEDULER: null,\n                CONTROLLER: null,\n                KUBELET: null,\n                RUNTIME: null\n            }\n        };\n    }\n\n    // ==================================================\n    // DATA COLLECTION\n    // ==================================================\n\n    function addMetric(alias, value) {\n\n        const parts = String(alias ?? \"\").split(\"|\");\n\n        if (parts.length < 3) return;\n\n        const role = parts[0].trim().toUpperCase();\n        const metric = parts[1].trim().toUpperCase();\n        const hostname = parts[2].trim().toUpperCase();\n\n        if (role !== ROLE) return;\n\n        if (\n            !hostname ||\n            hostname === \"KUBERNETES\" ||\n            hostname.includes(\"$__ZBX_\")\n        ) {\n            invalidAliases++;\n            return;\n        }\n\n        let filesystem = null;\n\n        // Filesystem aliases must contain hostname and path.\n\n        if (metric === \"FS\") {\n\n            if (parts.length < 4) {\n                invalidAliases++;\n                return;\n            }\n\n            filesystem = parts.slice(3).join(\"|\").trim();\n\n            // Also accepts the intermediate setAlias format.\n\n            const match = filesystem.match(\n                /^File System\\s+(.+?)\\s+Used Space \\(percentage\\)$/i\n            );\n\n            if (match) {\n                filesystem = match[1];\n            }\n\n            if (!filesystem.startsWith(\"/\")) {\n                invalidAliases++;\n                return;\n            }\n\n        } else if (parts.length !== 3) {\n\n            invalidAliases++;\n            return;\n        }\n\n        const supported =\n            metric === \"FS\" ||\n            metric === \"CPU\" ||\n            metric === \"MEMORY\" ||\n            connectivity.some(m => m.key === metric) ||\n            components.some(m => m.key === metric);\n\n        if (!supported) return;\n\n        if (!nodes.has(hostname)) {\n            nodes.set(hostname, createNode(hostname));\n        }\n\n        const node = nodes.get(hostname);\n\n        // Linux connectivity\n\n        if (metric === \"ICMP\" || metric === \"AGENT\") {\n\n            const number = normalizeInteger(value);\n\n            node.connectivity[metric] =\n                number === 0 || number === 1\n                    ? number\n                    : null;\n\n            return;\n        }\n\n        // Linux capacity\n\n        if (metric === \"CPU\" || metric === \"MEMORY\") {\n\n            node.capacity[metric] =\n                normalizePercentage(value);\n\n            return;\n        }\n\n        // Filesystem capacity\n\n        if (metric === \"FS\") {\n\n            node.capacity.filesystems.set(\n                filesystem,\n                normalizePercentage(value)\n            );\n\n            return;\n        }\n\n        // Kubernetes components\n\n        let number = normalizeInteger(value);\n\n        if (\n            metric === \"ETCD-HEALTH\" &&\n            number !== 0 &&\n            number !== 1\n        ) {\n            number = null;\n        }\n\n        node.components[metric] = number;\n    }\n\n    // ==================================================\n    // GRAFANA DATA FRAMES\n    // ==================================================\n\n    const frames =\n        context.panel?.data?.series ??\n        context.panelData?.series ??\n        [];\n\n    let processedRows = 0;\n\n    frames.forEach(frame => {\n\n        const fields = frame.fields ?? [];\n\n        const aliasField = fields.find(\n            field => field.name === \"Field\"\n        );\n\n        const valueField = fields.find(\n            field => /^Last(?:\\s*\\*)?$/i.test(field.name)\n        );\n\n        if (!aliasField || !valueField) return;\n\n        const length =\n            frame.length ??\n            aliasField.values?.length ??\n            0;\n\n        for (let i = 0; i < length; i++) {\n\n            addMetric(\n                fieldValue(aliasField, i),\n                fieldValue(valueField, i)\n            );\n\n            processedRows++;\n        }\n    });\n\n    // Business Text fallback\n\n    function readRows(input) {\n\n        if (Array.isArray(input)) {\n            input.forEach(readRows);\n            return;\n        }\n\n        if (!input || typeof input !== \"object\") {\n            return;\n        }\n\n        if (\"Field\" in input) {\n\n            addMetric(\n                input.Field,\n                input[\"Last *\"] ?? input.Last\n            );\n        }\n    }\n\n    if (processedRows === 0) {\n        readRows(context.data);\n    }\n\n    // ==================================================\n    // FILESYSTEM ANALYSIS\n    // ==================================================\n\n    function getFilesystems(node) {\n\n        return Array.from(\n            node.capacity.filesystems.entries()\n        )\n        .map(([path, value]) => ({\n            path,\n            value\n        }))\n        .sort((a, b) =>\n            (b.value ?? -1) - (a.value ?? -1) ||\n            a.path.localeCompare(b.path)\n        );\n    }\n\n    function getHighestFilesystem(node) {\n\n        return getFilesystems(node).find(\n            filesystem => filesystem.value !== null\n        ) ?? {\n            path: \"—\",\n            value: null\n        };\n    }\n\n    // ==================================================\n    // STATUS CLASSIFICATION\n    // ==================================================\n\n    function getBinaryStatus(value) {\n\n        if (value === null) return \"unknown\";\n\n        return value === 1\n            ? \"healthy\"\n            : \"unhealthy\";\n    }\n\n    function getComponentStatus(value) {\n\n        if (value === null) return \"unknown\";\n\n        return value > 0\n            ? \"healthy\"\n            : \"unhealthy\";\n    }\n\n    function getCapacityStatus(metric, value) {\n\n        if (value === null) return \"unknown\";\n\n        const limit = thresholds[metric];\n\n        if (!limit) return \"normal\";\n\n        if (value >= limit.critical) {\n            return \"unhealthy\";\n        }\n\n        if (value >= limit.warning) {\n            return \"degraded\";\n        }\n\n        return \"normal\";\n    }\n\n    function getNodeStatus(node) {\n\n        const serviceValues = [\n            ...Object.values(node.connectivity),\n            ...Object.values(node.components)\n        ];\n\n        // Confirmed connectivity or component failure\n\n        if (serviceValues.some(value => value === 0)) {\n            return \"unhealthy\";\n        }\n\n        const filesystems = getFilesystems(node);\n        const highestFS = getHighestFilesystem(node);\n\n        // Incomplete monitoring data\n\n        if (\n            serviceValues.some(value => value === null) ||\n            node.capacity.CPU === null ||\n            node.capacity.MEMORY === null ||\n            highestFS.value === null ||\n            filesystems.some(fs => fs.value === null)\n        ) {\n            return \"unknown\";\n        }\n\n        const capacityStates = [\n            getCapacityStatus(\"CPU\", node.capacity.CPU),\n            getCapacityStatus(\"MEMORY\", node.capacity.MEMORY),\n            getCapacityStatus(\"FS\", highestFS.value)\n        ];\n\n        // Capacity risk does not mean service unavailability.\n\n        if (\n            capacityStates.some(\n                status =>\n                    status === \"degraded\" ||\n                    status === \"unhealthy\"\n            )\n        ) {\n            return \"degraded\";\n        }\n\n        return \"healthy\";\n    }\n\n    const inventory = Array.from(nodes.values())\n        .map(node => ({\n            ...node,\n            status: getNodeStatus(node)\n        }))\n        .sort((a, b) =>\n            priority[a.status] - priority[b.status] ||\n            a.hostname.localeCompare(b.hostname)\n        );\n\n    const total = inventory.length;\n\n    const counters = {\n        healthy: 0,\n        degraded: 0,\n        unhealthy: 0,\n        unknown: 0\n    };\n\n    inventory.forEach(node => {\n        counters[node.status]++;\n    });\n\n    // ==================================================\n    // HEADER SUMMARY\n    // ==================================================\n\n    const groupStatus =\n        counters.unhealthy > 0 ? \"unhealthy\" :\n        counters.unknown > 0 || total === 0 ? \"unknown\" :\n        counters.degraded > 0 ? \"degraded\" :\n        \"healthy\";\n\n    summary.style.color = colors[groupStatus];\n\n    summary.textContent = total\n        ? `${counters.healthy} / ${total} Healthy`\n        : \"Unknown\";\n\n    summary.title =\n        `Total: ${total}` +\n        ` | Healthy: ${counters.healthy}` +\n        ` | Degraded: ${counters.degraded}` +\n        ` | Unhealthy: ${counters.unhealthy}` +\n        ` | Unknown: ${counters.unknown}` +\n        ` | Invalid aliases: ${invalidAliases}`;\n\n    // ==================================================\n    // SVG ICONS\n    // ==================================================\n\n    const serverIcon = `<svg class=\"mr-node-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"2\" width=\"18\" height=\"8\" rx=\"2\"/><rect x=\"3\" y=\"14\" width=\"18\" height=\"8\" rx=\"2\"/><path d=\"M7 6h.01M7 18h.01M11 6h6M11 18h6\"/></svg>`;\n\n    const icons = {\n\n        healthy: `<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/></svg>`,\n\n        unhealthy: `<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 8 8 8m0-8-8 8\"/></svg>`,\n\n        unknown: `<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9 9a3 3 0 1 1 3 3v2m0 3h.01\"/></svg>`,\n\n        degraded: `<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 2 21h20L12 3z\"/><path d=\"M12 9v4m0 4h.01\"/></svg>`\n    };\n\n    // ==================================================\n    // RENDER STATUS ICON\n    // ==================================================\n\n    function renderIcon(status, tooltip) {\n\n        return `<span class=\"mr-state-icon\" style=\"color:${colors[status]}\" title=\"${escape(tooltip)}\" role=\"img\" aria-label=\"${escape(tooltip)}\">${icons[status]}</span>`;\n    }\n\n    // ==================================================\n    // RENDER CONNECTIVITY\n    // ==================================================\n\n    function renderConnectivity(node) {\n\n        const content = connectivity.map(metric => {\n\n            const value = node.connectivity[metric.key];\n            const status = getBinaryStatus(value);\n\n            const label =\n                status === \"healthy\" ? \"Available\" :\n                status === \"unhealthy\" ? \"Unavailable\" :\n                \"Unknown\";\n\n            return `<div class=\"mr-connectivity-item\"><span>${metric.label}</span>${renderIcon(status, `${metric.label}: ${label}`)}</div>`;\n\n        }).join(\"\");\n\n        return `<div class=\"mr-connectivity\">${content}</div>`;\n    }\n\n    // ==================================================\n    // RENDER CAPACITY\n    // ==================================================\n\n    function renderCapacity(metric, label, value, tooltip) {\n\n        const status = getCapacityStatus(metric, value);\n\n        const color = colors[status];\n\n        const width = value === null\n            ? 0\n            : Math.max(0, Math.min(value, 100));\n\n        return `<div class=\"mr-resource\" title=\"${escape(tooltip)}\"><div class=\"mr-resource-header\"><span class=\"mr-resource-label\">${label}</span><span class=\"mr-resource-value\" style=\"color:${color}\">${formatPercentage(value)}</span></div><div class=\"mr-resource-track\"><div class=\"mr-resource-fill\" style=\"width:${width}%;background:${color}\"></div></div></div>`;\n    }\n\n    function renderResources(node) {\n\n        const filesystems = getFilesystems(node);\n        const highestFS = getHighestFilesystem(node);\n\n        const fsTooltip = filesystems.length\n            ? filesystems.map(\n                fs => `${fs.path}: ${formatPercentage(fs.value)}`\n            ).join(\"\\n\")\n            : \"Filesystem data unavailable\";\n\n        const cpu = renderCapacity(\n            \"CPU\",\n            \"CPU\",\n            node.capacity.CPU,\n            `CPU utilization: ${formatPercentage(node.capacity.CPU)}`\n        );\n\n        const memory = renderCapacity(\n            \"MEMORY\",\n            \"Memory\",\n            node.capacity.MEMORY,\n            `Memory utilization: ${formatPercentage(node.capacity.MEMORY)}`\n        );\n\n        const fs = renderCapacity(\n            \"FS\",\n            \"Filesystem\",\n            highestFS.value,\n            fsTooltip\n        );\n\n        const fsDetails = highestFS.value === null\n            ? \"Filesystem data unavailable\"\n            : `Highest: ${highestFS.path} · ${filesystems.length} FS`;\n\n        return `<div class=\"mr-resource-section\"><div class=\"mr-card-section-title\">LINUX RESOURCES</div>${cpu}${memory}${fs}<div class=\"mr-fs-details\" title=\"${escape(fsTooltip)}\">${escape(fsDetails)}</div></div>`;\n    }\n\n    // ==================================================\n    // RENDER KUBERNETES COMPONENTS\n    // ==================================================\n\n    function renderComponent(metric, value) {\n\n        const status = getComponentStatus(value);\n\n        const label =\n            status === \"unknown\" ? \"Unknown\" :\n            status === \"unhealthy\"\n                ? metric.key === \"ETCD-HEALTH\"\n                    ? \"Unhealthy\"\n                    : \"Stopped\"\n                : metric.key === \"ETCD-HEALTH\"\n                    ? \"Healthy\"\n                    : \"Running\";\n\n        const tooltip =\n            `${metric.label}: ${label}` +\n            (value === null ? \"\" : ` (${value})`);\n\n        return `<div class=\"mr-process\"><span class=\"mr-process-name\">${metric.label}</span>${renderIcon(status, tooltip)}</div>`;\n    }\n\n    function renderComponents(node) {\n\n        const content = components.map(metric =>\n            renderComponent(\n                metric,\n                node.components[metric.key]\n            )\n        ).join(\"\");\n\n        return `<div class=\"mr-component-section\"><div class=\"mr-card-section-title\">KUBERNETES COMPONENTS</div>${content}</div>`;\n    }\n\n    // ==================================================\n    // RENDER NODE CARD\n    // ==================================================\n\n    function renderNode(node) {\n\n        const status = node.status;\n\n        const statusLabels = {\n            healthy: \"HEALTHY\",\n            degraded: \"CAPACITY ATTENTION\",\n            unhealthy: \"UNHEALTHY\",\n            unknown: \"UNKNOWN\"\n        };\n\n        return `<div class=\"mr-node ${status}\" style=\"border-left-color:${colors[status]}\" data-hostname=\"${escape(node.hostname)}\" data-role=\"${ROLE}\"><div class=\"mr-node-header\">${serverIcon}<span class=\"mr-node-name\">${escape(node.hostname)}</span></div>${renderConnectivity(node)}${renderResources(node)}${renderComponents(node)}<div class=\"mr-node-status mr-text-${status} mr-bg-${status}\" style=\"color:${colors[status]}\">${statusLabels[status]}</div></div>`;\n    }\n\n    // ==================================================\n    // PAGINATION\n    // ==================================================\n\n    let page = 0;\n\n    function renderPage() {\n\n        pager.hidden = false;\n\n        if (total === 0) {\n\n            grid.innerHTML = `<div class=\"mr-empty\">Control Plane health data unavailable.</div>`;\n\n            pager.innerHTML = `<span>0 controllers</span><div class=\"mr-pager-controls\"><button type=\"button\" disabled>&#8249;</button><span>0 / 0</span><button type=\"button\" disabled>&#8250;</button></div>`;\n\n            return;\n        }\n\n        const pages = Math.ceil(total / PAGE_SIZE);\n\n        page = Math.max(\n            0,\n            Math.min(page, pages - 1)\n        );\n\n        const start = page * PAGE_SIZE;\n        const end = Math.min(start + PAGE_SIZE, total);\n\n        const visible = inventory.slice(start, end);\n\n        const columns = MAX_COLUMNS;\n\n        grid.style.gridTemplateColumns =\n            `repeat(${columns},minmax(0,1fr))`;\n\n        grid.innerHTML =\n            visible.map(renderNode).join(\"\");\n\n        pager.innerHTML = `<span>${start + 1}–${end} of ${total} controllers</span><div class=\"mr-pager-controls\"><button type=\"button\" data-action=\"prev\" aria-label=\"Previous page\" ${page === 0 ? \"disabled\" : \"\"}>&#8249;</button><span>${page + 1} / ${pages}</span><button type=\"button\" data-action=\"next\" aria-label=\"Next page\" ${page >= pages - 1 ? \"disabled\" : \"\"}>&#8250;</button></div>`;\n\n        const previous = pager.querySelector(\n            '[data-action=\"prev\"]'\n        );\n\n        const next = pager.querySelector(\n            '[data-action=\"next\"]'\n        );\n\n        if (previous) {\n\n            previous.onclick = () => {\n\n                if (page > 0) {\n                    page--;\n                    renderPage();\n                }\n            };\n        }\n\n        if (next) {\n\n            next.onclick = () => {\n\n                if (page < pages - 1) {\n                    page++;\n                    renderPage();\n                }\n            };\n        }\n    }\n\n    // ==================================================\n    // INITIAL RENDER\n    // ==================================================\n\n    renderPage();\n\n})();\n",
+                "content": "\n<div class=\"mr-panel mr-panel-paged mr-control-panel\">\n<div class=\"mr-header mr-header-flex\">\n<div class=\"mr-title\">CONTROL PLANE HEALTH</div>\n<div class=\"mr-header-summary\" data-ref=\"health-summary\">Unknown</div>\n</div>\n<div class=\"mr-panel-body\">\n<div class=\"mr-node-grid\" data-ref=\"nodes\"></div>\n</div>\n<div class=\"mr-pager\" data-ref=\"pager\"></div>\n</div>\n",
+                "contentPartials": [],
+                "defaultContent": "\r\n<div class=\"mr-panel mr-panel-paged mr-control-panel\">\r\n<div class=\"mr-header mr-header-flex\">\r\n<div class=\"mr-title\">CONTROL PLANE HEALTH</div>\r\n<div class=\"mr-header-summary\" style=\"color:rgb(148,163,184)\">Unknown</div>\r\n</div>\r\n<div class=\"mr-panel-body\"><div class=\"mr-empty\">Control Plane health data unavailable.</div></div>\r\n<div class=\"mr-pager\">\r\n<span>0 controllers</span>\r\n<div class=\"mr-pager-controls\">\r\n<button type=\"button\" disabled>&#8249;</button>\r\n<span>0 / 0</span>\r\n<button type=\"button\" disabled>&#8250;</button>\r\n</div>\r\n</div>\r\n</div>\r\n",
+                "editor": {
+                  "format": "auto",
+                  "language": "html"
+                },
+                "editors": [
+                  "styles",
+                  "afterRender"
+                ],
+                "externalStyles": [],
+                "helpers": "",
+                "renderMode": "data",
+                "styles": "\r\n.mr-panel {\r\n    --mr-blue: rgb(59,130,246);\r\n    --mr-green: rgb(34,197,94);\r\n    --mr-red: rgb(239,68,68);\r\n    --mr-yellow: rgb(234,179,8);\r\n    --mr-gray: rgb(148,163,184);\r\n    --mr-border: rgba(148,163,184,.22);\r\n    --mr-surface: rgba(148,163,184,.045);\r\n    font-family: 'Segoe UI', Roboto, Arial, sans-serif;\r\n    width: 100%;\r\n    box-sizing: border-box;\r\n    overflow: visible;\r\n    font-size: 12px;\r\n}\r\n\r\n.mr-panel * {\r\n    box-sizing: border-box;\r\n}\r\n\r\n.mr-header {\r\n    background: linear-gradient(\r\n        90deg,\r\n        rgb(30,58,95),\r\n        rgb(22,30,44)\r\n    );\r\n    border: 1px solid rgba(59,130,246,.20);\r\n    border-left: 3px solid rgb(59,130,246);\r\n    border-radius: 5px;\r\n    padding: 8px 12px;\r\n    margin-bottom: 8px;\r\n    color: rgb(219,234,254);\r\n}\r\n\r\n.mr-title {\r\n    font-size: 13px;\r\n    font-weight: 700;\r\n    letter-spacing: .5px;\r\n    line-height: 1.2;\r\n}\r\n\r\n.mr-header-summary {\r\n    font-size: 11px;\r\n    font-weight: 600;\r\n    white-space: nowrap;\r\n}\r\n\r\n.mr-summary {\r\n    display: grid;\r\n    grid-template-columns: repeat(4,minmax(0,1fr));\r\n    gap: 8px;\r\n    margin-bottom: 12px;\r\n}\r\n\r\n.mr-kpi {\r\n    background: var(--mr-surface);\r\n    border: 1px solid var(--mr-border);\r\n    border-radius: 6px;\r\n    padding: 9px 12px;\r\n}\r\n\r\n.mr-kpi-label {\r\n    font-size: 10px;\r\n    font-weight: 600;\r\n    letter-spacing: .4px;\r\n    opacity: .75;\r\n}\r\n\r\n.mr-kpi-value {\r\n    font-size: 27px;\r\n    line-height: 1.2;\r\n    font-weight: 700;\r\n    margin-top: 4px;\r\n}\r\n\r\n.mr-section {\r\n    margin-top: 10px;\r\n}\r\n\r\n.mr-section-header {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    gap: 8px;\r\n    font-size: 11px;\r\n    font-weight: 700;\r\n    letter-spacing: .5px;\r\n    margin-bottom: 7px;\r\n}\r\n\r\n.mr-section-summary {\r\n    font-size: 11px;\r\n    font-weight: 600;\r\n}\r\n\r\n.mr-node-grid {\r\n    display: grid;\r\n    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));\r\n    gap: 8px;\r\n}\r\n\r\n.mr-node {\r\n    border: 1px solid var(--mr-border);\r\n    border-left: 3px solid var(--mr-gray);\r\n    border-radius: 6px;\r\n    background: var(--mr-surface);\r\n    padding: 10px;\r\n    min-width: 0;\r\n}\r\n\r\n.mr-node.healthy {\r\n    border-left-color: var(--mr-green);\r\n}\r\n\r\n.mr-node.unhealthy {\r\n    border-left-color: var(--mr-red);\r\n}\r\n\r\n.mr-node.unknown {\r\n    border-left-color: var(--mr-gray);\r\n}\r\n\r\n.mr-node-header {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 9px;\r\n    padding-bottom: 8px;\r\n    margin-bottom: 5px;\r\n    border-bottom: 1px solid var(--mr-border);\r\n}\r\n\r\n.mr-node-icon {\r\n    color: var(--mr-blue);\r\n    width: 25px;\r\n    height: 25px;\r\n    flex-shrink: 0;\r\n}\r\n\r\n.mr-node-name {\r\n    font-size: 13px;\r\n    font-weight: 700;\r\n    overflow-wrap: anywhere;\r\n}\r\n\r\n.mr-process {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    padding: 5px 0;\r\n    gap: 8px;\r\n}\r\n\r\n.mr-process-name {\r\n    font-size: 11px;\r\n    opacity: .85;\r\n}\r\n\r\n.mr-process-state {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 5px;\r\n    font-size: 11px;\r\n    font-weight: 600;\r\n}\r\n\r\n.mr-dot {\r\n    width: 7px;\r\n    height: 7px;\r\n    border-radius: 50%;\r\n    background: currentColor;\r\n}\r\n\r\n.mr-node-status {\r\n    margin-top: 7px;\r\n    padding: 5px;\r\n    border-radius: 4px;\r\n    text-align: center;\r\n    font-size: 10px;\r\n    font-weight: 700;\r\n    letter-spacing: .6px;\r\n}\r\n\r\n.mr-text-healthy {\r\n    color: var(--mr-green);\r\n}\r\n\r\n.mr-text-unhealthy {\r\n    color: var(--mr-red);\r\n}\r\n\r\n.mr-text-unknown {\r\n    color: var(--mr-gray);\r\n}\r\n\r\n.mr-bg-healthy {\r\n    background: rgba(34,197,94,.09);\r\n}\r\n\r\n.mr-bg-unhealthy {\r\n    background: rgba(239,68,68,.09);\r\n}\r\n\r\n.mr-bg-unknown {\r\n    background: rgba(148,163,184,.09);\r\n}\r\n\r\n.mr-empty {\r\n    padding: 16px;\r\n    text-align: center;\r\n    border: 1px dashed var(--mr-border);\r\n    border-radius: 6px;\r\n    color: var(--mr-gray);\r\n    font-size: 11px;\r\n}\r\n\r\n@media (max-width: 600px) {\r\n    .mr-summary {\r\n        grid-template-columns: repeat(2,minmax(0,1fr));\r\n    }\r\n\r\n    .mr-node-grid {\r\n        grid-template-columns: repeat(auto-fit,minmax(145px,1fr));\r\n    }\r\n}\r\n\r\n\r\n\r\n/* Compact Entity Cards */\r\n\r\n\r\n.mr-panel .mr-header-flex {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    gap: 8px;\r\n}\r\n\r\n.mr-panel .mr-header-summary {\r\n    font-size: 11px;\r\n    font-weight: 600;\r\n    text-align: right;\r\n    white-space: nowrap;\r\n}\r\n\r\n.mr-panel .mr-node-grid {\r\n    display: grid;\r\n    grid-template-columns: repeat(4,minmax(0,1fr));\r\n    gap: 6px;\r\n}\r\n\r\n.mr-panel .mr-node {\r\n    padding: 7px 8px;\r\n    min-width: 0;\r\n    transition: background .15s, border-color .15s;\r\n}\r\n\r\n.mr-panel .mr-node:hover {\r\n    background: rgba(148,163,184,.09);\r\n}\r\n\r\n.mr-panel .mr-node-header {\r\n    gap: 6px;\r\n    padding-bottom: 5px;\r\n    margin-bottom: 3px;\r\n}\r\n\r\n.mr-panel .mr-node-icon {\r\n    width: 18px;\r\n    height: 18px;\r\n}\r\n\r\n.mr-panel .mr-node-name {\r\n    font-size: 12px;\r\n    font-weight: 600;\r\n    overflow-wrap: anywhere;\r\n}\r\n\r\n.mr-panel .mr-process {\r\n    padding: 3px 0;\r\n    gap: 4px;\r\n}\r\n\r\n.mr-panel .mr-process-name {\r\n    font-size: 11px;\r\n    min-width: 0;\r\n    overflow-wrap: anywhere;\r\n}\r\n\r\n.mr-panel .mr-state-icon {\r\n    display: inline-flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    width: 16px;\r\n    height: 16px;\r\n    flex-shrink: 0;\r\n}\r\n\r\n.mr-panel .mr-state-icon svg {\r\n    width: 15px;\r\n    height: 15px;\r\n}\r\n\r\n.mr-panel .mr-node-status {\r\n    margin-top: 5px;\r\n    padding: 4px;\r\n    font-size: 9px;\r\n    letter-spacing: .4px;\r\n}\r\n\r\n.mr-panel .mr-pager {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    gap: 8px;\r\n    margin-top: 7px;\r\n    font-size: 10px;\r\n}\r\n\r\n.mr-panel .mr-pager[hidden] {\r\n    display: none !important;\r\n}\r\n\r\n.mr-panel .mr-pager-controls {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 8px;\r\n}\r\n\r\n.mr-panel .mr-pager button {\r\n    width: 25px;\r\n    height: 23px;\r\n    border: 1px solid var(--mr-border);\r\n    border-radius: 4px;\r\n    background: var(--mr-surface);\r\n    color: inherit;\r\n    cursor: pointer;\r\n}\r\n\r\n.mr-panel .mr-pager button:hover:not(:disabled) {\r\n    background: rgba(59,130,246,.15);\r\n}\r\n\r\n.mr-panel .mr-pager button:disabled {\r\n    opacity: .3;\r\n    cursor: default;\r\n}\r\n\r\n.mr-panel .mr-empty {\r\n    grid-column: 1 / -1;\r\n}\r\n\r\n.mr-panel.mr-panel-paged {display:flex;flex-direction:column;height:100%;min-height:0;overflow:visible;}\r\n.mr-panel.mr-panel-paged .mr-header {flex:0 0 auto;margin-bottom:7px;}\r\n.mr-panel.mr-panel-paged .mr-panel-body {flex:1 0 auto;min-height:0;}\r\n.mr-panel.mr-panel-paged .mr-pager {flex:0 0 auto;margin-top:auto;padding:6px 2px 0;border-top:1px solid var(--mr-border);min-height:30px;}\r\n.mr-panel .mr-node-grid {grid-template-columns:repeat(var(--mr-columns,3),minmax(0,1fr));grid-auto-rows:auto;align-items:stretch;gap:6px;}\r\n.mr-panel .mr-node {display:flex;flex-direction:column;}\r\n.mr-panel .mr-node-status {margin-top:auto;}\r\n.mr-worker-panel {--mr-columns:4;}\r\n.mr-worker-panel .mr-node {min-height:112px;}\r\n.mr-control-panel {--mr-columns:3;}\r\n.mr-certificate-panel {--mr-columns:3;}\r\n.mr-certificate-panel .mr-node {min-height:112px;}\r\n.mr-certificate-value {display:flex;align-items:baseline;gap:6px;padding:2px 0;}\r\n.mr-certificate-days {font-size:25px;font-weight:700;line-height:1.1;}\r\n.mr-certificate-label {font-size:10px;opacity:.75;}\r\n.mr-certificate-date {font-size:11px;opacity:.85;margin-bottom:5px;}\r\n\r\n\r\n/* ==================================================\r\n   M-RAY 2.0 — CONNECTIVITY\r\n   ================================================== */\r\n\r\n.mr-panel .mr-connectivity {\r\n    display: grid;\r\n    grid-template-columns: repeat(2,minmax(0,1fr));\r\n    gap: 6px;\r\n    padding: 5px 0;\r\n    margin-bottom: 6px;\r\n    border-bottom: 1px solid var(--mr-border);\r\n}\r\n\r\n.mr-panel .mr-connectivity-item {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    gap: 5px;\r\n    font-size: 10px;\r\n    min-width: 0;\r\n}\r\n\r\n/* ==================================================\r\n   M-RAY 2.0 — RESOURCE UTILIZATION\r\n   ================================================== */\r\n\r\n.mr-panel .mr-card-section-title {\r\n    font-size: 9px;\r\n    font-weight: 700;\r\n    letter-spacing: .5px;\r\n    opacity: .65;\r\n    margin-bottom: 5px;\r\n}\r\n\r\n.mr-panel .mr-resource-section {\r\n    padding: 4px 0 7px;\r\n    margin-bottom: 5px;\r\n    border-bottom: 1px solid var(--mr-border);\r\n}\r\n\r\n.mr-panel .mr-resource {\r\n    margin-bottom: 6px;\r\n}\r\n\r\n.mr-panel .mr-resource-header {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    gap: 6px;\r\n    margin-bottom: 3px;\r\n}\r\n\r\n.mr-panel .mr-resource-label {\r\n    font-size: 10px;\r\n    font-weight: 500;\r\n    opacity: .85;\r\n}\r\n\r\n.mr-panel .mr-resource-value {\r\n    font-size: 11px;\r\n    font-weight: 600;\r\n    font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.mr-panel .mr-resource-track {\r\n    height: 5px;\r\n    width: 100%;\r\n    border-radius: 4px;\r\n    background: rgba(148,163,184,.15);\r\n    overflow: hidden;\r\n}\r\n\r\n.mr-panel .mr-resource-fill {\r\n    height: 100%;\r\n    border-radius: 4px;\r\n    transition: width .25s ease;\r\n}\r\n\r\n.mr-panel .mr-fs-details {\r\n    font-size: 9px;\r\n    opacity: .65;\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    white-space: nowrap;\r\n    margin-top: 3px;\r\n}\r\n\r\n/* ==================================================\r\n   M-RAY 2.0 — KUBERNETES COMPONENTS\r\n   ================================================== */\r\n\r\n.mr-panel .mr-component-section {\r\n    padding: 4px 0 7px;\r\n}\r\n\r\n.mr-panel .mr-component-section .mr-process {\r\n    padding: 2px 0;\r\n    min-height: 20px;\r\n}\r\n\r\n/* ==================================================\r\n   M-RAY 2.0 — ADDITIONAL STATUS\r\n   ================================================== */\r\n\r\n.mr-panel .mr-node.degraded {\r\n    border-left-color: var(--mr-yellow);\r\n}\r\n\r\n.mr-panel .mr-text-degraded {\r\n    color: var(--mr-yellow);\r\n}\r\n\r\n.mr-panel .mr-bg-degraded {\r\n    background: rgba(234,179,8,.09);\r\n}\r\n\r\n/* ==================================================\r\n   M-RAY 2.0 — CONTROL PLANE LAYOUT\r\n   ================================================== */\r\n\r\n.mr-control-panel .mr-node {\r\n    min-width: 0;\r\n    padding: 8px 10px;\r\n}\r\n\r\n.mr-control-panel .mr-node-status {\r\n    margin-top: auto;\r\n}\r\n\r\n.mr-control-panel .mr-node-grid {\r\n    align-items: stretch;\r\n    gap: 8px;\r\n}\r\n\r\n\r\n.mr-control-panel .mr-node-grid {\r\n    grid-template-columns: repeat(3,minmax(0,1fr));\r\n    grid-auto-rows: auto;\r\n    align-items: stretch;\r\n    gap: 8px;\r\n}\r\n\r\n.mr-control-panel .mr-node {\r\n    width: 100%;\r\n    min-width: 0;\r\n}\r\n\r\n\r\n/* ==================================================\r\n   M-RAY 2.0 — VISUAL REFINEMENT\r\n   ================================================== */\r\n\r\n.mr-panel {\r\n    font-family: \"Segoe UI\", Roboto, Arial, sans-serif;\r\n    font-size: 12px;\r\n\r\n    --mr-font-title: 14px;\r\n    --mr-font-host: 14px;\r\n    --mr-font-section: 10px;\r\n    --mr-font-label: 12px;\r\n    --mr-font-value: 14px;\r\n    --mr-font-detail: 10px;\r\n    --mr-font-status: 11px;\r\n}\r\n\r\n/* PANEL HEADER */\r\n\r\n.mr-panel .mr-header {\r\n    min-height: 36px;\r\n    padding: 8px 12px;\r\n    margin-bottom: 8px;\r\n}\r\n\r\n.mr-panel .mr-title {\r\n    font-size: var(--mr-font-title);\r\n    font-weight: 700;\r\n    letter-spacing: .4px;\r\n}\r\n\r\n.mr-panel .mr-header-summary {\r\n    font-size: 12px;\r\n    font-weight: 600;\r\n}\r\n\r\n/* NODE CARDS */\r\n\r\n.mr-panel .mr-node {\r\n    padding: 10px;\r\n    border-radius: 7px;\r\n    min-width: 0;\r\n    width: 100%;\r\n}\r\n\r\n.mr-panel .mr-node-header {\r\n    min-height: 27px;\r\n    padding-bottom: 7px;\r\n    margin-bottom: 5px;\r\n    gap: 8px;\r\n}\r\n\r\n.mr-panel .mr-node-name {\r\n    font-size: var(--mr-font-host);\r\n    font-weight: 600;\r\n    letter-spacing: .2px;\r\n}\r\n\r\n.mr-panel .mr-node-icon {\r\n    width: 20px;\r\n    height: 20px;\r\n}\r\n\r\n/* CONNECTIVITY */\r\n\r\n.mr-panel .mr-connectivity {\r\n    padding: 5px 0 7px;\r\n    margin-bottom: 7px;\r\n    gap: 10px;\r\n}\r\n\r\n.mr-panel .mr-connectivity-item {\r\n    font-size: 11px;\r\n    font-weight: 500;\r\n}\r\n\r\n/* SECTION TITLES */\r\n\r\n.mr-panel .mr-card-section-title {\r\n    font-size: var(--mr-font-section);\r\n    font-weight: 700;\r\n    letter-spacing: .6px;\r\n    opacity: .80;\r\n    margin-bottom: 7px;\r\n}\r\n\r\n/* LINUX RESOURCES */\r\n\r\n.mr-panel .mr-resource-section {\r\n    padding: 4px 0 8px;\r\n    margin-bottom: 6px;\r\n}\r\n\r\n.mr-panel .mr-resource {\r\n    margin-bottom: 7px;\r\n}\r\n\r\n.mr-panel .mr-resource-header {\r\n    margin-bottom: 4px;\r\n}\r\n\r\n.mr-panel .mr-resource-label {\r\n    font-size: var(--mr-font-label);\r\n    font-weight: 500;\r\n    opacity: .9;\r\n}\r\n\r\n.mr-panel .mr-resource-value {\r\n    font-size: var(--mr-font-value);\r\n    font-weight: 600;\r\n    font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.mr-panel .mr-resource-track {\r\n    height: 6px;\r\n    border-radius: 4px;\r\n    background: rgba(148,163,184,.15);\r\n}\r\n\r\n.mr-panel .mr-resource-fill {\r\n    border-radius: 4px;\r\n}\r\n\r\n.mr-panel .mr-fs-details {\r\n    font-size: var(--mr-font-detail);\r\n    opacity: .75;\r\n    margin-top: 4px;\r\n}\r\n\r\n/* KUBERNETES COMPONENTS */\r\n\r\n.mr-panel .mr-component-section {\r\n    padding: 4px 0 8px;\r\n}\r\n\r\n.mr-panel .mr-component-section .mr-process {\r\n    padding: 3px 0;\r\n    min-height: 23px;\r\n}\r\n\r\n.mr-panel .mr-process-name {\r\n    font-size: var(--mr-font-label);\r\n    font-weight: 400;\r\n    opacity: .9;\r\n}\r\n\r\n.mr-panel .mr-state-icon {\r\n    width: 17px;\r\n    height: 17px;\r\n}\r\n\r\n.mr-panel .mr-state-icon svg {\r\n    width: 16px;\r\n    height: 16px;\r\n}\r\n\r\n/* HEALTH STATUS */\r\n\r\n.mr-panel .mr-node-status {\r\n    font-size: var(--mr-font-status);\r\n    font-weight: 700;\r\n    letter-spacing: .5px;\r\n    padding: 6px;\r\n    min-height: 25px;\r\n    border-radius: 4px;\r\n    margin-top: auto;\r\n}\r\n\r\n/* CERTIFICATES */\r\n\r\n.mr-panel .mr-certificate-days {\r\n    font-size: 30px;\r\n    font-weight: 700;\r\n    line-height: 1.15;\r\n    font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.mr-panel .mr-certificate-label {\r\n    font-size: 11px;\r\n    opacity: .8;\r\n}\r\n\r\n.mr-panel .mr-certificate-date {\r\n    font-size: 12px;\r\n    margin-bottom: 8px;\r\n}\r\n\r\n/* PAGINATION */\r\n\r\n.mr-panel .mr-pager {\r\n    font-size: 11px;\r\n    min-height: 32px;\r\n    padding: 6px 2px 0;\r\n}\r\n\r\n.mr-panel .mr-pager button {\r\n    width: 27px;\r\n    height: 25px;\r\n}\r\n\r\n/* GRID STANDARD */\r\n\r\n.mr-panel .mr-node-grid {\r\n    gap: 8px;\r\n    align-items: stretch;\r\n    grid-auto-rows: auto;\r\n}\r\n\r\n.mr-control-panel {\r\n    --mr-columns: 3;\r\n}\r\n\r\n.mr-worker-panel {\r\n    --mr-columns: 2;\r\n}\r\n\r\n.mr-certificate-panel {\r\n    --mr-columns: 3;\r\n}\r\n\r\n.mr-control-panel .mr-node-grid {\r\n    grid-template-columns: repeat(3,minmax(0,1fr));\r\n}\r\n\r\n.mr-worker-panel .mr-node-grid {\r\n    grid-template-columns: repeat(2,minmax(0,1fr));\r\n}\r\n\r\n.mr-certificate-panel .mr-node-grid {\r\n    grid-template-columns: repeat(3,minmax(0,1fr));\r\n}\r\n\r\n.mr-panel .mr-resource-value[style*=\"--mr-blue\"] {\r\n    color: rgb(147,197,253) !important;\r\n}",
+                "wrap": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  }
+                },
+                "overrides": []
+              }
+            }
+          },
+          "transparent": true
+        }
+      },
+      "panel-7": {
+        "kind": "Panel",
+        "spec": {
+          "id": 7,
+          "title": "",
+          "description": "Provides individual infrastructure health status for Kubernetes Worker nodes, monitoring essential Kubelet and Container Runtime process availability.\nSupports dynamic node visualization, health-based prioritization and pagination for scalable cluster monitoring.\nScope: Kubernetes infrastructure process availability.",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "adyf7oz4cqvwgd"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Alias",
+                              "defaultParams": [],
+                              "name": "setAlias",
+                              "params": [
+                                {
+                                  "name": "alias",
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "WORKER|KUBELET|$__zbx_host_name"
+                            ],
+                            "text": "setAlias()"
+                          }
+                        ],
+                        "group": {
+                          "filter": "/^$environment\\/WORKER$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "Kubernetes: Kubelet process count"
+                        },
+                        "itemTag": {
+                          "filter": "subcomponent: kubelet"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 13,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "Worker Kubelet",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "adyf7oz4cqvwgd"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Alias",
+                              "defaultParams": [],
+                              "name": "setAlias",
+                              "params": [
+                                {
+                                  "name": "alias",
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "WORKER|RUNTIME|$__zbx_host_name"
+                            ],
+                            "text": "setAlias()"
+                          }
+                        ],
+                        "group": {
+                          "filter": "/^$environment\\/WORKER$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "Kubernetes: Containerd process count"
+                        },
+                        "itemTag": {
+                          "filter": "subcomponent: runtime"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 13,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "Worker Containerd",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "adyf7oz4cqvwgd"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Alias",
+                              "defaultParams": [],
+                              "name": "setAlias",
+                              "params": [
+                                {
+                                  "name": "alias",
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "WORKER|ICMP|$__zbx_host_name"
+                            ],
+                            "text": "setAlias()"
+                          }
+                        ],
+                        "group": {
+                          "filter": "/^$environment\\/WORKER$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "ICMP - Ping"
+                        },
+                        "itemTag": {
+                          "filter": "component: system"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 13,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "Worker Ping",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "adyf7oz4cqvwgd"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Alias",
+                              "defaultParams": [],
+                              "name": "setAlias",
+                              "params": [
+                                {
+                                  "name": "alias",
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "WORKER|AGENT|$__zbx_host_name"
+                            ],
+                            "text": "setAlias()"
+                          }
+                        ],
+                        "group": {
+                          "filter": "/^$environment\\/WORKER$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "Zabbix Agent - Availability"
+                        },
+                        "itemTag": {
+                          "filter": "component: zabbix"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 13,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "Worker Agent",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "adyf7oz4cqvwgd"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Alias",
+                              "defaultParams": [],
+                              "name": "setAlias",
+                              "params": [
+                                {
+                                  "name": "alias",
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "WORKER|CPU|$__zbx_host_name"
+                            ],
+                            "text": "setAlias()"
+                          }
+                        ],
+                        "group": {
+                          "filter": "/^$environment\\/WORKER$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "CPU Utilization"
+                        },
+                        "itemTag": {
+                          "filter": "component: cpu"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 13,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "Worker CPU",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "adyf7oz4cqvwgd"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Alias",
+                              "defaultParams": [],
+                              "name": "setAlias",
+                              "params": [
+                                {
+                                  "name": "alias",
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "WORKER|MEMORY|$__zbx_host_name"
+                            ],
+                            "text": "setAlias()"
+                          }
+                        ],
+                        "group": {
+                          "filter": "/^$environment\\/WORKER$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "Memory Utilization in %"
+                        },
+                        "itemTag": {
+                          "filter": "component: memory"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 13,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "Worker Memory",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "adyf7oz4cqvwgd"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Alias",
+                              "defaultParams": [
+                                "/(.*)/",
+                                "$1"
+                              ],
+                              "name": "replaceAlias",
+                              "params": [
+                                {
+                                  "name": "regexp",
+                                  "type": "string"
+                                },
+                                {
+                                  "name": "newAlias",
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "/^.*?File System\\s+(.+?)\\s+Used Space \\(percentage\\)$/",
+                              "WORKER|FS|$__zbx_host_name|$1"
+                            ],
+                            "text": "replaceAlias(/(.*)/, $1)"
+                          }
+                        ],
+                        "group": {
+                          "filter": "/^$environment\\/WORKER$/"
+                        },
+                        "host": {
+                          "filter": "/.*/"
+                        },
+                        "item": {
+                          "filter": "/^File System .+ Used Space \\(percentage\\)$/"
+                        },
+                        "itemTag": {
+                          "filter": "component: filesystem"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "default",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 13,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "Worker Storage",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [
+                {
+                  "kind": "Transformation",
+                  "group": "reduce",
+                  "spec": {
+                    "options": {
+                      "reducers": [
+                        "lastNotNull"
+                      ]
+                    }
+                  }
+                }
+              ],
+              "queryOptions": {
+                "timeFrom": "1h",
+                "interval": "1m",
+                "hideTimeOverride": true
+              }
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "marcusolsson-dynamictext-panel",
+            "version": "6.3.1",
+            "spec": {
+              "options": {
+                "afterRender": "\n(() => {\n\n    const root = context.element;\n\n    if (!root) return;\n\n    const grid = root.querySelector('[data-ref=\"nodes\"]');\n    const summary = root.querySelector('[data-ref=\"health-summary\"]');\n    const pager = root.querySelector('[data-ref=\"pager\"]');\n\n    if (!grid || !summary || !pager) return;\n\n    // ==================================================\n    // CONFIGURATION\n    // ==================================================\n\n    const ROLE = \"WORKER\";\n    const MAX_COLUMNS = 2;\n    const MAX_ROWS = 2;\n    const PAGE_SIZE = MAX_COLUMNS * MAX_ROWS;\n\n    const thresholds = {\n        CPU:    { warning: 95, critical: 99 },\n        MEMORY: { warning: 90, critical: 99 },\n        FS:     { warning: 90, critical: 95 }\n    };\n\n    const connectivity = [\n        { key: \"ICMP\", label: \"ICMP\" },\n        { key: \"AGENT\", label: \"Agent\" }\n    ];\n\n    const components = [\n        { key: \"KUBELET\", label: \"Kubelet\" },\n        { key: \"RUNTIME\", label: \"Containerd\" }\n    ];\n\n    const colors = {\n        healthy: \"var(--mr-green)\",\n        degraded: \"var(--mr-yellow)\",\n        unhealthy: \"var(--mr-red)\",\n        unknown: \"var(--mr-gray)\",\n        normal: \"var(--mr-blue)\"\n    };\n\n    const priority = {\n        unhealthy: 0,\n        unknown: 1,\n        degraded: 2,\n        healthy: 3\n    };\n\n    const nodes = new Map();\n\n    let invalidAliases = 0;\n\n    // ==================================================\n    // UTILITIES\n    // ==================================================\n\n    const escape = value =>\n        String(value ?? \"\").replace(/[&<>\"']/g, char => ({\n            \"&\": \"&amp;\",\n            \"<\": \"&lt;\",\n            \">\": \"&gt;\",\n            '\"': \"&quot;\",\n            \"'\": \"&#39;\"\n        })[char]);\n\n    function normalize(value) {\n\n        if (\n            value === null ||\n            value === undefined ||\n            typeof value === \"boolean\" ||\n            String(value).trim() === \"\"\n        ) return null;\n\n        const number = Number(value);\n\n        return Number.isFinite(number) && number >= 0\n            ? number\n            : null;\n    }\n\n    function normalizePercentage(value) {\n\n        const number = normalize(value);\n\n        return number !== null && number <= 100\n            ? number\n            : null;\n    }\n\n    function normalizeInteger(value) {\n\n        const number = normalize(value);\n\n        return Number.isInteger(number)\n            ? number\n            : null;\n    }\n\n    function formatPercentage(value) {\n\n        return value === null\n            ? \"—\"\n            : `${value.toFixed(1)}%`;\n    }\n\n    function fieldValue(field, index) {\n\n        if (!field?.values) return null;\n\n        return typeof field.values.get === \"function\"\n            ? field.values.get(index)\n            : field.values[index];\n    }\n\n    // ==================================================\n    // NODE INVENTORY\n    // ==================================================\n\n    function createNode(hostname) {\n\n        return {\n            hostname,\n            role: ROLE,\n\n            connectivity: {\n                ICMP: null,\n                AGENT: null\n            },\n\n            capacity: {\n                CPU: null,\n                MEMORY: null,\n                filesystems: new Map()\n            },\n\n            components: {\n                KUBELET: null,\n                RUNTIME: null\n            }\n        };\n    }\n\n    // ==================================================\n    // DATA COLLECTION\n    // ==================================================\n\n    function addMetric(alias, value) {\n\n        const parts = String(alias ?? \"\").split(\"|\");\n\n        if (parts.length < 3) return;\n\n        const role = parts[0].trim().toUpperCase();\n        const metric = parts[1].trim().toUpperCase();\n        const hostname = parts[2].trim().toUpperCase();\n\n        if (role !== ROLE) return;\n\n        if (\n            !hostname ||\n            hostname === \"KUBERNETES\" ||\n            hostname.includes(\"$__ZBX_\")\n        ) {\n            invalidAliases++;\n            return;\n        }\n\n        let filesystem = null;\n\n        if (metric === \"FS\") {\n\n            if (parts.length < 4) {\n                invalidAliases++;\n                return;\n            }\n\n            filesystem = parts.slice(3).join(\"|\").trim();\n\n            const match = filesystem.match(\n                /^File System\\s+(.+?)\\s+Used Space \\(percentage\\)$/i\n            );\n\n            if (match) {\n                filesystem = match[1];\n            }\n\n            if (!filesystem.startsWith(\"/\")) {\n                invalidAliases++;\n                return;\n            }\n\n        } else if (parts.length !== 3) {\n\n            invalidAliases++;\n            return;\n        }\n\n        const supported =\n            metric === \"FS\" ||\n            metric === \"CPU\" ||\n            metric === \"MEMORY\" ||\n            connectivity.some(m => m.key === metric) ||\n            components.some(m => m.key === metric);\n\n        if (!supported) return;\n\n        if (!nodes.has(hostname)) {\n            nodes.set(hostname, createNode(hostname));\n        }\n\n        const node = nodes.get(hostname);\n\n        // Connectivity\n\n        if (metric === \"ICMP\" || metric === \"AGENT\") {\n\n            const number = normalizeInteger(value);\n\n            node.connectivity[metric] =\n                number === 0 || number === 1\n                    ? number\n                    : null;\n\n            return;\n        }\n\n        // CPU and memory\n\n        if (metric === \"CPU\" || metric === \"MEMORY\") {\n\n            node.capacity[metric] =\n                normalizePercentage(value);\n\n            return;\n        }\n\n        // Filesystems\n\n        if (metric === \"FS\") {\n\n            node.capacity.filesystems.set(\n                filesystem,\n                normalizePercentage(value)\n            );\n\n            return;\n        }\n\n        // Kubernetes components\n\n        node.components[metric] =\n            normalizeInteger(value);\n    }\n\n    // ==================================================\n    // GRAFANA DATA FRAMES\n    // ==================================================\n\n    const frames =\n        context.panel?.data?.series ??\n        context.panelData?.series ??\n        [];\n\n    let processedRows = 0;\n\n    frames.forEach(frame => {\n\n        const fields = frame.fields ?? [];\n\n        const aliasField = fields.find(\n            field => field.name === \"Field\"\n        );\n\n        const valueField = fields.find(\n            field => /^Last(?:\\s*\\*)?$/i.test(field.name)\n        );\n\n        if (!aliasField || !valueField) return;\n\n        const length =\n            frame.length ??\n            aliasField.values?.length ??\n            0;\n\n        for (let i = 0; i < length; i++) {\n\n            addMetric(\n                fieldValue(aliasField, i),\n                fieldValue(valueField, i)\n            );\n\n            processedRows++;\n        }\n    });\n\n    // Business Text fallback\n\n    function readRows(input) {\n\n        if (Array.isArray(input)) {\n            input.forEach(readRows);\n            return;\n        }\n\n        if (!input || typeof input !== \"object\") {\n            return;\n        }\n\n        if (\"Field\" in input) {\n\n            addMetric(\n                input.Field,\n                input[\"Last *\"] ?? input.Last\n            );\n        }\n    }\n\n    if (processedRows === 0) {\n        readRows(context.data);\n    }\n\n    // ==================================================\n    // FILESYSTEM ANALYSIS\n    // ==================================================\n\n    function getFilesystems(node) {\n\n        return Array.from(\n            node.capacity.filesystems.entries()\n        )\n        .map(([path, value]) => ({\n            path,\n            value\n        }))\n        .sort((a, b) =>\n            (b.value ?? -1) - (a.value ?? -1) ||\n            a.path.localeCompare(b.path)\n        );\n    }\n\n    function getHighestFilesystem(node) {\n\n        return getFilesystems(node).find(\n            filesystem => filesystem.value !== null\n        ) ?? {\n            path: \"—\",\n            value: null\n        };\n    }\n\n    // ==================================================\n    // STATUS CLASSIFICATION\n    // ==================================================\n\n    function getBinaryStatus(value) {\n\n        if (value === null) return \"unknown\";\n\n        return value === 1\n            ? \"healthy\"\n            : \"unhealthy\";\n    }\n\n    function getComponentStatus(value) {\n\n        if (value === null) return \"unknown\";\n\n        return value > 0\n            ? \"healthy\"\n            : \"unhealthy\";\n    }\n\n    function getCapacityStatus(metric, value) {\n\n        if (value === null) return \"unknown\";\n\n        const limit = thresholds[metric];\n\n        if (!limit) return \"normal\";\n\n        if (value >= limit.critical) {\n            return \"unhealthy\";\n        }\n\n        if (value >= limit.warning) {\n            return \"degraded\";\n        }\n\n        return \"normal\";\n    }\n\n    function getNodeStatus(node) {\n\n        const serviceValues = [\n            ...Object.values(node.connectivity),\n            ...Object.values(node.components)\n        ];\n\n        // Confirmed component or connectivity failure\n\n        if (serviceValues.some(value => value === 0)) {\n            return \"unhealthy\";\n        }\n\n        const filesystems = getFilesystems(node);\n        const highestFS = getHighestFilesystem(node);\n\n        // Incomplete monitoring data\n\n        if (\n            serviceValues.some(value => value === null) ||\n            node.capacity.CPU === null ||\n            node.capacity.MEMORY === null ||\n            highestFS.value === null ||\n            filesystems.some(fs => fs.value === null)\n        ) {\n            return \"unknown\";\n        }\n\n        const capacityStates = [\n            getCapacityStatus(\"CPU\", node.capacity.CPU),\n            getCapacityStatus(\"MEMORY\", node.capacity.MEMORY),\n            getCapacityStatus(\"FS\", highestFS.value)\n        ];\n\n        // Capacity risk is not service unavailability\n\n        if (\n            capacityStates.some(\n                status =>\n                    status === \"degraded\" ||\n                    status === \"unhealthy\"\n            )\n        ) {\n            return \"degraded\";\n        }\n\n        return \"healthy\";\n    }\n\n    // ==================================================\n    // INVENTORY AND PRIORITY\n    // ==================================================\n\n    const inventory = Array.from(nodes.values())\n        .map(node => ({\n            ...node,\n            status: getNodeStatus(node)\n        }))\n        .sort((a, b) =>\n            priority[a.status] - priority[b.status] ||\n            a.hostname.localeCompare(b.hostname)\n        );\n\n    const total = inventory.length;\n\n    const counters = {\n        healthy: 0,\n        degraded: 0,\n        unhealthy: 0,\n        unknown: 0\n    };\n\n    inventory.forEach(node => {\n        counters[node.status]++;\n    });\n\n    // ==================================================\n    // HEADER SUMMARY\n    // ==================================================\n\n    const groupStatus =\n        counters.unhealthy > 0 ? \"unhealthy\" :\n        counters.unknown > 0 || total === 0 ? \"unknown\" :\n        counters.degraded > 0 ? \"degraded\" :\n        \"healthy\";\n\n    summary.style.color = colors[groupStatus];\n\n    summary.textContent = total\n        ? `${counters.healthy} / ${total} Healthy`\n        : \"Unknown\";\n\n    summary.title =\n        `Total: ${total}` +\n        ` | Healthy: ${counters.healthy}` +\n        ` | Degraded: ${counters.degraded}` +\n        ` | Unhealthy: ${counters.unhealthy}` +\n        ` | Unknown: ${counters.unknown}` +\n        ` | Invalid aliases: ${invalidAliases}`;\n\n    // ==================================================\n    // SVG ICONS\n    // ==================================================\n\n    const serverIcon = `<svg class=\"mr-node-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"2\" width=\"18\" height=\"8\" rx=\"2\"/><rect x=\"3\" y=\"14\" width=\"18\" height=\"8\" rx=\"2\"/><path d=\"M7 6h.01M7 18h.01M11 6h6M11 18h6\"/></svg>`;\n\n    const icons = {\n\n        healthy: `<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/></svg>`,\n\n        unhealthy: `<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 8 8 8m0-8-8 8\"/></svg>`,\n\n        unknown: `<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9 9a3 3 0 1 1 3 3v2m0 3h.01\"/></svg>`,\n\n        degraded: `<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 2 21h20L12 3z\"/><path d=\"M12 9v4m0 4h.01\"/></svg>`\n    };\n\n    // ==================================================\n    // RENDER STATUS ICON\n    // ==================================================\n\n    function renderIcon(status, tooltip) {\n\n        return `<span class=\"mr-state-icon\" style=\"color:${colors[status]}\" title=\"${escape(tooltip)}\" role=\"img\" aria-label=\"${escape(tooltip)}\">${icons[status]}</span>`;\n    }\n\n    // ==================================================\n    // RENDER CONNECTIVITY\n    // ==================================================\n\n    function renderConnectivity(node) {\n\n        const content = connectivity.map(metric => {\n\n            const value = node.connectivity[metric.key];\n            const status = getBinaryStatus(value);\n\n            const label =\n                status === \"healthy\" ? \"Available\" :\n                status === \"unhealthy\" ? \"Unavailable\" :\n                \"Unknown\";\n\n            return `<div class=\"mr-connectivity-item\"><span>${metric.label}</span>${renderIcon(status, `${metric.label}: ${label}`)}</div>`;\n\n        }).join(\"\");\n\n        return `<div class=\"mr-connectivity\">${content}</div>`;\n    }\n\n    // ==================================================\n    // RENDER CAPACITY\n    // ==================================================\n\n    function renderCapacity(metric, label, value, tooltip) {\n\n        const status = getCapacityStatus(metric, value);\n        const color = colors[status];\n\n        const width = value === null\n            ? 0\n            : Math.max(0, Math.min(value, 100));\n\n        return `<div class=\"mr-resource\" title=\"${escape(tooltip)}\"><div class=\"mr-resource-header\"><span class=\"mr-resource-label\">${label}</span><span class=\"mr-resource-value\" style=\"color:${color}\">${formatPercentage(value)}</span></div><div class=\"mr-resource-track\"><div class=\"mr-resource-fill\" style=\"width:${width}%;background:${color}\"></div></div></div>`;\n    }\n\n    function renderResources(node) {\n\n        const filesystems = getFilesystems(node);\n        const highestFS = getHighestFilesystem(node);\n\n        const fsTooltip = filesystems.length\n            ? filesystems.map(\n                fs => `${fs.path}: ${formatPercentage(fs.value)}`\n            ).join(\"\\n\")\n            : \"Filesystem data unavailable\";\n\n        const cpu = renderCapacity(\n            \"CPU\",\n            \"CPU\",\n            node.capacity.CPU,\n            `CPU utilization: ${formatPercentage(node.capacity.CPU)}`\n        );\n\n        const memory = renderCapacity(\n            \"MEMORY\",\n            \"Memory\",\n            node.capacity.MEMORY,\n            `Memory utilization: ${formatPercentage(node.capacity.MEMORY)}`\n        );\n\n        const fs = renderCapacity(\n            \"FS\",\n            \"Filesystem\",\n            highestFS.value,\n            fsTooltip\n        );\n\n        const fsDetails = highestFS.value === null\n            ? \"Filesystem data unavailable\"\n            : `Highest: ${highestFS.path} · ${filesystems.length} FS`;\n\n        return `<div class=\"mr-resource-section\"><div class=\"mr-card-section-title\">LINUX RESOURCES</div>${cpu}${memory}${fs}<div class=\"mr-fs-details\" title=\"${escape(fsTooltip)}\">${escape(fsDetails)}</div></div>`;\n    }\n\n    // ==================================================\n    // RENDER KUBERNETES COMPONENTS\n    // ==================================================\n\n    function renderComponent(metric, value) {\n\n        const status = getComponentStatus(value);\n\n        const label =\n            status === \"unknown\" ? \"Unknown\" :\n            status === \"unhealthy\" ? \"Stopped\" :\n            \"Running\";\n\n        const tooltip =\n            `${metric.label}: ${label}` +\n            (value === null ? \"\" : ` (${value})`);\n\n        return `<div class=\"mr-process\"><span class=\"mr-process-name\">${metric.label}</span>${renderIcon(status, tooltip)}</div>`;\n    }\n\n    function renderComponents(node) {\n\n        const content = components.map(metric =>\n            renderComponent(\n                metric,\n                node.components[metric.key]\n            )\n        ).join(\"\");\n\n        return `<div class=\"mr-component-section\"><div class=\"mr-card-section-title\">KUBERNETES COMPONENTS</div>${content}</div>`;\n    }\n\n    // ==================================================\n    // RENDER WORKER CARD\n    // ==================================================\n\n    function renderNode(node) {\n\n        const status = node.status;\n\n        const statusLabels = {\n            healthy: \"HEALTHY\",\n            degraded: \"CAPACITY ATTENTION\",\n            unhealthy: \"UNHEALTHY\",\n            unknown: \"UNKNOWN\"\n        };\n\n        return `<div class=\"mr-node ${status}\" style=\"border-left-color:${colors[status]}\" data-hostname=\"${escape(node.hostname)}\" data-role=\"${ROLE}\"><div class=\"mr-node-header\">${serverIcon}<span class=\"mr-node-name\">${escape(node.hostname)}</span></div>${renderConnectivity(node)}${renderResources(node)}${renderComponents(node)}<div class=\"mr-node-status mr-text-${status} mr-bg-${status}\" style=\"color:${colors[status]}\">${statusLabels[status]}</div></div>`;\n    }\n\n    // ==================================================\n    // PAGINATION\n    // ==================================================\n\n    let page = 0;\n\n    function renderPage() {\n\n        pager.hidden = false;\n\n        // Always preserve four columns\n\n        grid.style.gridTemplateColumns =\n            `repeat(${MAX_COLUMNS},minmax(0,1fr))`;\n\n        if (total === 0) {\n\n            grid.innerHTML = `<div class=\"mr-empty\">Worker Node health data unavailable.</div>`;\n\n            pager.innerHTML = `<span>0 workers</span><div class=\"mr-pager-controls\"><button type=\"button\" disabled>&#8249;</button><span>0 / 0</span><button type=\"button\" disabled>&#8250;</button></div>`;\n\n            return;\n        }\n\n        const pages = Math.ceil(total / PAGE_SIZE);\n\n        page = Math.max(\n            0,\n            Math.min(page, pages - 1)\n        );\n\n        const start = page * PAGE_SIZE;\n        const end = Math.min(start + PAGE_SIZE, total);\n\n        const visible = inventory.slice(start, end);\n\n        grid.innerHTML =\n            visible.map(renderNode).join(\"\");\n\n        pager.innerHTML = `<span>${start + 1}–${end} of ${total} workers</span><div class=\"mr-pager-controls\"><button type=\"button\" data-action=\"prev\" aria-label=\"Previous page\" ${page === 0 ? \"disabled\" : \"\"}>&#8249;</button><span>${page + 1} / ${pages}</span><button type=\"button\" data-action=\"next\" aria-label=\"Next page\" ${page >= pages - 1 ? \"disabled\" : \"\"}>&#8250;</button></div>`;\n\n        const previous = pager.querySelector(\n            '[data-action=\"prev\"]'\n        );\n\n        const next = pager.querySelector(\n            '[data-action=\"next\"]'\n        );\n\n        if (previous) {\n\n            previous.onclick = () => {\n\n                if (page > 0) {\n                    page--;\n                    renderPage();\n                }\n            };\n        }\n\n        if (next) {\n\n            next.onclick = () => {\n\n                if (page < pages - 1) {\n                    page++;\n                    renderPage();\n                }\n            };\n        }\n    }\n\n    // ==================================================\n    // INITIAL RENDER\n    // ==================================================\n\n    renderPage();\n\n})();\n",
+                "content": "\n<div class=\"mr-panel mr-panel-paged mr-worker-panel\">\n<div class=\"mr-header mr-header-flex\">\n<div class=\"mr-title\">WORKER NODE HEALTH</div>\n<div class=\"mr-header-summary\" data-ref=\"health-summary\">Unknown</div>\n</div>\n<div class=\"mr-panel-body\">\n<div class=\"mr-node-grid\" data-ref=\"nodes\"></div>\n</div>\n<div class=\"mr-pager\" data-ref=\"pager\"></div>\n</div>\n",
+                "contentPartials": [],
+                "defaultContent": "\r\n<div class=\"mr-panel mr-panel-paged mr-worker-panel\">\r\n<div class=\"mr-header mr-header-flex\">\r\n<div class=\"mr-title\">WORKER NODE HEALTH</div>\r\n<div class=\"mr-header-summary\" style=\"color:var(--mr-gray)\">Unknown</div>\r\n</div>\r\n<div class=\"mr-panel-body\">\r\n<div class=\"mr-empty\">Worker Node health data unavailable.</div>\r\n</div>\r\n<div class=\"mr-pager\">\r\n<span>0 workers</span>\r\n<div class=\"mr-pager-controls\">\r\n<button type=\"button\" disabled>&#8249;</button>\r\n<span>0 / 0</span>\r\n<button type=\"button\" disabled>&#8250;</button>\r\n</div>\r\n</div>\r\n</div>\r\n",
+                "editor": {
+                  "format": "auto",
+                  "language": "html"
+                },
+                "editors": [
+                  "styles",
+                  "afterRender"
+                ],
+                "externalStyles": [],
+                "helpers": "",
+                "renderMode": "data",
+                "styles": "\r\n.mr-panel {\r\n    --mr-blue: rgb(59,130,246);\r\n    --mr-green: rgb(34,197,94);\r\n    --mr-red: rgb(239,68,68);\r\n    --mr-yellow: rgb(234,179,8);\r\n    --mr-gray: rgb(148,163,184);\r\n    --mr-border: rgba(148,163,184,.22);\r\n    --mr-surface: rgba(148,163,184,.045);\r\n    font-family: 'Segoe UI', Roboto, Arial, sans-serif;\r\n    width: 100%;\r\n    box-sizing: border-box;\r\n    overflow: visible;\r\n    font-size: 12px;\r\n}\r\n\r\n.mr-panel * {\r\n    box-sizing: border-box;\r\n}\r\n\r\n.mr-header {\r\n    background: linear-gradient(\r\n        90deg,\r\n        rgb(30,58,95),\r\n        rgb(22,30,44)\r\n    );\r\n    border: 1px solid rgba(59,130,246,.20);\r\n    border-left: 3px solid rgb(59,130,246);\r\n    border-radius: 5px;\r\n    padding: 8px 12px;\r\n    margin-bottom: 8px;\r\n    color: rgb(219,234,254);\r\n}\r\n\r\n.mr-title {\r\n    font-size: 13px;\r\n    font-weight: 700;\r\n    letter-spacing: .5px;\r\n    line-height: 1.2;\r\n}\r\n\r\n.mr-header-summary {\r\n    font-size: 11px;\r\n    font-weight: 600;\r\n    white-space: nowrap;\r\n}\r\n\r\n.mr-summary {\r\n    display: grid;\r\n    grid-template-columns: repeat(4,minmax(0,1fr));\r\n    gap: 8px;\r\n    margin-bottom: 12px;\r\n}\r\n\r\n.mr-kpi {\r\n    background: var(--mr-surface);\r\n    border: 1px solid var(--mr-border);\r\n    border-radius: 6px;\r\n    padding: 9px 12px;\r\n}\r\n\r\n.mr-kpi-label {\r\n    font-size: 10px;\r\n    font-weight: 600;\r\n    letter-spacing: .4px;\r\n    opacity: .75;\r\n}\r\n\r\n.mr-kpi-value {\r\n    font-size: 27px;\r\n    line-height: 1.2;\r\n    font-weight: 700;\r\n    margin-top: 4px;\r\n}\r\n\r\n.mr-section {\r\n    margin-top: 10px;\r\n}\r\n\r\n.mr-section-header {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    gap: 8px;\r\n    font-size: 11px;\r\n    font-weight: 700;\r\n    letter-spacing: .5px;\r\n    margin-bottom: 7px;\r\n}\r\n\r\n.mr-section-summary {\r\n    font-size: 11px;\r\n    font-weight: 600;\r\n}\r\n\r\n.mr-node-grid {\r\n    display: grid;\r\n    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));\r\n    gap: 8px;\r\n}\r\n\r\n.mr-node {\r\n    border: 1px solid var(--mr-border);\r\n    border-left: 3px solid var(--mr-gray);\r\n    border-radius: 6px;\r\n    background: var(--mr-surface);\r\n    padding: 10px;\r\n    min-width: 0;\r\n}\r\n\r\n.mr-node.healthy {\r\n    border-left-color: var(--mr-green);\r\n}\r\n\r\n.mr-node.unhealthy {\r\n    border-left-color: var(--mr-red);\r\n}\r\n\r\n.mr-node.unknown {\r\n    border-left-color: var(--mr-gray);\r\n}\r\n\r\n.mr-node-header {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 9px;\r\n    padding-bottom: 8px;\r\n    margin-bottom: 5px;\r\n    border-bottom: 1px solid var(--mr-border);\r\n}\r\n\r\n.mr-node-icon {\r\n    color: var(--mr-blue);\r\n    width: 25px;\r\n    height: 25px;\r\n    flex-shrink: 0;\r\n}\r\n\r\n.mr-node-name {\r\n    font-size: 13px;\r\n    font-weight: 700;\r\n    overflow-wrap: anywhere;\r\n}\r\n\r\n.mr-process {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    padding: 5px 0;\r\n    gap: 8px;\r\n}\r\n\r\n.mr-process-name {\r\n    font-size: 11px;\r\n    opacity: .85;\r\n}\r\n\r\n.mr-process-state {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 5px;\r\n    font-size: 11px;\r\n    font-weight: 600;\r\n}\r\n\r\n.mr-dot {\r\n    width: 7px;\r\n    height: 7px;\r\n    border-radius: 50%;\r\n    background: currentColor;\r\n}\r\n\r\n.mr-node-status {\r\n    margin-top: 7px;\r\n    padding: 5px;\r\n    border-radius: 4px;\r\n    text-align: center;\r\n    font-size: 10px;\r\n    font-weight: 700;\r\n    letter-spacing: .6px;\r\n}\r\n\r\n.mr-text-healthy {\r\n    color: var(--mr-green);\r\n}\r\n\r\n.mr-text-unhealthy {\r\n    color: var(--mr-red);\r\n}\r\n\r\n.mr-text-unknown {\r\n    color: var(--mr-gray);\r\n}\r\n\r\n.mr-bg-healthy {\r\n    background: rgba(34,197,94,.09);\r\n}\r\n\r\n.mr-bg-unhealthy {\r\n    background: rgba(239,68,68,.09);\r\n}\r\n\r\n.mr-bg-unknown {\r\n    background: rgba(148,163,184,.09);\r\n}\r\n\r\n.mr-empty {\r\n    padding: 16px;\r\n    text-align: center;\r\n    border: 1px dashed var(--mr-border);\r\n    border-radius: 6px;\r\n    color: var(--mr-gray);\r\n    font-size: 11px;\r\n}\r\n\r\n@media (max-width: 600px) {\r\n    .mr-summary {\r\n        grid-template-columns: repeat(2,minmax(0,1fr));\r\n    }\r\n\r\n    .mr-node-grid {\r\n        grid-template-columns: repeat(auto-fit,minmax(145px,1fr));\r\n    }\r\n}\r\n\r\n\r\n\r\n/* Compact Entity Cards */\r\n\r\n\r\n.mr-panel .mr-header-flex {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    gap: 8px;\r\n}\r\n\r\n.mr-panel .mr-header-summary {\r\n    font-size: 11px;\r\n    font-weight: 600;\r\n    text-align: right;\r\n    white-space: nowrap;\r\n}\r\n\r\n.mr-panel .mr-node-grid {\r\n    display: grid;\r\n    grid-template-columns: repeat(4,minmax(0,1fr));\r\n    gap: 6px;\r\n}\r\n\r\n.mr-panel .mr-node {\r\n    padding: 7px 8px;\r\n    min-width: 0;\r\n    transition: background .15s, border-color .15s;\r\n}\r\n\r\n.mr-panel .mr-node:hover {\r\n    background: rgba(148,163,184,.09);\r\n}\r\n\r\n.mr-panel .mr-node-header {\r\n    gap: 6px;\r\n    padding-bottom: 5px;\r\n    margin-bottom: 3px;\r\n}\r\n\r\n.mr-panel .mr-node-icon {\r\n    width: 18px;\r\n    height: 18px;\r\n}\r\n\r\n.mr-panel .mr-node-name {\r\n    font-size: 12px;\r\n    font-weight: 600;\r\n    overflow-wrap: anywhere;\r\n}\r\n\r\n.mr-panel .mr-process {\r\n    padding: 3px 0;\r\n    gap: 4px;\r\n}\r\n\r\n.mr-panel .mr-process-name {\r\n    font-size: 11px;\r\n    min-width: 0;\r\n    overflow-wrap: anywhere;\r\n}\r\n\r\n.mr-panel .mr-state-icon {\r\n    display: inline-flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    width: 16px;\r\n    height: 16px;\r\n    flex-shrink: 0;\r\n}\r\n\r\n.mr-panel .mr-state-icon svg {\r\n    width: 15px;\r\n    height: 15px;\r\n}\r\n\r\n.mr-panel .mr-node-status {\r\n    margin-top: 5px;\r\n    padding: 4px;\r\n    font-size: 9px;\r\n    letter-spacing: .4px;\r\n}\r\n\r\n.mr-panel .mr-pager {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    gap: 8px;\r\n    margin-top: 7px;\r\n    font-size: 10px;\r\n}\r\n\r\n.mr-panel .mr-pager[hidden] {\r\n    display: none !important;\r\n}\r\n\r\n.mr-panel .mr-pager-controls {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 8px;\r\n}\r\n\r\n.mr-panel .mr-pager button {\r\n    width: 25px;\r\n    height: 23px;\r\n    border: 1px solid var(--mr-border);\r\n    border-radius: 4px;\r\n    background: var(--mr-surface);\r\n    color: inherit;\r\n    cursor: pointer;\r\n}\r\n\r\n.mr-panel .mr-pager button:hover:not(:disabled) {\r\n    background: rgba(59,130,246,.15);\r\n}\r\n\r\n.mr-panel .mr-pager button:disabled {\r\n    opacity: .3;\r\n    cursor: default;\r\n}\r\n\r\n.mr-panel .mr-empty {\r\n    grid-column: 1 / -1;\r\n}\r\n\r\n.mr-panel.mr-panel-paged {display:flex;flex-direction:column;height:100%;min-height:0;overflow:visible;}\r\n.mr-panel.mr-panel-paged .mr-header {flex:0 0 auto;margin-bottom:7px;}\r\n.mr-panel.mr-panel-paged .mr-panel-body {flex:1 0 auto;min-height:0;}\r\n.mr-panel.mr-panel-paged .mr-pager {flex:0 0 auto;margin-top:auto;padding:6px 2px 0;border-top:1px solid var(--mr-border);min-height:30px;}\r\n.mr-panel .mr-node-grid {grid-template-columns:repeat(var(--mr-columns,3),minmax(0,1fr));grid-auto-rows:auto;align-items:stretch;gap:6px;}\r\n.mr-panel .mr-node {display:flex;flex-direction:column;}\r\n.mr-panel .mr-node-status {margin-top:auto;}\r\n.mr-worker-panel {--mr-columns:4;}\r\n.mr-worker-panel .mr-node {min-height:112px;}\r\n.mr-control-panel {--mr-columns:3;}\r\n.mr-certificate-panel {--mr-columns:3;}\r\n.mr-certificate-panel .mr-node {min-height:112px;}\r\n.mr-certificate-value {display:flex;align-items:baseline;gap:6px;padding:2px 0;}\r\n.mr-certificate-days {font-size:25px;font-weight:700;line-height:1.1;}\r\n.mr-certificate-label {font-size:10px;opacity:.75;}\r\n.mr-certificate-date {font-size:11px;opacity:.85;margin-bottom:5px;}\r\n\r\n\r\n/* ==================================================\r\n   M-RAY 2.0 — CONNECTIVITY\r\n   ================================================== */\r\n\r\n.mr-panel .mr-connectivity {\r\n    display: grid;\r\n    grid-template-columns: repeat(2,minmax(0,1fr));\r\n    gap: 6px;\r\n    padding: 5px 0;\r\n    margin-bottom: 6px;\r\n    border-bottom: 1px solid var(--mr-border);\r\n}\r\n\r\n.mr-panel .mr-connectivity-item {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    gap: 5px;\r\n    font-size: 10px;\r\n    min-width: 0;\r\n}\r\n\r\n/* ==================================================\r\n   M-RAY 2.0 — RESOURCE UTILIZATION\r\n   ================================================== */\r\n\r\n.mr-panel .mr-card-section-title {\r\n    font-size: 9px;\r\n    font-weight: 700;\r\n    letter-spacing: .5px;\r\n    opacity: .65;\r\n    margin-bottom: 5px;\r\n}\r\n\r\n.mr-panel .mr-resource-section {\r\n    padding: 4px 0 7px;\r\n    margin-bottom: 5px;\r\n    border-bottom: 1px solid var(--mr-border);\r\n}\r\n\r\n.mr-panel .mr-resource {\r\n    margin-bottom: 6px;\r\n}\r\n\r\n.mr-panel .mr-resource-header {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    gap: 6px;\r\n    margin-bottom: 3px;\r\n}\r\n\r\n.mr-panel .mr-resource-label {\r\n    font-size: 10px;\r\n    font-weight: 500;\r\n    opacity: .85;\r\n}\r\n\r\n.mr-panel .mr-resource-value {\r\n    font-size: 11px;\r\n    font-weight: 600;\r\n    font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.mr-panel .mr-resource-track {\r\n    height: 5px;\r\n    width: 100%;\r\n    border-radius: 4px;\r\n    background: rgba(148,163,184,.15);\r\n    overflow: hidden;\r\n}\r\n\r\n.mr-panel .mr-resource-fill {\r\n    height: 100%;\r\n    border-radius: 4px;\r\n    transition: width .25s ease;\r\n}\r\n\r\n.mr-panel .mr-fs-details {\r\n    font-size: 9px;\r\n    opacity: .65;\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    white-space: nowrap;\r\n    margin-top: 3px;\r\n}\r\n\r\n/* ==================================================\r\n   M-RAY 2.0 — KUBERNETES COMPONENTS\r\n   ================================================== */\r\n\r\n.mr-panel .mr-component-section {\r\n    padding: 4px 0 7px;\r\n}\r\n\r\n.mr-panel .mr-component-section .mr-process {\r\n    padding: 2px 0;\r\n    min-height: 20px;\r\n}\r\n\r\n/* ==================================================\r\n   M-RAY 2.0 — ADDITIONAL STATUS\r\n   ================================================== */\r\n\r\n.mr-panel .mr-node.degraded {\r\n    border-left-color: var(--mr-yellow);\r\n}\r\n\r\n.mr-panel .mr-text-degraded {\r\n    color: var(--mr-yellow);\r\n}\r\n\r\n.mr-panel .mr-bg-degraded {\r\n    background: rgba(234,179,8,.09);\r\n}\r\n\r\n/* ==================================================\r\n   M-RAY 2.0 — CONTROL PLANE LAYOUT\r\n   ================================================== */\r\n\r\n.mr-control-panel .mr-node {\r\n    min-width: 0;\r\n    padding: 8px 10px;\r\n}\r\n\r\n.mr-control-panel .mr-node-status {\r\n    margin-top: auto;\r\n}\r\n\r\n.mr-control-panel .mr-node-grid {\r\n    align-items: stretch;\r\n    gap: 8px;\r\n}\r\n\r\n\r\n.mr-control-panel .mr-node-grid {\r\n    grid-template-columns: repeat(3,minmax(0,1fr));\r\n    grid-auto-rows: auto;\r\n    align-items: stretch;\r\n    gap: 8px;\r\n}\r\n\r\n.mr-control-panel .mr-node {\r\n    width: 100%;\r\n    min-width: 0;\r\n}\r\n\r\n/* ==================================================\r\n   M-RAY 2.0 — WORKER NODE LAYOUT\r\n   ================================================== */\r\n\r\n.mr-worker-panel {\r\n    --mr-columns: 4;\r\n}\r\n\r\n.mr-worker-panel .mr-node-grid {\r\n    grid-template-columns: repeat(4,minmax(0,1fr));\r\n    grid-auto-rows: auto;\r\n    align-items: stretch;\r\n    gap: 8px;\r\n}\r\n\r\n.mr-worker-panel .mr-node {\r\n    width: 100%;\r\n    min-width: 0;\r\n    padding: 8px;\r\n}\r\n\r\n.mr-worker-panel .mr-node-status {\r\n    margin-top: auto;\r\n}\r\n\r\n.mr-worker-panel .mr-component-section {\r\n    padding: 3px 0 6px;\r\n}\r\n\r\n\r\n/* ==================================================\r\n   M-RAY 2.0 — VISUAL REFINEMENT\r\n   ================================================== */\r\n\r\n.mr-panel {\r\n    font-family: \"Segoe UI\", Roboto, Arial, sans-serif;\r\n    font-size: 12px;\r\n\r\n    --mr-font-title: 14px;\r\n    --mr-font-host: 14px;\r\n    --mr-font-section: 10px;\r\n    --mr-font-label: 12px;\r\n    --mr-font-value: 14px;\r\n    --mr-font-detail: 10px;\r\n    --mr-font-status: 11px;\r\n}\r\n\r\n/* PANEL HEADER */\r\n\r\n.mr-panel .mr-header {\r\n    min-height: 36px;\r\n    padding: 8px 12px;\r\n    margin-bottom: 8px;\r\n}\r\n\r\n.mr-panel .mr-title {\r\n    font-size: var(--mr-font-title);\r\n    font-weight: 700;\r\n    letter-spacing: .4px;\r\n}\r\n\r\n.mr-panel .mr-header-summary {\r\n    font-size: 12px;\r\n    font-weight: 600;\r\n}\r\n\r\n/* NODE CARDS */\r\n\r\n.mr-panel .mr-node {\r\n    padding: 10px;\r\n    border-radius: 7px;\r\n    min-width: 0;\r\n    width: 100%;\r\n}\r\n\r\n.mr-panel .mr-node-header {\r\n    min-height: 27px;\r\n    padding-bottom: 7px;\r\n    margin-bottom: 5px;\r\n    gap: 8px;\r\n}\r\n\r\n.mr-panel .mr-node-name {\r\n    font-size: var(--mr-font-host);\r\n    font-weight: 600;\r\n    letter-spacing: .2px;\r\n}\r\n\r\n.mr-panel .mr-node-icon {\r\n    width: 20px;\r\n    height: 20px;\r\n}\r\n\r\n/* CONNECTIVITY */\r\n\r\n.mr-panel .mr-connectivity {\r\n    padding: 5px 0 7px;\r\n    margin-bottom: 7px;\r\n    gap: 10px;\r\n}\r\n\r\n.mr-panel .mr-connectivity-item {\r\n    font-size: 11px;\r\n    font-weight: 500;\r\n}\r\n\r\n/* SECTION TITLES */\r\n\r\n.mr-panel .mr-card-section-title {\r\n    font-size: var(--mr-font-section);\r\n    font-weight: 700;\r\n    letter-spacing: .6px;\r\n    opacity: .80;\r\n    margin-bottom: 7px;\r\n}\r\n\r\n/* LINUX RESOURCES */\r\n\r\n.mr-panel .mr-resource-section {\r\n    padding: 4px 0 8px;\r\n    margin-bottom: 6px;\r\n}\r\n\r\n.mr-panel .mr-resource {\r\n    margin-bottom: 7px;\r\n}\r\n\r\n.mr-panel .mr-resource-header {\r\n    margin-bottom: 4px;\r\n}\r\n\r\n.mr-panel .mr-resource-label {\r\n    font-size: var(--mr-font-label);\r\n    font-weight: 500;\r\n    opacity: .9;\r\n}\r\n\r\n.mr-panel .mr-resource-value {\r\n    font-size: var(--mr-font-value);\r\n    font-weight: 600;\r\n    font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.mr-panel .mr-resource-track {\r\n    height: 6px;\r\n    border-radius: 4px;\r\n    background: rgba(148,163,184,.15);\r\n}\r\n\r\n.mr-panel .mr-resource-fill {\r\n    border-radius: 4px;\r\n}\r\n\r\n.mr-panel .mr-fs-details {\r\n    font-size: var(--mr-font-detail);\r\n    opacity: .75;\r\n    margin-top: 4px;\r\n}\r\n\r\n/* KUBERNETES COMPONENTS */\r\n\r\n.mr-panel .mr-component-section {\r\n    padding: 4px 0 8px;\r\n}\r\n\r\n.mr-panel .mr-component-section .mr-process {\r\n    padding: 3px 0;\r\n    min-height: 23px;\r\n}\r\n\r\n.mr-panel .mr-process-name {\r\n    font-size: var(--mr-font-label);\r\n    font-weight: 400;\r\n    opacity: .9;\r\n}\r\n\r\n.mr-panel .mr-state-icon {\r\n    width: 17px;\r\n    height: 17px;\r\n}\r\n\r\n.mr-panel .mr-state-icon svg {\r\n    width: 16px;\r\n    height: 16px;\r\n}\r\n\r\n/* HEALTH STATUS */\r\n\r\n.mr-panel .mr-node-status {\r\n    font-size: var(--mr-font-status);\r\n    font-weight: 700;\r\n    letter-spacing: .5px;\r\n    padding: 6px;\r\n    min-height: 25px;\r\n    border-radius: 4px;\r\n    margin-top: auto;\r\n}\r\n\r\n/* CERTIFICATES */\r\n\r\n.mr-panel .mr-certificate-days {\r\n    font-size: 30px;\r\n    font-weight: 700;\r\n    line-height: 1.15;\r\n    font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.mr-panel .mr-certificate-label {\r\n    font-size: 11px;\r\n    opacity: .8;\r\n}\r\n\r\n.mr-panel .mr-certificate-date {\r\n    font-size: 12px;\r\n    margin-bottom: 8px;\r\n}\r\n\r\n/* PAGINATION */\r\n\r\n.mr-panel .mr-pager {\r\n    font-size: 11px;\r\n    min-height: 32px;\r\n    padding: 6px 2px 0;\r\n}\r\n\r\n.mr-panel .mr-pager button {\r\n    width: 27px;\r\n    height: 25px;\r\n}\r\n\r\n/* GRID STANDARD */\r\n\r\n.mr-panel .mr-node-grid {\r\n    gap: 8px;\r\n    align-items: stretch;\r\n    grid-auto-rows: auto;\r\n}\r\n\r\n.mr-control-panel {\r\n    --mr-columns: 3;\r\n}\r\n\r\n.mr-worker-panel {\r\n    --mr-columns: 2;\r\n}\r\n\r\n.mr-certificate-panel {\r\n    --mr-columns: 3;\r\n}\r\n\r\n.mr-control-panel .mr-node-grid {\r\n    grid-template-columns: repeat(3,minmax(0,1fr));\r\n}\r\n\r\n.mr-worker-panel .mr-node-grid {\r\n    grid-template-columns: repeat(2,minmax(0,1fr));\r\n}\r\n\r\n.mr-certificate-panel .mr-node-grid {\r\n    grid-template-columns: repeat(3,minmax(0,1fr));\r\n}\r\n\r\n.mr-panel .mr-resource-value[style*=\"--mr-blue\"] {\r\n    color: rgb(147,197,253) !important;\r\n}",
+                "wrap": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  }
+                },
+                "overrides": []
+              }
+            }
+          },
+          "transparent": true
+        }
+      },
+      "panel-8": {
+        "kind": "Panel",
+        "spec": {
+          "id": 8,
+          "title": "",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "text",
+            "version": "13.3.0",
+            "spec": {
+              "options": {
+                "code": {
+                  "language": "plaintext",
+                  "showLineNumbers": false,
+                  "showMiniMap": false
+                },
+                "content": "<div style=\"\nbackground: linear-gradient(\n90deg,\n#111827 0%,\n#1e293b 35%,\n#164e63 70%,\n#0e7490 100%\n);\nborder-radius: 8px;\npadding: 8px 20px;\ndisplay: flex;\nalign-items: center;\njustify-content: flex-end;\nfont-family: 'Segoe UI', Roboto, sans-serif;\nbox-shadow: 0 0 10px rgba(0,0,0,0.15);\nmin-height: 32px;\n\">\n<div style=\"\ncolor: #f1f5f9;\nfont-size: 16px;\nfont-weight: 500;\nline-height: 1.2;\nletter-spacing: 0.5px;\ntext-align: right;\nmargin: 0;\n\">\n&copy; 2026 Kubernetes Monitoring Project | Developed by Rui Penteado\n</div>\n</div>",
+                "mode": "html"
+              },
+              "fieldConfig": {
+                "defaults": {},
+                "overrides": []
+              }
+            }
+          },
+          "transparent": true
+        }
+      }
+    },
+    "layout": {
+      "kind": "GridLayout",
+      "spec": {
+        "items": [
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 0,
+              "y": 0,
+              "width": 24,
+              "height": 3,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-1"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 0,
+              "y": 3,
+              "width": 12,
+              "height": 16,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-6"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 12,
+              "y": 3,
+              "width": 12,
+              "height": 24,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-7"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 0,
+              "y": 19,
+              "width": 12,
+              "height": 7,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-5"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 0,
+              "y": 27,
+              "width": 24,
+              "height": 2,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-8"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "links": [],
+    "liveNow": false,
+    "preload": false,
+    "tags": [
+      "kubernetes",
+      "infrastructure",
+      "availability",
+      "capacity",
+      "sre",
+      "control-plane",
+      "worker-nodes"
+    ],
+    "timeSettings": {
+      "timezone": "browser",
+      "from": "now-1h",
+      "to": "now",
+      "autoRefresh": "",
+      "autoRefreshIntervals": [
+        "5m",
+        "30m",
+        "1h",
+        "1d"
+      ],
+      "hideTimepicker": false,
+      "fiscalYearStartMonth": 0
+    },
+    "title": "Kubernetes Infrastructure Health",
+    "variables": [
+      {
+        "kind": "QueryVariable",
+        "spec": {
+          "name": "customer",
+          "current": {
+            "text": "MIZUHO",
+            "value": "MIZUHO"
+          },
+          "label": "Customer",
+          "hide": "dontHide",
+          "refresh": "onDashboardLoad",
+          "skipUrlSync": false,
+          "query": {
+            "kind": "DataQuery",
+            "group": "alexanderzobnin-zabbix-datasource",
+            "version": "v0",
+            "datasource": {
+              "name": "adyf7oz4cqvwgd"
+            },
+            "spec": {
+              "application": "",
+              "group": "/^CUSTOMER\\/([^\\/]+)/",
+              "host": "",
+              "hostTags": [],
+              "item": "",
+              "itemTag": "",
+              "queryType": "group",
+              "showDisabledItems": false
+            }
+          },
+          "regex": "/^CUSTOMER\\/(?<text>[^/]+)$/",
+          "regexApplyTo": "value",
+          "sort": "disabled",
+          "definition": "",
+          "options": [],
+          "multi": false,
+          "includeAll": false,
+          "allowCustomValue": true
+        }
+      },
+      {
+        "kind": "QueryVariable",
+        "spec": {
+          "name": "environment",
+          "current": {
+            "text": "PRD",
+            "value": "CUSTOMER/MIZUHO/KUBERNETES/PRD"
+          },
+          "label": "Environment",
+          "hide": "dontHide",
+          "refresh": "onDashboardLoad",
+          "skipUrlSync": false,
+          "query": {
+            "kind": "DataQuery",
+            "group": "alexanderzobnin-zabbix-datasource",
+            "version": "v0",
+            "datasource": {
+              "name": "adyf7oz4cqvwgd"
+            },
+            "spec": {
+              "application": "",
+              "group": "/^CUSTOMER\\/${customer:regex}\\/KUBERNETES\\/[^/]+\\/[^/]+$/",
+              "host": "",
+              "hostTags": [],
+              "item": "",
+              "itemTag": "",
+              "queryType": "group",
+              "showDisabledItems": false
+            }
+          },
+          "regex": "/^(?<value>CUSTOMER\\/[^/]+\\/KUBERNETES\\/(?<text>[^/]+))\\/[^/]+$/",
+          "regexApplyTo": "value",
+          "sort": "disabled",
+          "definition": "",
+          "options": [],
+          "multi": false,
+          "includeAll": false,
+          "allowCustomValue": true
+        }
+      },
+      {
+        "kind": "QueryVariable",
+        "spec": {
+          "name": "role",
+          "current": {
+            "text": "WORKER",
+            "value": "CUSTOMER/MIZUHO/KUBERNETES/PRD/WORKER"
+          },
+          "label": "Role",
+          "hide": "hideVariable",
+          "refresh": "onDashboardLoad",
+          "skipUrlSync": false,
+          "query": {
+            "kind": "DataQuery",
+            "group": "alexanderzobnin-zabbix-datasource",
+            "version": "v0",
+            "datasource": {
+              "name": "adyf7oz4cqvwgd"
+            },
+            "spec": {
+              "application": "",
+              "group": "/^${environment:regex}\\/[^/]+$/",
+              "host": "",
+              "hostTags": [],
+              "item": "",
+              "itemTag": "",
+              "queryType": "group",
+              "showDisabledItems": false
+            }
+          },
+          "regex": "/^(?<value>CUSTOMER\\/[^/]+\\/KUBERNETES\\/[^/]+\\/(?<text>[^/]+))$/",
+          "regexApplyTo": "value",
+          "sort": "disabled",
+          "definition": "",
+          "options": [],
+          "multi": false,
+          "includeAll": false,
+          "allowCustomValue": true
+        }
+      },
+      {
+        "kind": "QueryVariable",
+        "spec": {
+          "name": "hostname",
+          "current": {
+            "text": "SAOS1205",
+            "value": "SAOS1205"
+          },
+          "label": "Hostname",
+          "hide": "hideVariable",
+          "refresh": "onDashboardLoad",
+          "skipUrlSync": false,
+          "query": {
+            "kind": "DataQuery",
+            "group": "alexanderzobnin-zabbix-datasource",
+            "version": "v0",
+            "datasource": {
+              "name": "adyf7oz4cqvwgd"
+            },
+            "spec": {
+              "application": "",
+              "group": "$role",
+              "host": "/.*/",
+              "hostTags": [],
+              "item": "",
+              "itemTag": "",
+              "queryType": "host",
+              "showDisabledItems": false
+            }
+          },
+          "regex": "",
+          "regexApplyTo": "value",
+          "sort": "disabled",
+          "definition": "",
+          "options": [],
+          "multi": false,
+          "includeAll": false,
+          "allowCustomValue": true
+        }
+      },
+      {
+        "kind": "CustomVariable",
+        "spec": {
+          "name": "threshold_enabled",
+          "query": "OFF,ON",
+          "current": {
+            "text": "OFF",
+            "value": "OFF"
+          },
+          "options": [],
+          "multi": false,
+          "includeAll": false,
+          "hide": "hideVariable",
+          "skipUrlSync": false,
+          "allowCustomValue": true,
+          "valuesFormat": "csv"
+        }
+      }
+    ],
+    "preferences": {
+      "layout": {
+        "kind": "AutoGridLayout",
+        "spec": {
+          "maxColumnCount": 3,
+          "columnWidthMode": "standard",
+          "rowHeightMode": "standard",
+          "items": []
+        }
+      }
+    }
+  }
+}

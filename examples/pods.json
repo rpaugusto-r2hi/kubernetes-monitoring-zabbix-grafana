@@ -1,0 +1,16 @@
+{
+  "namespace": "demo-app",
+  "summary": {
+    "total": 12,
+    "running": 10,
+    "ready": 9,
+    "not_ready": 1,
+    "pending": 1,
+    "failed": 0,
+    "succeeded": 1,
+    "unknown": 0,
+    "terminating": 0,
+    "crashloop": 1,
+    "imagepull": 0
+  }
+}

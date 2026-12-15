@@ -1,0 +1,96 @@
+zabbix_export:
+  version: '6.0'
+  date: '2026-12-15T01:15:10Z'
+  groups:
+    - uuid: 85fb6ea444df436ab4a43e1a7eb13def
+      name: Templates/Applications/Kubernetes
+  templates:
+    - uuid: 9d92389a7c134baa912a0509ab9e26d1
+      template: Kubernetes API Health by Zabbix Agent
+      name: Kubernetes API Health by Zabbix Agent
+      description: |
+        Provides lightweight Kubernetes cluster infrastructure monitoring through Zabbix Agent UserParameters.
+        Monitors API Server readiness, cluster version, node availability and essential node conditions using centralized, read-only Kubernetes API collection.
+        Supports direct API endpoints and virtual IP configurations through the local kubeconfig.
+        
+        SRE Monitoring and Observability
+      templates:
+        - name: Kubernetes Namespace Health by Zabbix Agent
+      groups:
+        - name: Templates/Applications/Kubernetes
+      items:
+        - uuid: 247a951a28ec42ca940e710b5c0680b8
+          name: 'Kubernetes: API Server readiness'
+          key: k8s.api.readiness
+          history: 31d
+          trends: '0'
+          description: |
+            Monitors Kubernetes API Server readiness through the local Zabbix Agent UserParameter.
+            Determines whether the configured Kubernetes API endpoint is ready to serve requests.
+          valuemap:
+            name: 'Readyz Status'
+          preprocessing:
+            - type: JAVASCRIPT
+              parameters:
+                - |
+                  var response = String(value).trim();
+                  
+                  if (response === "ok") {
+                      return 1;
+                  }
+                  
+                  if (response === "0" || response === "Not Ready") {
+                      return 0;
+                  }
+                  
+                  return 2;
+          tags:
+            - tag: component
+              value: kubernetes
+            - tag: scope
+              value: availability
+            - tag: subcomponent
+              value: apiserver
+          triggers:
+            - uuid: b9c440dda4a44a61a9324ee9f6d3e6cd
+              expression: 'max(/Kubernetes API Health by Zabbix Agent/k8s.api.readiness,{$K8S.API.DOWN.TIME})=0'
+              name: 'Kubernetes: API Server is not ready'
+              priority: HIGH
+              description: |
+                The configured Kubernetes API endpoint is reporting a persistent Not Ready condition.
+                Cluster management and resource reconciliation operations may be compromised.
+              dependencies:
+                - name: 'Kubernetes: API Server readiness data unavailable'
+                  expression: 'nodata(/Kubernetes API Health by Zabbix Agent/k8s.api.readiness,{$K8S.API.NODATA.TIME})=1'
+              tags:
+                - tag: owner
+                  value: '{$K8S.OWNER}'
+            - uuid: 35e2eac50d634d538f87a108cd5ceae0
+              expression: 'nodata(/Kubernetes API Health by Zabbix Agent/k8s.api.readiness,{$K8S.API.NODATA.TIME})=1'
+              name: 'Kubernetes: API Server readiness data unavailable'
+              priority: HIGH
+              tags:
+                - tag: owner
+                  value: '{$K8S.OWNER}'
+            - uuid: 9a8a69bffe584b20b6870ad8892fcf31
+              expression: 'min(/Kubernetes API Health by Zabbix Agent/k8s.api.readiness,{$K8S.API.DOWN.TIME})=2'
+              name: 'Kubernetes: API Server readiness is unknown'
+              priority: AVERAGE
+              dependencies:
+                - name: 'Kubernetes: API Server readiness data unavailable'
+                  expression: 'nodata(/Kubernetes API Health by Zabbix Agent/k8s.api.readiness,{$K8S.API.NODATA.TIME})=1'
+              tags:
+                - tag: owner
+                  value: '{$K8S.OWNER}'
+        - uuid: d07e3dcb68d94607b41e33767ea0912e
+          name: 'Kubernetes: Cluster nodes data'
+          key: k8s.cluster.nodes.get
+          delay: 5m
+          history: 1d
+          trends: '0'
+          value_type: TEXT
+          description: |
+            Collects Kubernetes node inventory and essential node conditions through the local Zabbix Agent UserParameter.
+            Acts as the master data source for cluster health indicators, node discovery and individual node conditions.
+          preprocessing:
+            - type: JAVASCRIPT

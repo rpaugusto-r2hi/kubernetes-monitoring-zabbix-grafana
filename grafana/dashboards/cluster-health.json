@@ -1,0 +1,1238 @@
+{
+  "apiVersion": "dashboard.grafana.app/v2",
+  "kind": "Dashboard",
+  "metadata": {
+    "name": "rpcbrk6",
+    "namespace": "default",
+    "uid": "5190580b-f873-4bfe-af01-80aa0e060b9c",
+    "resourceVersion": "1797295848575981",
+    "generation": 4,
+    "creationTimestamp": "2026-12-15T00:48:39Z",
+    "labels": {
+      "grafana.app/deprecatedInternalID": "2436310165700608"
+    },
+    "annotations": {
+      "grafana.app/createdBy": "user:der8ldg4ck1dsd",
+      "grafana.app/saved-from-ui": "Grafana v13.3.0 (6f8ce3c693)",
+      "grafana.app/updatedBy": "user:der8ldg4ck1dsd",
+      "grafana.app/updatedTimestamp": "2026-12-15T00:50:48Z"
+    }
+  },
+  "spec": {
+    "annotations": [
+      {
+        "kind": "AnnotationQuery",
+        "spec": {
+          "query": {
+            "kind": "DataQuery",
+            "group": "grafana",
+            "version": "v0",
+            "datasource": {
+              "name": "-- Grafana --"
+            },
+            "spec": {}
+          },
+          "enable": true,
+          "hide": true,
+          "iconColor": "rgba(0, 211, 255, 1)",
+          "name": "Annotations & Alerts",
+          "builtIn": true
+        }
+      }
+    ],
+    "cursorSync": "Off",
+    "description": "Provides operational visibility into Kubernetes cluster availability, node conditions, namespace lifecycle and pod health.\nConsolidates Kubernetes API monitoring data to support proactive infrastructure monitoring, operational decision-making and incident identification.\nScope: Kubernetes cluster infrastructure monitoring.",
+    "editable": true,
+    "elements": {
+      "panel-1": {
+        "kind": "Panel",
+        "spec": {
+          "id": 1,
+          "title": "",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "text",
+            "version": "13.3.0",
+            "spec": {
+              "options": {
+                "code": {
+                  "language": "plaintext",
+                  "showLineNumbers": false,
+                  "showMiniMap": false
+                },
+                "content": "<div style=\"\nbackground: linear-gradient(\n90deg,\n#111827 0%,\n#1e293b 35%,\n#164e63 70%,\n#0e7490 100%\n);\nborder-radius: 8px;\npadding: 10px 20px;\ndisplay: flex;\nalign-items: center;\nfont-family: 'Segoe UI', Roboto, sans-serif;\nbox-shadow: 0 0 10px rgba(0,0,0,0.15);\nmin-height: 76px;\n\">\n\n<div style=\"\ndisplay: flex;\nflex-direction: column;\njustify-content: center;\nalign-items: flex-start;\ntext-align: left;\n\">\n\n<div style=\"\ncolor: #f1f5f9;\nfont-size: 32px;\nfont-weight: 500;\nline-height: 1.1;\nletter-spacing: 0.5px;\nmargin: 0 0 6px 0;\n\">\n\n<h2 style=\"\ncolor: #f1f5f9;\nfont-size: 30px;\nfont-weight: 500;\nletter-spacing: 0.5px;\nmargin: 0 0 6px 0;\n\">\n${customer} ${__dashboard}\n</h2>\n\n</div>\n\n<div style=\"\ncolor: #cbd5e1;\nfont-size: 14px;\nfont-weight: 400;\nline-height: 1.2;\nletter-spacing: 0.25px;\n\">\nCluster Availability & Resource Health\n</div>\n\n</div>\n\n<div style=\"\nwidth: 190px;\nmin-width: 190px;\nmargin-left: auto;\ndisplay: flex;\nalign-items: center;\njustify-content: flex-end;\npadding-right: 10px;\n\">\n<img\nsrc=\"https://raw.githubusercontent.com/kubernetes/kubernetes/master/logo/logo.svg\"\nalt=\"Kubernetes\"\ntitle=\"Kubernetes\"\nstyle=\"\nwidth: 170px;\nheight: 48px;\nobject-fit: contain;\ndisplay: block;\n\"\n>\n</div>\n\n</div>",
+                "mode": "html"
+              },
+              "fieldConfig": {
+                "defaults": {},
+                "overrides": []
+              }
+            }
+          },
+          "transparent": true
+        }
+      },
+      "panel-10": {
+        "kind": "Panel",
+        "spec": {
+          "id": 10,
+          "title": "",
+          "description": "Provides consolidated visibility into Kubernetes pod lifecycle phases, readiness and operational failure conditions across discovered namespaces.\nSupports proactive identification of pod health issues while validating namespace collection coverage and data freshness.",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "-- Dashboard --"
+                      },
+                      "spec": {
+                        "panelId": 5
+                      }
+                    },
+                    "refId": "Version",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "marcusolsson-dynamictext-panel",
+            "version": "6.3.1",
+            "spec": {
+              "options": {
+                "afterRender": "\r\n(() => {\r\n\r\n    const root = context.element;\r\n\r\n    if (!root) return;\r\n\r\n    const identityEl = root.querySelector(\r\n        '[data-ref=\"identity\"]'\r\n    );\r\n\r\n    if (!identityEl) return;\r\n\r\n    // ==================================================\r\n    // CONFIGURATION\r\n    // ==================================================\r\n\r\n    const NOW = Date.now();\r\n\r\n    const VERSION_KEY = \"k8s.cluster.version.get\";\r\n    const NODES_KEY = \"k8s.cluster.nodes.get\";\r\n\r\n    const MAX_AGE = {\r\n        VERSION: 26 * 60 * 60 * 1000,\r\n        NODES: 15 * 60 * 1000\r\n    };\r\n\r\n    const colors = {\r\n        neutral: \"var(--mr-blue,#93c5fd)\",\r\n        unknown: \"var(--mr-gray,#64748b)\"\r\n    };\r\n\r\n    const samples = new Map();\r\n    const collectors = new Set();\r\n\r\n    // ==================================================\r\n    // UTILITIES\r\n    // ==================================================\r\n\r\n    const escape = value =>\r\n        String(value ?? \"\").replace(/[&<>\"']/g, char => ({\r\n            \"&\": \"&amp;\",\r\n            \"<\": \"&lt;\",\r\n            \">\": \"&gt;\",\r\n            '\"': \"&quot;\",\r\n            \"'\": \"&#39;\"\r\n        })[char]);\r\n\r\n    function fieldValue(field, index) {\r\n\r\n        if (!field?.values) return null;\r\n\r\n        return typeof field.values.get === \"function\"\r\n            ? field.values.get(index)\r\n            : field.values[index];\r\n    }\r\n\r\n    function parseJSON(value) {\r\n\r\n        try {\r\n\r\n            return typeof value === \"string\"\r\n                ? JSON.parse(value)\r\n                : value;\r\n\r\n        } catch {\r\n\r\n            return null;\r\n        }\r\n    }\r\n\r\n    function validCounter(value) {\r\n\r\n        return typeof value === \"number\" &&\r\n            Number.isInteger(value) &&\r\n            value >= 0;\r\n    }\r\n\r\n    // ==================================================\r\n    // DATAFRAME COLLECTION\r\n    // ==================================================\r\n\r\n    const frames =\r\n        context.panelData?.series ??\r\n        context.panel?.data?.series ??\r\n        [];\r\n\r\n    frames.forEach(frame => {\r\n\r\n        const fields = frame.fields ?? [];\r\n\r\n        const timeField = fields.find(\r\n            field => field.type === \"time\"\r\n        );\r\n\r\n        const valueField = fields.find(field => {\r\n\r\n            const key = field.labels?.item_key;\r\n\r\n            return key === VERSION_KEY ||\r\n                   key === NODES_KEY;\r\n        });\r\n\r\n        if (!timeField || !valueField) return;\r\n\r\n        const key = valueField.labels.item_key;\r\n        const host = valueField.labels.host;\r\n\r\n        if (!host || !key) return;\r\n\r\n        collectors.add(host);\r\n\r\n        const length = Math.min(\r\n            timeField.values?.length ?? 0,\r\n            valueField.values?.length ?? 0\r\n        );\r\n\r\n        for (let i = 0; i < length; i++) {\r\n\r\n            const value = fieldValue(valueField, i);\r\n            const rawTime = fieldValue(timeField, i);\r\n\r\n            if (\r\n                value === null ||\r\n                value === undefined ||\r\n                value === \"\" ||\r\n                rawTime === null ||\r\n                rawTime === undefined\r\n            ) continue;\r\n\r\n            const timestamp = Number(rawTime);\r\n\r\n            if (!Number.isFinite(timestamp)) continue;\r\n\r\n            const previous = samples.get(key);\r\n\r\n            if (\r\n                !previous ||\r\n                timestamp >= previous.timestamp\r\n            ) {\r\n\r\n                samples.set(key, {\r\n                    key,\r\n                    host,\r\n                    value,\r\n                    timestamp\r\n                });\r\n            }\r\n        }\r\n    });\r\n\r\n    // ==================================================\r\n    // SAMPLE VALIDATION\r\n    // ==================================================\r\n\r\n    function getSample(key, maxAge) {\r\n\r\n        if (collectors.size !== 1) return null;\r\n\r\n        const sample = samples.get(key);\r\n\r\n        if (!sample) return null;\r\n\r\n        const age = NOW - sample.timestamp;\r\n\r\n        if (\r\n            age > maxAge ||\r\n            age < -60000\r\n        ) return null;\r\n\r\n        return sample;\r\n    }\r\n\r\n    // ==================================================\r\n    // KUBERNETES VERSION\r\n    // ==================================================\r\n\r\n    const versionSample = getSample(\r\n        VERSION_KEY,\r\n        MAX_AGE.VERSION\r\n    );\r\n\r\n    function normalizeVersion(value) {\r\n\r\n        if (value === null || value === undefined) {\r\n            return null;\r\n        }\r\n\r\n        let version = value;\r\n\r\n        // Accept plain text, JSON string or version object.\r\n\r\n        if (typeof value === \"string\") {\r\n\r\n            const parsed = parseJSON(value);\r\n\r\n            if (typeof parsed === \"string\") {\r\n\r\n                version = parsed;\r\n\r\n            } else if (\r\n                parsed &&\r\n                typeof parsed === \"object\"\r\n            ) {\r\n\r\n                version = parsed.gitVersion;\r\n\r\n            } else {\r\n\r\n                version = value;\r\n            }\r\n\r\n        } else if (typeof value === \"object\") {\r\n\r\n            version = value.gitVersion;\r\n        }\r\n\r\n        if (typeof version !== \"string\") {\r\n            return null;\r\n        }\r\n\r\n        version = version.trim();\r\n\r\n        const valid =\r\n            /^v?\\d+\\.\\d+\\.\\d+(?:[-+][0-9A-Za-z.+-]+)?$/\r\n                .test(version);\r\n\r\n        if (!valid) return null;\r\n\r\n        return version.startsWith(\"v\")\r\n            ? version\r\n            : `v${version}`;\r\n    }\r\n\r\n    const version = versionSample\r\n        ? normalizeVersion(versionSample.value)\r\n        : null;\r\n\r\n    // ==================================================\r\n    // CLUSTER TOPOLOGY\r\n    // ==================================================\r\n\r\n    const nodesSample = getSample(\r\n        NODES_KEY,\r\n        MAX_AGE.NODES\r\n    );\r\n\r\n    const nodesData = nodesSample\r\n        ? parseJSON(nodesSample.value)\r\n        : null;\r\n\r\n    const topologyValid =\r\n        !!nodesData?.summary &&\r\n        validCounter(nodesData.summary.total) &&\r\n        validCounter(nodesData.summary.controllers) &&\r\n        validCounter(nodesData.summary.workers) &&\r\n        nodesData.summary.controllers +\r\n        nodesData.summary.workers ===\r\n            nodesData.summary.total;\r\n\r\n    const controllers = topologyValid\r\n        ? nodesData.summary.controllers\r\n        : null;\r\n\r\n    const workers = topologyValid\r\n        ? nodesData.summary.workers\r\n        : null;\r\n\r\n    // ==================================================\r\n    // ICONS\r\n    // ==================================================\r\n\r\n    const icons = {\r\n\r\n        kubernetes: '<path d=\"m12 2 9 5v10l-9 5-9-5V7l9-5z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 5v4m0 6v4M5.9 8.5l3.5 2m5.2 3 3.5 2m0-7-3.5 2m-5.2 3-3.5 2\"/>',\r\n\r\n        controller: '<rect x=\"3\" y=\"3\" width=\"18\" height=\"7\" rx=\"2\"/><rect x=\"3\" y=\"14\" width=\"18\" height=\"7\" rx=\"2\"/><path d=\"M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6\"/>',\r\n\r\n        worker: '<path d=\"m12 3 9 5-9 5-9-5 9-5zm-9 9 9 5 9-5M3 16l9 5 9-5\"/>'\r\n    };\r\n\r\n    function icon(name) {\r\n\r\n        return `<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">${icons[name] ?? \"\"}</svg>`;\r\n    }\r\n\r\n    // ==================================================\r\n    // TOOLTIP\r\n    // ==================================================\r\n\r\n    function formatDate(timestamp) {\r\n\r\n        if (!Number.isFinite(timestamp)) {\r\n            return \"Unknown\";\r\n        }\r\n\r\n        return new Intl.DateTimeFormat(\"en-GB\", {\r\n            day: \"2-digit\",\r\n            month: \"short\",\r\n            year: \"numeric\",\r\n            hour: \"2-digit\",\r\n            minute: \"2-digit\"\r\n        }).format(new Date(timestamp));\r\n    }\r\n\r\n    const versionTooltip = version\r\n        ? `Kubernetes version: ${version}\\nLast collection: ${formatDate(versionSample.timestamp)}`\r\n        : \"Kubernetes version data unavailable\";\r\n\r\n    // ==================================================\r\n    // CARD CONFIGURATION\r\n    // ==================================================\r\n\r\n    const cards = [\r\n\r\n        {\r\n            label: \"KUBERNETES VERSION\",\r\n            value: version ?? \"UNKNOWN\",\r\n            icon: \"kubernetes\",\r\n            available: version !== null,\r\n            tooltip: versionTooltip\r\n        },\r\n\r\n        {\r\n            label: \"CONTROL PLANE\",\r\n            value: controllers === null\r\n                ? \"—\"\r\n                : `${controllers} ${controllers === 1 ? \"Node\" : \"Nodes\"}`,\r\n            icon: \"controller\",\r\n            available: controllers !== null,\r\n            tooltip: \"Kubernetes Control Plane inventory\"\r\n        },\r\n\r\n        {\r\n            label: \"WORKER NODES\",\r\n            value: workers === null\r\n                ? \"—\"\r\n                : `${workers} ${workers === 1 ? \"Node\" : \"Nodes\"}`,\r\n            icon: \"worker\",\r\n            available: workers !== null,\r\n            tooltip: \"Kubernetes Worker Node inventory\"\r\n        }\r\n    ];\r\n\r\n    // ==================================================\r\n    // RENDER\r\n    // ==================================================\r\n\r\n    identityEl.innerHTML = cards.map(card => {\r\n\r\n        const color = card.available\r\n            ? colors.neutral\r\n            : colors.unknown;\r\n\r\n        return `<div class=\"mr-identity-card\" title=\"${escape(card.tooltip)}\"><div class=\"mr-identity-icon\" style=\"color:${color}\">${icon(card.icon)}</div><div class=\"mr-identity-content\"><div class=\"mr-identity-label\">${escape(card.label)}</div><div class=\"mr-identity-value\" style=\"color:${color}\">${escape(card.value)}</div></div></div>`;\r\n\r\n    }).join(\"\");\r\n\r\n})();\r\n",
+                "content": "\n<div class=\"mr-panel mr-identity-panel\">\n<div class=\"mr-identity-grid\" data-ref=\"identity\"></div>\n</div>\n",
+                "contentPartials": [],
+                "defaultContent": "\r\n<div class=\"mr-panel mr-pod-panel\">\r\n<div class=\"mr-header mr-header-flex\">\r\n<div class=\"mr-title\">POD HEALTH OVERVIEW</div>\r\n<div class=\"mr-header-summary\" style=\"color:var(--mr-gray)\">UNKNOWN</div>\r\n</div>\r\n<div class=\"mr-pod-body\">\r\n<div class=\"mr-empty\">Kubernetes pod health data unavailable.</div>\r\n</div>\r\n<div class=\"mr-pod-footer\">\r\n<span style=\"color:var(--mr-gray)\">Collection unavailable</span>\r\n</div>\r\n</div>\r\n",
+                "editor": {
+                  "format": "auto",
+                  "language": "html"
+                },
+                "editors": [
+                  "styles",
+                  "afterRender"
+                ],
+                "externalStyles": [],
+                "helpers": "",
+                "renderMode": "data",
+                "styles": "\r\n/* ==================================================\r\n   M-RAY 2.0 — STANDARD VARIABLES\r\n   ================================================== */\r\n\r\n.mr-panel {\r\n    --mr-green: rgb(34,197,94);\r\n    --mr-yellow: rgb(234,179,8);\r\n    --mr-red: rgb(239,68,68);\r\n    --mr-gray: rgb(100,116,139);\r\n    --mr-blue: rgb(147,197,253);\r\n    --mr-border: rgba(148,163,184,.18);\r\n    --mr-card-bg: rgba(148,163,184,.045);\r\n\r\n    font-family: \"Segoe UI\", Roboto, Arial, sans-serif;\r\n    font-size: 12px;\r\n    width: 100%;\r\n    height: 100%;\r\n    min-height: 0;\r\n    min-width: 0;\r\n    box-sizing: border-box;\r\n}\r\n\r\n.mr-panel *,\r\n.mr-panel *::before,\r\n.mr-panel *::after {\r\n    box-sizing: border-box;\r\n}\r\n\r\n/* ==================================================\r\n   CLUSTER IDENTITY — FULL HEIGHT\r\n   ================================================== */\r\n\r\n.mr-identity-panel {\r\n    display: flex;\r\n    flex-direction: column;\r\n    align-items: stretch;\r\n    justify-content: stretch;\r\n    width: 100%;\r\n    height: 100%;\r\n    min-height: 0;\r\n    padding: 0;\r\n    margin: 0;\r\n    overflow: hidden;\r\n}\r\n\r\n.mr-identity-grid {\r\n    display: grid;\r\n    grid-template-columns: minmax(0,1fr);\r\n    grid-template-rows: repeat(3,minmax(0,1fr));\r\n    align-items: stretch;\r\n    gap: 8px;\r\n    flex: 1;\r\n    width: 100%;\r\n    height: 100%;\r\n    min-height: 0;\r\n}\r\n\r\n/* ==================================================\r\n   IDENTITY CARDS\r\n   ================================================== */\r\n\r\n.mr-identity-card {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: flex-start;\r\n    gap: 16px;\r\n    width: 100%;\r\n    height: 100%;\r\n    min-width: 0;\r\n    min-height: 0;\r\n    padding: 8px 16px;\r\n    border: 1px solid var(--mr-border);\r\n    border-radius: 7px;\r\n    background: var(--mr-card-bg);\r\n}\r\n\r\n/* ==================================================\r\n   ICONS\r\n   ================================================== */\r\n\r\n.mr-identity-icon {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    width: 36px;\r\n    height: 36px;\r\n    flex-shrink: 0;\r\n}\r\n\r\n.mr-identity-icon svg {\r\n    display: block;\r\n    width: 100%;\r\n    height: 100%;\r\n}\r\n\r\n/* ==================================================\r\n   CONTENT\r\n   ================================================== */\r\n\r\n.mr-identity-content {\r\n    display: flex;\r\n    flex: 1;\r\n    flex-direction: column;\r\n    justify-content: center;\r\n    gap: 4px;\r\n    min-width: 0;\r\n}\r\n\r\n.mr-identity-label {\r\n    font-size: 11px;\r\n    font-weight: 600;\r\n    line-height: 1.2;\r\n    letter-spacing: .5px;\r\n    opacity: .80;\r\n    white-space: nowrap;\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n}\r\n\r\n.mr-identity-value {\r\n    font-size: 26px;\r\n    font-weight: 650;\r\n    line-height: 1.15;\r\n    font-variant-numeric: tabular-nums;\r\n    white-space: nowrap;\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n}\r\n",
+                "wrap": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-11": {
+        "kind": "Panel",
+        "spec": {
+          "id": 11,
+          "title": "",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "text",
+            "version": "13.3.0",
+            "spec": {
+              "options": {
+                "code": {
+                  "language": "plaintext",
+                  "showLineNumbers": false,
+                  "showMiniMap": false
+                },
+                "content": "<div style=\"\nbackground: linear-gradient(\n90deg,\n#111827 0%,\n#1e293b 35%,\n#164e63 70%,\n#0e7490 100%\n);\nborder-radius: 8px;\npadding: 8px 20px;\ndisplay: flex;\nalign-items: center;\njustify-content: flex-end;\nfont-family: 'Segoe UI', Roboto, sans-serif;\nbox-shadow: 0 0 10px rgba(0,0,0,0.15);\nmin-height: 32px;\n\">\n<div style=\"\ncolor: #f1f5f9;\nfont-size: 16px;\nfont-weight: 500;\nline-height: 1.2;\nletter-spacing: 0.5px;\ntext-align: right;\nmargin: 0;\n\">\n&copy; 2026 Kubernetes Monitoring Project | Developed by Rui Penteado\n</div>\n</div>",
+                "mode": "html"
+              },
+              "fieldConfig": {
+                "defaults": {},
+                "overrides": []
+              }
+            }
+          },
+          "transparent": true
+        }
+      },
+      "panel-5": {
+        "kind": "Panel",
+        "spec": {
+          "id": 5,
+          "title": "",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "adyf7oz4cqvwgd"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Alias",
+                              "defaultParams": [],
+                              "name": "setAlias",
+                              "params": [
+                                {
+                                  "name": "alias",
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "CLUSTER|API"
+                            ],
+                            "text": "setAlias()"
+                          }
+                        ],
+                        "group": {
+                          "filter": "$environment"
+                        },
+                        "host": {
+                          "filter": "/^.*\\.KUBERNETES$/"
+                        },
+                        "item": {
+                          "filter": "Kubernetes: API Server readiness"
+                        },
+                        "itemTag": {
+                          "filter": "component: kubernetes"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "false",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "0",
+                        "resultFormat": "time_series",
+                        "schema": 13,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "API Server readiness",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "adyf7oz4cqvwgd"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Alias",
+                              "defaultParams": [],
+                              "name": "setAlias",
+                              "params": [
+                                {
+                                  "name": "alias",
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "CLUSTER|NODES"
+                            ],
+                            "text": "setAlias()"
+                          }
+                        ],
+                        "group": {
+                          "filter": "$environment"
+                        },
+                        "host": {
+                          "filter": "/^.*\\.KUBERNETES$/"
+                        },
+                        "item": {
+                          "filter": "Kubernetes: Cluster nodes data"
+                        },
+                        "itemTag": {
+                          "filter": "component: kubernetes"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "false",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "2",
+                        "resultFormat": "time_series",
+                        "schema": 13,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "Cluster nodes data",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "adyf7oz4cqvwgd"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Alias",
+                              "defaultParams": [],
+                              "name": "setAlias",
+                              "params": [
+                                {
+                                  "name": "alias",
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "CLUSTER|NAMESPACES"
+                            ],
+                            "text": "setAlias()"
+                          }
+                        ],
+                        "group": {
+                          "filter": "$environment"
+                        },
+                        "host": {
+                          "filter": "/^.*\\.KUBERNETES$/"
+                        },
+                        "item": {
+                          "filter": "Kubernetes: Cluster namespaces data"
+                        },
+                        "itemTag": {
+                          "filter": "component: kubernetes"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "false",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "2",
+                        "resultFormat": "time_series",
+                        "schema": 13,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "Cluster namespaces data",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "adyf7oz4cqvwgd"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Alias",
+                              "defaultParams": [
+                                "/(.*)/",
+                                "$1"
+                              ],
+                              "name": "replaceAlias",
+                              "params": [
+                                {
+                                  "name": "regexp",
+                                  "type": "string"
+                                },
+                                {
+                                  "name": "newAlias",
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "/^.*?Kubernetes: Namespace \\[([^\\]]+)\\]: Pods data$/",
+                              "CLUSTER|PODS|$1"
+                            ],
+                            "text": "replaceAlias(/(.*)/, $1)"
+                          }
+                        ],
+                        "group": {
+                          "filter": "$environment"
+                        },
+                        "host": {
+                          "filter": "/^.*\\.KUBERNETES$/"
+                        },
+                        "item": {
+                          "filter": "/^Kubernetes: Namespace \\[.+\\]: Pods data$/"
+                        },
+                        "itemTag": {
+                          "filter": "component: kubernetes"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "false",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "2",
+                        "resultFormat": "time_series",
+                        "schema": 13,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "Namespace Pods data",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "alexanderzobnin-zabbix-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "adyf7oz4cqvwgd"
+                      },
+                      "spec": {
+                        "application": {
+                          "filter": ""
+                        },
+                        "countTriggersBy": "",
+                        "evaltype": "0",
+                        "functions": [
+                          {
+                            "added": true,
+                            "def": {
+                              "category": "Alias",
+                              "defaultParams": [],
+                              "name": "setAlias",
+                              "params": [
+                                {
+                                  "name": "alias",
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "params": [
+                              "CLUSTER|VERSION"
+                            ],
+                            "text": "setAlias()"
+                          }
+                        ],
+                        "group": {
+                          "filter": "$environment"
+                        },
+                        "host": {
+                          "filter": "/^.*\\.KUBERNETES$/"
+                        },
+                        "item": {
+                          "filter": "/^Kubernetes: Cluster version data$/"
+                        },
+                        "itemTag": {
+                          "filter": "component: kubernetes"
+                        },
+                        "macro": {
+                          "filter": ""
+                        },
+                        "options": {
+                          "count": false,
+                          "disableDataAlignment": false,
+                          "showDisabledItems": false,
+                          "skipEmptyValues": false,
+                          "useTrends": "false",
+                          "useZabbixValueMapping": false
+                        },
+                        "proxy": {
+                          "filter": ""
+                        },
+                        "queryType": "2",
+                        "resultFormat": "time_series",
+                        "schema": 13,
+                        "table": {
+                          "skipEmptyValues": false
+                        },
+                        "tags": {
+                          "filter": ""
+                        },
+                        "textFilter": "",
+                        "trigger": {
+                          "filter": ""
+                        }
+                      }
+                    },
+                    "refId": "Kubernetes Version",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {
+                "timeFrom": "13h",
+                "interval": "5m",
+                "hideTimeOverride": true
+              }
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "marcusolsson-dynamictext-panel",
+            "version": "6.3.1",
+            "spec": {
+              "options": {
+                "afterRender": "\r\n(() => {\r\n\r\n    const root = context.element;\r\n\r\n    if (!root) return;\r\n\r\n    const find = ref =>\r\n        root.querySelector(`[data-ref=\"${ref}\"]`);\r\n\r\n    const overview = find(\"overview\");\r\n    const secondary = find(\"secondary\");\r\n    const collection = find(\"collection\");\r\n    const clusterStatus = find(\"cluster-status\");\r\n\r\n    if (!overview || !secondary || !collection || !clusterStatus) return;\r\n\r\n    // ==================================================\r\n    // CONFIGURATION\r\n    // ==================================================\r\n\r\n    const NOW = Date.now();\r\n\r\n    const MAX_AGE = {\r\n        API: 5 * 60 * 1000,\r\n        NODES: 15 * 60 * 1000,\r\n        NAMESPACES: 15 * 60 * 1000,\r\n        PODS: 15 * 60 * 1000\r\n    };\r\n\r\n    const colors = {\r\n        healthy: \"var(--mr-green,#22c55e)\",\r\n        degraded: \"var(--mr-yellow,#eab308)\",\r\n        unhealthy: \"var(--mr-red,#ef4444)\",\r\n        unknown: \"var(--mr-gray,#64748b)\",\r\n        neutral: \"var(--mr-blue,#93c5fd)\"\r\n    };\r\n\r\n    const podMetrics = [\r\n        \"total\",\r\n        \"running\",\r\n        \"ready\",\r\n        \"not_ready\",\r\n        \"pending\",\r\n        \"failed\",\r\n        \"succeeded\",\r\n        \"unknown\",\r\n        \"terminating\",\r\n        \"crashloop\",\r\n        \"imagepull\"\r\n    ];\r\n\r\n    const samples = new Map();\r\n    const collectors = new Set();\r\n\r\n    // ==================================================\r\n    // UTILITIES\r\n    // ==================================================\r\n\r\n    const escape = value =>\r\n        String(value ?? \"\").replace(/[&<>\"']/g, char => ({\r\n            \"&\": \"&amp;\",\r\n            \"<\": \"&lt;\",\r\n            \">\": \"&gt;\",\r\n            '\"': \"&quot;\",\r\n            \"'\": \"&#39;\"\r\n        })[char]);\r\n\r\n    function fieldValue(field, index) {\r\n\r\n        if (!field?.values) return null;\r\n\r\n        return typeof field.values.get === \"function\"\r\n            ? field.values.get(index)\r\n            : field.values[index];\r\n    }\r\n\r\n    function parseJSON(value) {\r\n\r\n        try {\r\n            return typeof value === \"string\"\r\n                ? JSON.parse(value)\r\n                : value;\r\n        } catch {\r\n            return null;\r\n        }\r\n    }\r\n\r\n    function validCounter(value) {\r\n\r\n        return typeof value === \"number\" &&\r\n            Number.isInteger(value) &&\r\n            value >= 0;\r\n    }\r\n\r\n    function validSummary(data, metrics) {\r\n\r\n        return !!data?.summary &&\r\n            metrics.every(key =>\r\n                validCounter(data.summary[key])\r\n            );\r\n    }\r\n\r\n    // ==================================================\r\n    // DATAFRAME COLLECTION\r\n    // ==================================================\r\n\r\n    const frames =\r\n        context.panelData?.series ??\r\n        context.panel?.data?.series ??\r\n        [];\r\n\r\n    frames.forEach(frame => {\r\n\r\n        const fields = frame.fields ?? [];\r\n\r\n        const timeField = fields.find(\r\n            field => field.type === \"time\"\r\n        );\r\n\r\n        const valueField = fields.find(\r\n            field => field.labels?.item_key\r\n        );\r\n\r\n        if (!timeField || !valueField) return;\r\n\r\n        const key = valueField.labels.item_key;\r\n        const host = valueField.labels.host;\r\n\r\n        if (!host || !key) return;\r\n\r\n        collectors.add(host);\r\n\r\n        const length = Math.min(\r\n            valueField.values?.length ?? 0,\r\n            timeField.values?.length ?? 0\r\n        );\r\n\r\n        // Use field length rather than frame.length.\r\n        // Select the newest non-null sample.\r\n\r\n        let latest = null;\r\n\r\n        for (let i = 0; i < length; i++) {\r\n\r\n            const value = fieldValue(valueField, i);\r\n            const rawTime = fieldValue(timeField, i);\r\n\r\n            if (\r\n                value === null ||\r\n                value === undefined ||\r\n                value === \"\" ||\r\n                rawTime === null ||\r\n                rawTime === undefined\r\n            ) continue;\r\n\r\n            const timestamp = Number(rawTime);\r\n\r\n            if (!Number.isFinite(timestamp)) continue;\r\n\r\n            if (!latest || timestamp >= latest.timestamp) {\r\n\r\n                latest = {\r\n                    key,\r\n                    host,\r\n                    value,\r\n                    timestamp\r\n                };\r\n            }\r\n        }\r\n\r\n        if (!latest) return;\r\n\r\n        const previous = samples.get(key);\r\n\r\n        if (!previous || latest.timestamp > previous.timestamp) {\r\n            samples.set(key, latest);\r\n        }\r\n    });\r\n\r\n    function getSample(key, maxAge) {\r\n\r\n        const sample = samples.get(key);\r\n\r\n        if (!sample || collectors.size !== 1) return null;\r\n\r\n        const age = NOW - sample.timestamp;\r\n\r\n        if (age > maxAge || age < -60000) return null;\r\n\r\n        return sample;\r\n    }\r\n\r\n    function getJSON(key, maxAge) {\r\n\r\n        const sample = getSample(key, maxAge);\r\n\r\n        return sample\r\n            ? parseJSON(sample.value)\r\n            : null;\r\n    }\r\n\r\n    // ==================================================\r\n    // API READINESS\r\n    // ==================================================\r\n\r\n    const apiSample = getSample(\r\n        \"k8s.api.readiness\",\r\n        MAX_AGE.API\r\n    );\r\n\r\n    const api = apiSample\r\n        ? Number(apiSample.value)\r\n        : null;\r\n\r\n    const apiState =\r\n        api === 1 ? \"healthy\" :\r\n        api === 0 ? \"unhealthy\" :\r\n        \"unknown\";\r\n\r\n    const apiLabel =\r\n        api === 1 ? \"READY\" :\r\n        api === 0 ? \"NOT READY\" :\r\n        \"UNKNOWN\";\r\n\r\n    // ==================================================\r\n    // NODE INVENTORY\r\n    // ==================================================\r\n\r\n    const nodesData = getJSON(\r\n        \"k8s.cluster.nodes.get\",\r\n        MAX_AGE.NODES\r\n    );\r\n\r\n    const nodesValid = validSummary(nodesData, [\r\n        \"total\",\r\n        \"controllers\",\r\n        \"workers\",\r\n        \"ready\",\r\n        \"not_ready\",\r\n        \"unknown\",\r\n        \"unschedulable\",\r\n        \"memory_pressure\",\r\n        \"disk_pressure\",\r\n        \"pid_pressure\",\r\n        \"network_unavailable\"\r\n    ]) &&\r\n        Array.isArray(nodesData.nodes) &&\r\n        nodesData.nodes.length === nodesData.summary.total &&\r\n        nodesData.summary.ready +\r\n        nodesData.summary.not_ready +\r\n        nodesData.summary.unknown === nodesData.summary.total;\r\n\r\n    const nodes = nodesValid\r\n        ? nodesData.summary\r\n        : null;\r\n\r\n    const conditionKeys = [\r\n        \"memory_pressure\",\r\n        \"disk_pressure\",\r\n        \"pid_pressure\",\r\n        \"network_unavailable\",\r\n        \"unschedulable\"\r\n    ];\r\n\r\n    const nodeConditionsUnknown = nodesValid &&\r\n        nodesData.nodes.some(node =>\r\n            conditionKeys.some(key =>\r\n                node[key] !== 0 && node[key] !== 1\r\n            )\r\n        );\r\n\r\n    const nodeState =\r\n        !nodes || nodes.total === 0 ? \"unknown\" :\r\n        nodes.not_ready > 0 ||\r\n        nodes.network_unavailable > 0 ? \"unhealthy\" :\r\n        nodes.unknown > 0 ||\r\n        nodeConditionsUnknown ? \"unknown\" :\r\n        conditionKeys.some(key => nodes[key] > 0)\r\n            ? \"degraded\" :\r\n        \"healthy\";\r\n\r\n    // ==================================================\r\n    // NAMESPACE INVENTORY\r\n    // ==================================================\r\n\r\n    const namespacesData = getJSON(\r\n        \"k8s.cluster.namespaces.get\",\r\n        MAX_AGE.NAMESPACES\r\n    );\r\n\r\n    const namespacesValid = validSummary(\r\n        namespacesData,\r\n        [\"total\", \"active\", \"terminating\", \"unknown\"]\r\n    ) &&\r\n        Array.isArray(namespacesData.namespaces) &&\r\n        namespacesData.namespaces.length ===\r\n            namespacesData.summary.total &&\r\n        new Set(\r\n            namespacesData.namespaces.map(ns => ns.name)\r\n        ).size === namespacesData.summary.total &&\r\n        namespacesData.summary.active +\r\n        namespacesData.summary.terminating +\r\n        namespacesData.summary.unknown ===\r\n            namespacesData.summary.total;\r\n\r\n    const namespaces = namespacesValid\r\n        ? namespacesData.summary\r\n        : null;\r\n\r\n    const namespaceInventory = namespacesValid\r\n        ? namespacesData.namespaces\r\n        : [];\r\n\r\n    const namespaceState =\r\n        !namespaces || namespaces.total === 0 ? \"unknown\" :\r\n        namespaces.unknown > 0 ? \"unknown\" :\r\n        namespaces.terminating > 0 ? \"degraded\" :\r\n        \"healthy\";\r\n\r\n    // ==================================================\r\n    // POD INVENTORY\r\n    // ==================================================\r\n\r\n    const pods = Object.fromEntries(\r\n        podMetrics.map(key => [key, 0])\r\n    );\r\n\r\n    let collectedNamespaces = 0;\r\n    let emptyNamespaces = 0;\r\n\r\n    namespaceInventory.forEach(ns => {\r\n\r\n        const key =\r\n            `k8s.namespace.pods.get[${ns.name}]`;\r\n\r\n        const data = getJSON(key, MAX_AGE.PODS);\r\n\r\n        if (\r\n            !validSummary(data, podMetrics) ||\r\n            data.namespace !== ns.name\r\n        ) return;\r\n\r\n        const s = data.summary;\r\n\r\n        if (\r\n            podMetrics.some(metric => s[metric] > s.total) ||\r\n            s.running + s.pending + s.failed +\r\n            s.succeeded + s.unknown !== s.total ||\r\n            s.ready + s.not_ready > s.running\r\n        ) return;\r\n\r\n        collectedNamespaces++;\r\n\r\n        if (s.total === 0) {\r\n            emptyNamespaces++;\r\n        }\r\n\r\n        podMetrics.forEach(metric => {\r\n            pods[metric] += s[metric];\r\n        });\r\n    });\r\n\r\n    const expectedNamespaces =\r\n        namespaces?.total ?? null;\r\n\r\n    const completeCoverage =\r\n        namespacesValid &&\r\n        collectedNamespaces === expectedNamespaces;\r\n\r\n    const coverage =\r\n        expectedNamespaces > 0\r\n            ? collectedNamespaces / expectedNamespaces * 100\r\n            : null;\r\n\r\n    const readinessTotal =\r\n        pods.ready + pods.not_ready;\r\n\r\n    const podReadiness =\r\n        completeCoverage && readinessTotal > 0\r\n            ? pods.ready / readinessTotal * 100\r\n            : null;\r\n\r\n    const podState =\r\n        pods.failed > 0 ||\r\n        pods.crashloop > 0 ||\r\n        pods.imagepull > 0 ? \"unhealthy\" :\r\n        !completeCoverage ||\r\n        pods.unknown > 0 ? \"unknown\" :\r\n        pods.pending > 0 ||\r\n        pods.not_ready > 0 ||\r\n        pods.terminating > 0 ? \"degraded\" :\r\n        readinessTotal === 0 ? \"neutral\" :\r\n        \"healthy\";\r\n\r\n    // ==================================================\r\n    // CLUSTER HEALTH\r\n    // ==================================================\r\n\r\n    const states = [\r\n        apiState,\r\n        nodeState,\r\n        namespaceState,\r\n        podState\r\n    ];\r\n\r\n    const overall =\r\n        states.includes(\"unhealthy\") ? \"unhealthy\" :\r\n        states.includes(\"unknown\") ? \"unknown\" :\r\n        states.includes(\"degraded\") ? \"degraded\" :\r\n        \"healthy\";\r\n\r\n    const statusLabels = {\r\n        healthy: \"HEALTHY\",\r\n        degraded: \"ATTENTION\",\r\n        unhealthy: \"UNHEALTHY\",\r\n        unknown: \"UNKNOWN\"\r\n    };\r\n\r\n    clusterStatus.textContent = statusLabels[overall];\r\n    clusterStatus.style.color = colors[overall];\r\n\r\n    // ==================================================\r\n    // ICONS\r\n    // ==================================================\r\n\r\n    const paths = {\r\n        api: '<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M5 5l5 5m4 4 5 5M19 5l-5 5m-4 4-5 5\"/><circle cx=\"4\" cy=\"4\" r=\"2\"/><circle cx=\"20\" cy=\"4\" r=\"2\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/><circle cx=\"20\" cy=\"20\" r=\"2\"/>',\r\n        nodes: '<rect x=\"3\" y=\"3\" width=\"18\" height=\"7\" rx=\"2\"/><rect x=\"3\" y=\"14\" width=\"18\" height=\"7\" rx=\"2\"/><path d=\"M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6\"/>',\r\n        namespaces: '<path d=\"m12 3 9 5-9 5-9-5 9-5zm-9 9 9 5 9-5M3 16l9 5 9-5\"/>',\r\n        pods: '<path d=\"m12 2 9 5v10l-9 5-9-5V7l9-5zm0 10 9-5M12 12 3 7m9 5v10\"/>'\r\n    };\r\n\r\n    function icon(name) {\r\n\r\n        return `<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">${paths[name]}</svg>`;\r\n    }\r\n\r\n    // ==================================================\r\n    // RENDER KPI\r\n    // ==================================================\r\n\r\n    function renderCard(card) {\r\n\r\n        const color = colors[card.status];\r\n\r\n        return `<div class=\"mr-cluster-card\"><div class=\"mr-cluster-card-header\"><span class=\"mr-cluster-icon\">${icon(card.icon)}</span><span class=\"mr-cluster-label\">${escape(card.label)}</span></div><div class=\"mr-cluster-value\" style=\"color:${color}\">${escape(card.value)}</div><div class=\"mr-cluster-detail\">${escape(card.detail)}</div><div class=\"mr-cluster-indicator\" style=\"background:${color}\"></div></div>`;\r\n    }\r\n\r\n    const cards = [\r\n\r\n        {\r\n            label: \"API SERVER\",\r\n            value: apiLabel,\r\n            detail: \"Cluster endpoint readiness\",\r\n            icon: \"api\",\r\n            status: apiState\r\n        },\r\n\r\n        {\r\n            label: \"NODE HEALTH\",\r\n            value: nodes\r\n                ? `${nodes.ready} / ${nodes.total}`\r\n                : \"—\",\r\n            detail: nodes\r\n                ? `${nodes.controllers} Controllers · ${nodes.workers} Workers`\r\n                : \"Node data unavailable\",\r\n            icon: \"nodes\",\r\n            status: nodeState\r\n        },\r\n\r\n        {\r\n            label: \"NAMESPACES\",\r\n            value: namespaces\r\n                ? `${namespaces.active} / ${namespaces.total}`\r\n                : \"—\",\r\n            detail: \"Active namespaces\",\r\n            icon: \"namespaces\",\r\n            status: namespaceState\r\n        },\r\n\r\n        {\r\n            label: \"POD READINESS\",\r\n            value: !completeCoverage\r\n                ? \"—\"\r\n                : readinessTotal === 0\r\n                    ? \"N/A\"\r\n                    : `${pods.ready} / ${readinessTotal}`,\r\n            detail: !completeCoverage\r\n                ? \"Incomplete collection\"\r\n                : podReadiness === null\r\n                    ? \"No eligible running pods\"\r\n                    : `${podReadiness.toFixed(1)}% readiness`,\r\n            icon: \"pods\",\r\n            status: podState\r\n        }\r\n    ];\r\n\r\n    overview.innerHTML =\r\n        cards.map(renderCard).join(\"\");\r\n\r\n    // ==================================================\r\n    // SECONDARY INDICATORS\r\n    // ==================================================\r\n\r\n    const indicators = [\r\n\r\n        {\r\n            label: \"TOTAL PODS\",\r\n            value: completeCoverage ? pods.total : \"—\"\r\n        },\r\n\r\n        {\r\n            label: \"SUCCEEDED\",\r\n            value: completeCoverage ? pods.succeeded : \"—\"\r\n        },\r\n\r\n        {\r\n            label: \"EMPTY NAMESPACES\",\r\n            value: completeCoverage ? emptyNamespaces : \"—\"\r\n        },\r\n\r\n        {\r\n            label: \"COLLECTION COVERAGE\",\r\n            value: coverage === null\r\n                ? \"—\"\r\n                : `${coverage.toFixed(0)}%`\r\n        }\r\n    ];\r\n\r\n    secondary.innerHTML = indicators.map(item =>\r\n        `<div class=\"mr-cluster-mini\"><div class=\"mr-cluster-mini-label\">${escape(item.label)}</div><div class=\"mr-cluster-mini-value\">${escape(item.value)}</div></div>`\r\n    ).join(\"\");\r\n\r\n    // ==================================================\r\n    // COLLECTION FOOTER\r\n    // ==================================================\r\n\r\n    const coverageLabel = expectedNamespaces === null\r\n        ? \"Namespace inventory unavailable\"\r\n        : `${collectedNamespaces} / ${expectedNamespaces} namespaces collected`;\r\n\r\n    const collectionColor = completeCoverage\r\n        ? colors.healthy\r\n        : colors.unknown;\r\n\r\n    const footerLabel = collectors.size > 1\r\n        ? \"Multiple collectors detected\"\r\n        : coverageLabel;\r\n\r\n    collection.innerHTML = `<span style=\"color:${collectionColor}\">${escape(footerLabel)}</span>`;\r\n\r\n})();\r\n",
+                "content": "<div class=\"mr-panel mr-cluster-panel\">\r\n<div class=\"mr-header mr-header-flex\">\r\n<div class=\"mr-title\">CLUSTER OVERVIEW</div>\r\n<div class=\"mr-header-summary\" data-ref=\"cluster-status\">UNKNOWN</div>\r\n</div>\r\n<div class=\"mr-cluster-grid\" data-ref=\"overview\"></div>\r\n<div class=\"mr-cluster-secondary\" data-ref=\"secondary\"></div>\r\n<div class=\"mr-cluster-footer\" data-ref=\"collection\"></div>\r\n</div>",
+                "contentPartials": [],
+                "defaultContent": "",
+                "editor": {
+                  "format": "auto",
+                  "language": "html"
+                },
+                "editors": [
+                  "styles",
+                  "afterRender"
+                ],
+                "externalStyles": [],
+                "helpers": "",
+                "renderMode": "data",
+                "styles": "\r\n/* ==================================================\r\n   M-RAY 2.0 — STANDARD VARIABLES\r\n   ================================================== */\r\n\r\n.mr-panel {\r\n    --mr-green: rgb(34,197,94);\r\n    --mr-yellow: rgb(234,179,8);\r\n    --mr-red: rgb(239,68,68);\r\n    --mr-gray: rgb(100,116,139);\r\n    --mr-blue: rgb(147,197,253);\r\n    --mr-border: rgba(148,163,184,.18);\r\n    --mr-card-bg: rgba(148,163,184,.045);\r\n\r\n    font-family: \"Segoe UI\", Roboto, Arial, sans-serif;\r\n    font-size: 12px;\r\n    width: 100%;\r\n    height: 100%;\r\n    box-sizing: border-box;\r\n}\r\n\r\n.mr-panel *,\r\n.mr-panel *::before,\r\n.mr-panel *::after {\r\n    box-sizing: border-box;\r\n}\r\n\r\n/* ==================================================\r\n   PANEL HEADER\r\n   ================================================== */\r\n\r\n.mr-panel .mr-header {\r\n    background: linear-gradient(\r\n        90deg,\r\n        rgb(30,58,95),\r\n        rgb(22,30,44)\r\n    );\r\n    border-radius: 5px;\r\n    min-height: 36px;\r\n    padding: 8px 12px;\r\n    margin-bottom: 10px;\r\n    color: rgb(219,234,254);\r\n}\r\n\r\n.mr-panel .mr-header-flex {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n}\r\n\r\n.mr-panel .mr-title {\r\n    font-size: 14px;\r\n    font-weight: 700;\r\n    letter-spacing: .4px;\r\n}\r\n\r\n.mr-panel .mr-header-summary {\r\n    font-size: 12px;\r\n    font-weight: 700;\r\n    letter-spacing: .5px;\r\n}\r\n\r\n/* ==================================================\r\n   CLUSTER LAYOUT\r\n   ================================================== */\r\n\r\n.mr-cluster-panel {\r\n    display: flex;\r\n    flex-direction: column;\r\n    overflow: hidden;\r\n}\r\n\r\n.mr-cluster-grid {\r\n    display: grid;\r\n    grid-template-columns: repeat(4,minmax(0,1fr));\r\n    gap: 10px;\r\n}\r\n\r\n.mr-cluster-card {\r\n    display: flex;\r\n    flex-direction: column;\r\n    min-width: 0;\r\n    background: var(--mr-card-bg);\r\n    border: 1px solid var(--mr-border);\r\n    border-radius: 7px;\r\n    padding: 12px 14px;\r\n    gap: 8px;\r\n}\r\n\r\n.mr-cluster-card-header {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 9px;\r\n}\r\n\r\n.mr-cluster-icon {\r\n    display: inline-flex;\r\n    width: 23px;\r\n    height: 23px;\r\n    color: var(--mr-blue);\r\n    flex-shrink: 0;\r\n}\r\n\r\n.mr-cluster-icon svg {\r\n    width: 100%;\r\n    height: 100%;\r\n}\r\n\r\n.mr-cluster-label {\r\n    font-size: 11px;\r\n    font-weight: 600;\r\n    letter-spacing: .6px;\r\n    opacity: .85;\r\n}\r\n\r\n.mr-cluster-value {\r\n    font-size: clamp(22px,2vw,32px);\r\n    font-weight: 650;\r\n    line-height: 1.2;\r\n    font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.mr-cluster-detail {\r\n    font-size: 11px;\r\n    opacity: .75;\r\n    white-space: nowrap;\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n}\r\n\r\n.mr-cluster-indicator {\r\n    height: 4px;\r\n    border-radius: 4px;\r\n    margin-top: auto;\r\n}\r\n\r\n/* ==================================================\r\n   SECONDARY INDICATORS\r\n   ================================================== */\r\n\r\n.mr-cluster-secondary {\r\n    display: grid;\r\n    grid-template-columns: repeat(4,minmax(0,1fr));\r\n    gap: 10px;\r\n    padding: 12px 0;\r\n}\r\n\r\n.mr-cluster-mini {\r\n    min-width: 0;\r\n    padding: 3px 14px;\r\n    border-left: 2px solid var(--mr-border);\r\n}\r\n\r\n.mr-cluster-mini-label {\r\n    font-size: 10px;\r\n    font-weight: 600;\r\n    letter-spacing: .4px;\r\n    opacity: .75;\r\n}\r\n\r\n.mr-cluster-mini-value {\r\n    font-size: 23px;\r\n    font-weight: 600;\r\n    color: var(--mr-blue);\r\n    margin-top: 3px;\r\n    font-variant-numeric: tabular-nums;\r\n}\r\n\r\n/* ==================================================\r\n   COLLECTION FOOTER\r\n   ================================================== */\r\n\r\n.mr-cluster-footer {\r\n    display: flex;\r\n    justify-content: space-between;\r\n    align-items: center;\r\n    gap: 10px;\r\n    border-top: 1px solid var(--mr-border);\r\n    padding: 8px 2px 0;\r\n    margin-top: auto;\r\n    font-size: 10px;\r\n    opacity: .85;\r\n}\r\n\r\n.mr-empty {\r\n    padding: 20px;\r\n    text-align: center;\r\n    color: var(--mr-gray);\r\n    font-size: 12px;\r\n}\r\n\r\n.mr-cluster-footer {\r\n    justify-content: flex-end;\r\n}\r\n\r\n/* ==================================================\r\n   M-RAY 2.0 — CLUSTER OVERVIEW HEIGHT FIX\r\n   ================================================== */\r\n\r\n.mr-panel.mr-cluster-panel {\r\n    display: grid;\r\n    grid-template-rows: auto minmax(0,1fr) auto auto;\r\n    gap: 6px;\r\n    width: 100%;\r\n    height: 100%;\r\n    min-height: 0;\r\n    min-width: 0;\r\n    padding: 0;\r\n    margin: 0;\r\n    overflow: hidden;\r\n    box-sizing: border-box;\r\n}\r\n\r\n.mr-cluster-panel .mr-header {\r\n    min-height: 32px;\r\n    padding: 6px 10px;\r\n    margin: 0;\r\n}\r\n\r\n.mr-cluster-panel .mr-cluster-grid {\r\n    grid-template-columns: repeat(4,minmax(0,1fr));\r\n    align-items: stretch;\r\n    gap: 8px;\r\n    min-height: 0;\r\n}\r\n\r\n.mr-cluster-panel .mr-cluster-card {\r\n    min-width: 0;\r\n    min-height: 0;\r\n    padding: 8px 10px;\r\n    gap: 4px;\r\n}\r\n\r\n.mr-cluster-panel .mr-cluster-card-header {\r\n    gap: 6px;\r\n}\r\n\r\n.mr-cluster-panel .mr-cluster-icon {\r\n    width: 20px;\r\n    height: 20px;\r\n}\r\n\r\n.mr-cluster-panel .mr-cluster-label {\r\n    font-size: 10px;\r\n    line-height: 1.2;\r\n}\r\n\r\n.mr-cluster-panel .mr-cluster-value {\r\n    font-size: 26px;\r\n    line-height: 1.1;\r\n}\r\n\r\n.mr-cluster-panel .mr-cluster-detail {\r\n    font-size: 10px;\r\n    line-height: 1.2;\r\n}\r\n\r\n.mr-cluster-panel .mr-cluster-indicator {\r\n    height: 3px;\r\n    flex-shrink: 0;\r\n    margin-top: auto;\r\n}\r\n\r\n.mr-cluster-panel .mr-cluster-secondary {\r\n    padding: 3px 0;\r\n    gap: 8px;\r\n}\r\n\r\n.mr-cluster-panel .mr-cluster-mini {\r\n    padding: 2px 10px;\r\n}\r\n\r\n.mr-cluster-panel .mr-cluster-mini-label {\r\n    font-size: 10px;\r\n    line-height: 1.2;\r\n}\r\n\r\n.mr-cluster-panel .mr-cluster-mini-value {\r\n    font-size: 22px;\r\n    line-height: 1.15;\r\n    margin-top: 2px;\r\n}\r\n\r\n.mr-cluster-panel .mr-cluster-footer {\r\n    justify-content: flex-end;\r\n    min-height: 20px;\r\n    padding: 4px 2px 0;\r\n    margin: 0;\r\n    font-size: 10px;\r\n    line-height: 1.2;\r\n}\r\n",
+                "wrap": false
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-6": {
+        "kind": "Panel",
+        "spec": {
+          "id": 6,
+          "title": "",
+          "description": "Provides node-level visibility into Kubernetes readiness, resource pressure, network availability and scheduling conditions.\nHighlights affected nodes and supports proactive identification of cluster infrastructure risks.",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "-- Dashboard --"
+                      },
+                      "spec": {
+                        "panelId": 5
+                      }
+                    },
+                    "refId": "GET PODS",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "marcusolsson-dynamictext-panel",
+            "version": "6.3.1",
+            "spec": {
+              "options": {
+                "afterRender": "\r\n(() => {\r\n\r\n    const root = context.element;\r\n\r\n    if (!root) return;\r\n\r\n    const find = ref =>\r\n        root.querySelector(`[data-ref=\"${ref}\"]`);\r\n\r\n    const summaryEl = find(\"health-summary\");\r\n    const kpisEl = find(\"kpis\");\r\n    const nodesEl = find(\"nodes\");\r\n    const pagerEl = find(\"pager\");\r\n\r\n    if (!summaryEl || !kpisEl || !nodesEl || !pagerEl) return;\r\n\r\n    // ==================================================\r\n    // CONFIGURATION\r\n    // ==================================================\r\n\r\n    const ITEM_KEY = \"k8s.cluster.nodes.get\";\r\n    const PAGE_SIZE = 7;\r\n    const MAX_AGE = 15 * 60 * 1000;\r\n    const NOW = Date.now();\r\n\r\n    const colors = {\r\n        healthy: \"var(--mr-green,#22c55e)\",\r\n        degraded: \"var(--mr-yellow,#eab308)\",\r\n        unhealthy: \"var(--mr-red,#ef4444)\",\r\n        unknown: \"var(--mr-gray,#64748b)\",\r\n        neutral: \"var(--mr-blue,#93c5fd)\"\r\n    };\r\n\r\n    const priority = {\r\n        unhealthy: 0,\r\n        degraded: 1,\r\n        unknown: 2,\r\n        healthy: 3\r\n    };\r\n\r\n    const conditions = [\r\n        { key: \"ready\", label: \"READY\", expected: 1 },\r\n        { key: \"memory_pressure\", label: \"MEM\", expected: 0 },\r\n        { key: \"disk_pressure\", label: \"DISK\", expected: 0 },\r\n        { key: \"pid_pressure\", label: \"PID\", expected: 0 },\r\n        { key: \"network_unavailable\", label: \"NET\", expected: 0 },\r\n        { key: \"unschedulable\", label: \"SCHED\", expected: 0 }\r\n    ];\r\n\r\n    // ==================================================\r\n    // UTILITIES\r\n    // ==================================================\r\n\r\n    const escape = value =>\r\n        String(value ?? \"\").replace(/[&<>\"']/g, char => ({\r\n            \"&\": \"&amp;\",\r\n            \"<\": \"&lt;\",\r\n            \">\": \"&gt;\",\r\n            '\"': \"&quot;\",\r\n            \"'\": \"&#39;\"\r\n        })[char]);\r\n\r\n    function fieldValue(field, index) {\r\n\r\n        if (!field?.values) return null;\r\n\r\n        return typeof field.values.get === \"function\"\r\n            ? field.values.get(index)\r\n            : field.values[index];\r\n    }\r\n\r\n    function normalize(value) {\r\n\r\n        if (\r\n            value === null ||\r\n            value === undefined ||\r\n            value === \"\"\r\n        ) return null;\r\n\r\n        const number = Number(value);\r\n\r\n        return number === 0 || number === 1\r\n            ? number\r\n            : null;\r\n    }\r\n\r\n    // ==================================================\r\n    // DATAFRAME COLLECTION\r\n    // ==================================================\r\n\r\n    const frames =\r\n        context.panelData?.series ??\r\n        context.panel?.data?.series ??\r\n        [];\r\n\r\n    const collectors = new Set();\r\n\r\n    let latest = null;\r\n\r\n    frames.forEach(frame => {\r\n\r\n        const fields = frame.fields ?? [];\r\n\r\n        const valueField = fields.find(\r\n            field => field.labels?.item_key === ITEM_KEY\r\n        );\r\n\r\n        const timeField = fields.find(\r\n            field => field.type === \"time\"\r\n        );\r\n\r\n        if (!valueField || !timeField) return;\r\n\r\n        const host = valueField.labels?.host;\r\n\r\n        if (!host) return;\r\n\r\n        collectors.add(host);\r\n\r\n        const length = Math.min(\r\n            valueField.values?.length ?? 0,\r\n            timeField.values?.length ?? 0\r\n        );\r\n\r\n        for (let i = 0; i < length; i++) {\r\n\r\n            const value = fieldValue(valueField, i);\r\n            const rawTime = fieldValue(timeField, i);\r\n\r\n            if (\r\n                value === null ||\r\n                value === undefined ||\r\n                value === \"\" ||\r\n                rawTime === null ||\r\n                rawTime === undefined\r\n            ) continue;\r\n\r\n            const timestamp = Number(rawTime);\r\n\r\n            if (!Number.isFinite(timestamp)) continue;\r\n\r\n            if (!latest || timestamp >= latest.timestamp) {\r\n\r\n                latest = {\r\n                    value,\r\n                    timestamp,\r\n                    host\r\n                };\r\n            }\r\n        }\r\n    });\r\n\r\n    // ==================================================\r\n    // DATA VALIDATION\r\n    // ==================================================\r\n\r\n    let data = null;\r\n    let error = null;\r\n\r\n    if (collectors.size > 1) {\r\n\r\n        error = \"Multiple cluster collectors detected.\";\r\n\r\n    } else if (!latest) {\r\n\r\n        error = \"Node conditions data unavailable.\";\r\n\r\n    } else if (\r\n        NOW - latest.timestamp > MAX_AGE ||\r\n        latest.timestamp - NOW > 60000\r\n    ) {\r\n\r\n        error = \"Node conditions data is outdated.\";\r\n\r\n    } else {\r\n\r\n        try {\r\n\r\n            data = typeof latest.value === \"string\"\r\n                ? JSON.parse(latest.value)\r\n                : latest.value;\r\n\r\n        } catch {\r\n\r\n            error = \"Invalid Kubernetes nodes response.\";\r\n        }\r\n    }\r\n\r\n    if (!error) {\r\n\r\n        const valid =\r\n            data &&\r\n            data.summary &&\r\n            Array.isArray(data.nodes) &&\r\n            Number.isInteger(data.summary.total) &&\r\n            data.summary.total >= 0 &&\r\n            data.nodes.length === data.summary.total &&\r\n            data.nodes.every(node =>\r\n                typeof node?.name === \"string\" &&\r\n                node.name.trim() !== \"\"\r\n            ) &&\r\n            new Set(\r\n                data.nodes.map(node =>\r\n                    node.name.toUpperCase()\r\n                )\r\n            ).size === data.summary.total;\r\n\r\n        if (!valid) {\r\n            error = \"Inconsistent Kubernetes node inventory.\";\r\n        }\r\n    }\r\n\r\n    // ==================================================\r\n    // STATUS CLASSIFICATION\r\n    // ==================================================\r\n\r\n    function conditionStatus(node, condition) {\r\n\r\n        const value = normalize(node[condition.key]);\r\n\r\n        if (value === null) return \"unknown\";\r\n\r\n        if (value === condition.expected) {\r\n            return \"healthy\";\r\n        }\r\n\r\n        if (\r\n            condition.key === \"ready\" ||\r\n            condition.key === \"network_unavailable\"\r\n        ) {\r\n            return \"unhealthy\";\r\n        }\r\n\r\n        return \"degraded\";\r\n    }\r\n\r\n    function getNodeStatus(node) {\r\n\r\n        const states = conditions.map(condition =>\r\n            conditionStatus(node, condition)\r\n        );\r\n\r\n        if (states.includes(\"unhealthy\")) {\r\n            return \"unhealthy\";\r\n        }\r\n\r\n        if (states.includes(\"unknown\")) {\r\n            return \"unknown\";\r\n        }\r\n\r\n        if (states.includes(\"degraded\")) {\r\n            return \"degraded\";\r\n        }\r\n\r\n        return \"healthy\";\r\n    }\r\n\r\n    const inventory = error\r\n        ? []\r\n        : data.nodes.map(node => ({\r\n            ...node,\r\n            name: node.name.toUpperCase(),\r\n            status: getNodeStatus(node)\r\n        })).sort((a, b) =>\r\n\r\n            priority[a.status] - priority[b.status] ||\r\n\r\n            (a.role === \"CONTROL-PLANE\" ? 0 : 1) -\r\n            (b.role === \"CONTROL-PLANE\" ? 0 : 1) ||\r\n\r\n            a.name.localeCompare(b.name)\r\n        );\r\n\r\n    const total = inventory.length;\r\n\r\n    const counters = {\r\n        healthy: 0,\r\n        degraded: 0,\r\n        unhealthy: 0,\r\n        unknown: 0\r\n    };\r\n\r\n    inventory.forEach(node => {\r\n        counters[node.status]++;\r\n    });\r\n\r\n    // ==================================================\r\n    // HEADER SUMMARY\r\n    // ==================================================\r\n\r\n    const overall =\r\n        error || total === 0 ? \"unknown\" :\r\n        counters.unhealthy > 0 ? \"unhealthy\" :\r\n        counters.unknown > 0 ? \"unknown\" :\r\n        counters.degraded > 0 ? \"degraded\" :\r\n        \"healthy\";\r\n\r\n    summaryEl.style.color = colors[overall];\r\n\r\n    summaryEl.textContent = error || total === 0\r\n        ? \"UNKNOWN\"\r\n        : `${counters.healthy} / ${total} Healthy`;\r\n\r\n    summaryEl.title =\r\n        `Healthy: ${counters.healthy}` +\r\n        ` | Degraded: ${counters.degraded}` +\r\n        ` | Unhealthy: ${counters.unhealthy}` +\r\n        ` | Unknown: ${counters.unknown}`;\r\n\r\n    // ==================================================\r\n    // KPI SUMMARY\r\n    // ==================================================\r\n\r\n    const kpis = [\r\n        {\r\n            label: \"TOTAL NODES\",\r\n            value: total,\r\n            color: colors.neutral\r\n        },\r\n        {\r\n            label: \"HEALTHY\",\r\n            value: counters.healthy,\r\n            color: colors.healthy\r\n        },\r\n        {\r\n            label: \"DEGRADED\",\r\n            value: counters.degraded,\r\n            color: colors.degraded\r\n        },\r\n        {\r\n            label: \"UNHEALTHY\",\r\n            value: counters.unhealthy,\r\n            color: colors.unhealthy\r\n        }\r\n    ];\r\n\r\n    kpisEl.innerHTML = kpis.map(kpi =>\r\n        `<div class=\"mr-condition-kpi\"><div class=\"mr-condition-kpi-label\">${kpi.label}</div><div class=\"mr-condition-kpi-value\" style=\"color:${error ? colors.unknown : kpi.color}\">${error ? \"—\" : kpi.value}</div></div>`\r\n    ).join(\"\");\r\n\r\n    // ==================================================\r\n    // STATUS ICONS\r\n    // ==================================================\r\n\r\n    const icons = {\r\n\r\n        healthy: `<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/>`,\r\n\r\n        degraded: `<path d=\"M12 3 2 21h20L12 3z\"/><path d=\"M12 9v4m0 4h.01\"/>`,\r\n\r\n        unhealthy: `<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 8 8 8m0-8-8 8\"/>`,\r\n\r\n        unknown: `<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9 9a3 3 0 1 1 3 3v2m0 3h.01\"/>`\r\n    };\r\n\r\n    function getConditionLabel(key, value) {\r\n\r\n        if (value === null) return \"Unknown\";\r\n\r\n        const labels = {\r\n\r\n            ready: [\"Not Ready\", \"Ready\"],\r\n\r\n            memory_pressure: [\"Normal\", \"Memory Pressure\"],\r\n\r\n            disk_pressure: [\"Normal\", \"Disk Pressure\"],\r\n\r\n            pid_pressure: [\"Normal\", \"PID Pressure\"],\r\n\r\n            network_unavailable: [\"Available\", \"Unavailable\"],\r\n\r\n            unschedulable: [\"Schedulable\", \"Unschedulable\"]\r\n        };\r\n\r\n        return labels[key]?.[value] ?? \"Unknown\";\r\n    }\r\n\r\n    function renderCondition(node, condition) {\r\n\r\n        const status = conditionStatus(node, condition);\r\n\r\n        const label = getConditionLabel(\r\n            condition.key,\r\n            normalize(node[condition.key])\r\n        );\r\n\r\n        const tooltip =\r\n            `${node.name} | ${condition.label}: ${label}`;\r\n\r\n        return `<td class=\"mr-condition-cell\"><span class=\"mr-condition-icon\" style=\"color:${colors[status]}\" title=\"${escape(tooltip)}\" role=\"img\" aria-label=\"${escape(tooltip)}\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">${icons[status]}</svg></span></td>`;\r\n    }\r\n\r\n    // ==================================================\r\n    // TABLE RENDERING\r\n    // ==================================================\r\n\r\n    function renderNode(node) {\r\n\r\n        const role =\r\n            node.role === \"CONTROL-PLANE\" ? \"CP\" :\r\n            node.role === \"WORKER\" ? \"WK\" :\r\n            \"—\";\r\n\r\n        const cells = conditions.map(condition =>\r\n            renderCondition(node, condition)\r\n        ).join(\"\");\r\n\r\n        return `<tr><td class=\"mr-condition-host\" title=\"${escape(node.name)}\" style=\"border-left:3px solid ${colors[node.status]}\">${escape(node.name)}</td><td class=\"mr-condition-role\"><span title=\"${escape(node.role)}\">${role}</span></td>${cells}</tr>`;\r\n    }\r\n\r\n    // ==================================================\r\n    // PAGINATION\r\n    // ==================================================\r\n\r\n    let page = 0;\r\n\r\n    function renderPage() {\r\n\r\n        if (error || total === 0) {\r\n\r\n            nodesEl.innerHTML =\r\n                `<div class=\"mr-empty\">${escape(error ?? \"No nodes discovered.\")}</div>`;\r\n\r\n            pagerEl.innerHTML =\r\n                `<span>0 nodes</span><div class=\"mr-pager-controls\"><button disabled>&#8249;</button><span>0 / 0</span><button disabled>&#8250;</button></div>`;\r\n\r\n            return;\r\n        }\r\n\r\n        const pages = Math.ceil(total / PAGE_SIZE);\r\n\r\n        page = Math.max(\r\n            0,\r\n            Math.min(page, pages - 1)\r\n        );\r\n\r\n        const start = page * PAGE_SIZE;\r\n        const end = Math.min(start + PAGE_SIZE, total);\r\n\r\n        const visible = inventory.slice(start, end);\r\n\r\n        const headers = conditions.map(condition =>\r\n            `<th>${condition.label}</th>`\r\n        ).join(\"\");\r\n\r\n        nodesEl.innerHTML = `<table class=\"mr-condition-table\"><thead><tr><th>NODE</th><th>ROLE</th>${headers}</tr></thead><tbody>${visible.map(renderNode).join(\"\")}</tbody></table>`;\r\n\r\n        pagerEl.innerHTML = `<span>${start + 1}–${end} of ${total} nodes${counters.unknown ? ` · ${counters.unknown} Unknown` : \"\"}</span><div class=\"mr-pager-controls\"><button type=\"button\" data-action=\"prev\" aria-label=\"Previous page\" ${page === 0 ? \"disabled\" : \"\"}>&#8249;</button><span>${page + 1} / ${pages}</span><button type=\"button\" data-action=\"next\" aria-label=\"Next page\" ${page >= pages - 1 ? \"disabled\" : \"\"}>&#8250;</button></div>`;\r\n\r\n        const previous = pagerEl.querySelector(\r\n            '[data-action=\"prev\"]'\r\n        );\r\n\r\n        const next = pagerEl.querySelector(\r\n            '[data-action=\"next\"]'\r\n        );\r\n\r\n        if (previous) {\r\n\r\n            previous.onclick = () => {\r\n\r\n                if (page > 0) {\r\n                    page--;\r\n                    renderPage();\r\n                }\r\n            };\r\n        }\r\n\r\n        if (next) {\r\n\r\n            next.onclick = () => {\r\n\r\n                if (page < pages - 1) {\r\n                    page++;\r\n                    renderPage();\r\n                }\r\n            };\r\n        }\r\n    }\r\n\r\n    renderPage();\r\n\r\n})();\r\n",
+                "content": "\n<div class=\"mr-panel mr-node-conditions\">\n<div class=\"mr-header mr-header-flex\">\n<div class=\"mr-title\">NODE CONDITIONS</div>\n<div class=\"mr-header-summary\" data-ref=\"health-summary\">UNKNOWN</div>\n</div>\n<div class=\"mr-condition-kpis\" data-ref=\"kpis\"></div>\n<div class=\"mr-condition-body\" data-ref=\"nodes\"></div>\n<div class=\"mr-pager\" data-ref=\"pager\"></div>\n</div>\n",
+                "contentPartials": [],
+                "defaultContent": "The query didn't return any results.",
+                "editor": {
+                  "format": "auto",
+                  "language": "html"
+                },
+                "editors": [
+                  "styles",
+                  "afterRender"
+                ],
+                "externalStyles": [],
+                "helpers": "",
+                "renderMode": "data",
+                "styles": "\r\n/* ==================================================\r\n   M-RAY 2.0 — STANDARD VARIABLES\r\n   ================================================== */\r\n\r\n.mr-panel {\r\n    --mr-green: rgb(34,197,94);\r\n    --mr-yellow: rgb(234,179,8);\r\n    --mr-red: rgb(239,68,68);\r\n    --mr-gray: rgb(100,116,139);\r\n    --mr-blue: rgb(147,197,253);\r\n    --mr-border: rgba(148,163,184,.18);\r\n    --mr-card-bg: rgba(148,163,184,.045);\r\n\r\n    font-family: \"Segoe UI\", Roboto, Arial, sans-serif;\r\n    font-size: 12px;\r\n    width: 100%;\r\n    height: 100%;\r\n    box-sizing: border-box;\r\n}\r\n\r\n.mr-panel *,\r\n.mr-panel *::before,\r\n.mr-panel *::after {\r\n    box-sizing: border-box;\r\n}\r\n\r\n/* ==================================================\r\n   PANEL HEADER\r\n   ================================================== */\r\n\r\n.mr-panel .mr-header {\r\n    background: linear-gradient(\r\n        90deg,\r\n        rgb(30,58,95),\r\n        rgb(22,30,44)\r\n    );\r\n    border-radius: 5px;\r\n    min-height: 36px;\r\n    padding: 8px 12px;\r\n    margin-bottom: 10px;\r\n    color: rgb(219,234,254);\r\n}\r\n\r\n.mr-panel .mr-header-flex {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n}\r\n\r\n.mr-panel .mr-title {\r\n    font-size: 14px;\r\n    font-weight: 700;\r\n    letter-spacing: .4px;\r\n}\r\n\r\n.mr-panel .mr-header-summary {\r\n    font-size: 12px;\r\n    font-weight: 700;\r\n}\r\n\r\n/* ==================================================\r\n   NODE CONDITIONS LAYOUT\r\n   ================================================== */\r\n\r\n.mr-node-conditions {\r\n    display: flex;\r\n    flex-direction: column;\r\n    min-height: 0;\r\n    overflow: hidden;\r\n}\r\n\r\n.mr-condition-body {\r\n    flex: 1;\r\n    min-height: 0;\r\n}\r\n\r\n/* ==================================================\r\n   KPI SUMMARY\r\n   ================================================== */\r\n\r\n.mr-condition-kpis {\r\n    display: grid;\r\n    grid-template-columns: repeat(4,minmax(0,1fr));\r\n    gap: 8px;\r\n    margin-bottom: 12px;\r\n}\r\n\r\n.mr-condition-kpi {\r\n    min-width: 0;\r\n    background: var(--mr-card-bg);\r\n    border: 1px solid var(--mr-border);\r\n    border-radius: 6px;\r\n    padding: 9px 10px;\r\n}\r\n\r\n.mr-condition-kpi-label {\r\n    font-size: 10px;\r\n    font-weight: 600;\r\n    letter-spacing: .4px;\r\n    opacity: .8;\r\n}\r\n\r\n.mr-condition-kpi-value {\r\n    font-size: 26px;\r\n    font-weight: 650;\r\n    line-height: 1.3;\r\n    font-variant-numeric: tabular-nums;\r\n}\r\n\r\n/* ==================================================\r\n   CONDITIONS TABLE\r\n   ================================================== */\r\n\r\n.mr-condition-table {\r\n    width: 100%;\r\n    table-layout: fixed;\r\n    border-collapse: separate;\r\n    border-spacing: 0 4px;\r\n}\r\n\r\n.mr-condition-table th {\r\n    padding: 7px 3px;\r\n    font-size: 10px;\r\n    font-weight: 600;\r\n    letter-spacing: .3px;\r\n    text-align: center;\r\n    opacity: .75;\r\n}\r\n\r\n.mr-condition-table th:first-child {\r\n    width: 25%;\r\n    text-align: left;\r\n    padding-left: 10px;\r\n}\r\n\r\n.mr-condition-table th:nth-child(2) {\r\n    width: 11%;\r\n}\r\n\r\n.mr-condition-table td {\r\n    height: 34px;\r\n    padding: 5px 3px;\r\n    background: var(--mr-card-bg);\r\n    vertical-align: middle;\r\n}\r\n\r\n.mr-condition-table tbody tr:hover td {\r\n    background: rgba(148,163,184,.10);\r\n}\r\n\r\n.mr-condition-host {\r\n    font-size: 12px;\r\n    font-weight: 600;\r\n    padding-left: 8px !important;\r\n    border-radius: 4px 0 0 4px;\r\n    white-space: nowrap;\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n}\r\n\r\n.mr-condition-role {\r\n    text-align: center;\r\n}\r\n\r\n.mr-condition-role span {\r\n    display: inline-block;\r\n    background: rgba(96,165,250,.10);\r\n    color: var(--mr-blue);\r\n    font-size: 10px;\r\n    font-weight: 600;\r\n    padding: 3px 6px;\r\n    border-radius: 4px;\r\n}\r\n\r\n.mr-condition-cell {\r\n    text-align: center;\r\n}\r\n\r\n.mr-condition-table td:last-child {\r\n    border-radius: 0 4px 4px 0;\r\n}\r\n\r\n.mr-condition-icon {\r\n    display: inline-flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    width: 19px;\r\n    height: 19px;\r\n    vertical-align: middle;\r\n}\r\n\r\n.mr-condition-icon svg {\r\n    width: 100%;\r\n    height: 100%;\r\n}\r\n\r\n/* ==================================================\r\n   PAGINATION\r\n   ================================================== */\r\n\r\n.mr-panel .mr-pager {\r\n    display: flex;\r\n    justify-content: space-between;\r\n    align-items: center;\r\n    flex-shrink: 0;\r\n    gap: 8px;\r\n    min-height: 34px;\r\n    padding: 7px 2px 0;\r\n    margin-top: auto;\r\n    border-top: 1px solid var(--mr-border);\r\n    font-size: 11px;\r\n    opacity: .85;\r\n}\r\n\r\n.mr-pager-controls {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 8px;\r\n}\r\n\r\n.mr-pager-controls button {\r\n    width: 27px;\r\n    height: 25px;\r\n    padding: 0;\r\n    border: 1px solid var(--mr-border);\r\n    border-radius: 4px;\r\n    background: rgba(148,163,184,.06);\r\n    color: inherit;\r\n    font-size: 17px;\r\n    cursor: pointer;\r\n}\r\n\r\n.mr-pager-controls button:hover:not(:disabled) {\r\n    background: rgba(148,163,184,.16);\r\n}\r\n\r\n.mr-pager-controls button:disabled {\r\n    opacity: .3;\r\n    cursor: default;\r\n}\r\n\r\n/* ==================================================\r\n   EMPTY STATE\r\n   ================================================== */\r\n\r\n.mr-empty {\r\n    padding: 25px 10px;\r\n    text-align: center;\r\n    font-size: 12px;\r\n    color: var(--mr-gray);\r\n}\r\n",
+                "wrap": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-8": {
+        "kind": "Panel",
+        "spec": {
+          "id": 8,
+          "title": "",
+          "description": "Provides consolidated visibility into Kubernetes pod lifecycle phases, readiness and operational failure conditions across discovered namespaces.\nSupports proactive identification of pod health issues while validating namespace collection coverage and data freshness.",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "-- Dashboard --"
+                      },
+                      "spec": {
+                        "panelId": 5
+                      }
+                    },
+                    "refId": "GET PODS",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "marcusolsson-dynamictext-panel",
+            "version": "6.3.1",
+            "spec": {
+              "options": {
+                "afterRender": "\r\n(() => {\r\n\r\n    const root = context.element;\r\n\r\n    if (!root) return;\r\n\r\n    const find = ref =>\r\n        root.querySelector(`[data-ref=\"${ref}\"]`);\r\n\r\n    const summaryEl = find(\"health-summary\");\r\n    const chartEl = find(\"chart\");\r\n    const phasesEl = find(\"phases\");\r\n    const conditionsEl = find(\"conditions\");\r\n    const collectionEl = find(\"collection\");\r\n\r\n    if (\r\n        !summaryEl ||\r\n        !chartEl ||\r\n        !phasesEl ||\r\n        !conditionsEl ||\r\n        !collectionEl\r\n    ) return;\r\n\r\n    // ==================================================\r\n    // CONFIGURATION\r\n    // ==================================================\r\n\r\n    const NOW = Date.now();\r\n    const MAX_AGE = 15 * 60 * 1000;\r\n\r\n    const NAMESPACE_KEY = \"k8s.cluster.namespaces.get\";\r\n    const POD_KEY = \"k8s.namespace.pods.get\";\r\n\r\n    const colors = {\r\n        healthy: \"var(--mr-green,#22c55e)\",\r\n        degraded: \"var(--mr-yellow,#eab308)\",\r\n        unhealthy: \"var(--mr-red,#ef4444)\",\r\n        unknown: \"var(--mr-gray,#64748b)\",\r\n        neutral: \"var(--mr-blue,#93c5fd)\"\r\n    };\r\n\r\n    const metrics = [\r\n        \"total\",\r\n        \"running\",\r\n        \"ready\",\r\n        \"not_ready\",\r\n        \"pending\",\r\n        \"failed\",\r\n        \"succeeded\",\r\n        \"unknown\",\r\n        \"terminating\",\r\n        \"crashloop\",\r\n        \"imagepull\"\r\n    ];\r\n\r\n    const samples = new Map();\r\n    const collectors = new Set();\r\n\r\n    // ==================================================\r\n    // UTILITIES\r\n    // ==================================================\r\n\r\n    const escape = value =>\r\n        String(value ?? \"\").replace(/[&<>\"']/g, char => ({\r\n            \"&\": \"&amp;\",\r\n            \"<\": \"&lt;\",\r\n            \">\": \"&gt;\",\r\n            '\"': \"&quot;\",\r\n            \"'\": \"&#39;\"\r\n        })[char]);\r\n\r\n    function fieldValue(field, index) {\r\n\r\n        if (!field?.values) return null;\r\n\r\n        return typeof field.values.get === \"function\"\r\n            ? field.values.get(index)\r\n            : field.values[index];\r\n    }\r\n\r\n    function parseJSON(value) {\r\n\r\n        try {\r\n\r\n            return typeof value === \"string\"\r\n                ? JSON.parse(value)\r\n                : value;\r\n\r\n        } catch {\r\n\r\n            return null;\r\n        }\r\n    }\r\n\r\n    function validCounter(value) {\r\n\r\n        return typeof value === \"number\" &&\r\n            Number.isInteger(value) &&\r\n            value >= 0;\r\n    }\r\n\r\n    function formatNumber(value) {\r\n\r\n        if (value === null || value === undefined) {\r\n            return \"—\";\r\n        }\r\n\r\n        return new Intl.NumberFormat(\"en-US\").format(value);\r\n    }\r\n\r\n    // ==================================================\r\n    // DATAFRAME COLLECTION\r\n    // ==================================================\r\n\r\n    const frames =\r\n        context.panelData?.series ??\r\n        context.panel?.data?.series ??\r\n        [];\r\n\r\n    frames.forEach(frame => {\r\n\r\n        const fields = frame.fields ?? [];\r\n\r\n        const timeField = fields.find(\r\n            field => field.type === \"time\"\r\n        );\r\n\r\n        const valueField = fields.find(field => {\r\n\r\n            const key = field.labels?.item_key;\r\n\r\n            return typeof key === \"string\" && (\r\n                key === NAMESPACE_KEY ||\r\n                key.startsWith(`${POD_KEY}[`)\r\n            );\r\n        });\r\n\r\n        if (!timeField || !valueField) return;\r\n\r\n        const key = valueField.labels.item_key;\r\n        const host = valueField.labels.host;\r\n\r\n        if (!host || !key) return;\r\n\r\n        collectors.add(host);\r\n\r\n        const length = Math.min(\r\n            timeField.values?.length ?? 0,\r\n            valueField.values?.length ?? 0\r\n        );\r\n\r\n        let latest = null;\r\n\r\n        for (let i = 0; i < length; i++) {\r\n\r\n            const value = fieldValue(valueField, i);\r\n            const rawTime = fieldValue(timeField, i);\r\n\r\n            if (\r\n                value === null ||\r\n                value === undefined ||\r\n                value === \"\" ||\r\n                rawTime === null ||\r\n                rawTime === undefined\r\n            ) continue;\r\n\r\n            const timestamp = Number(rawTime);\r\n\r\n            if (!Number.isFinite(timestamp)) continue;\r\n\r\n            if (!latest || timestamp >= latest.timestamp) {\r\n\r\n                latest = {\r\n                    key,\r\n                    host,\r\n                    value,\r\n                    timestamp\r\n                };\r\n            }\r\n        }\r\n\r\n        if (!latest) return;\r\n\r\n        const previous = samples.get(key);\r\n\r\n        if (!previous || latest.timestamp > previous.timestamp) {\r\n\r\n            samples.set(key, latest);\r\n        }\r\n    });\r\n\r\n    function getJSON(key) {\r\n\r\n        if (collectors.size !== 1) return null;\r\n\r\n        const sample = samples.get(key);\r\n\r\n        if (!sample) return null;\r\n\r\n        const age = NOW - sample.timestamp;\r\n\r\n        if (\r\n            age > MAX_AGE ||\r\n            age < -60000\r\n        ) return null;\r\n\r\n        return parseJSON(sample.value);\r\n    }\r\n\r\n    // ==================================================\r\n    // NAMESPACE INVENTORY\r\n    // ==================================================\r\n\r\n    const namespaceData = getJSON(NAMESPACE_KEY);\r\n\r\n    const namespaceValid =\r\n        !!namespaceData?.summary &&\r\n        validCounter(namespaceData.summary.total) &&\r\n        Array.isArray(namespaceData.namespaces) &&\r\n        namespaceData.namespaces.length ===\r\n            namespaceData.summary.total &&\r\n        namespaceData.namespaces.every(ns =>\r\n            typeof ns?.name === \"string\" &&\r\n            ns.name.trim() !== \"\"\r\n        ) &&\r\n        new Set(\r\n            namespaceData.namespaces.map(ns => ns.name)\r\n        ).size === namespaceData.summary.total;\r\n\r\n    const namespaces = namespaceValid\r\n        ? namespaceData.namespaces\r\n        : [];\r\n\r\n    const expectedNamespaces = namespaceValid\r\n        ? namespaceData.summary.total\r\n        : null;\r\n\r\n    // ==================================================\r\n    // POD SUMMARY VALIDATION\r\n    // ==================================================\r\n\r\n    function validatePodSummary(data, namespace) {\r\n\r\n        if (\r\n            !data ||\r\n            data.namespace !== namespace ||\r\n            !data.summary\r\n        ) return false;\r\n\r\n        const s = data.summary;\r\n\r\n        if (\r\n            !metrics.every(metric =>\r\n                validCounter(s[metric])\r\n            )\r\n        ) return false;\r\n\r\n        if (\r\n            metrics.some(metric =>\r\n                s[metric] > s.total\r\n            )\r\n        ) return false;\r\n\r\n        const phases =\r\n            s.running +\r\n            s.pending +\r\n            s.failed +\r\n            s.succeeded +\r\n            s.unknown;\r\n\r\n        if (phases !== s.total) return false;\r\n\r\n        if (\r\n            s.ready + s.not_ready > s.running\r\n        ) return false;\r\n\r\n        return true;\r\n    }\r\n\r\n    // ==================================================\r\n    // POD AGGREGATION\r\n    // ==================================================\r\n\r\n    const pods = Object.fromEntries(\r\n        metrics.map(metric => [metric, 0])\r\n    );\r\n\r\n    let collectedNamespaces = 0;\r\n    let emptyNamespaces = 0;\r\n\r\n    const missingNamespaces = [];\r\n    const namespaceInventory = [];\r\n\r\n    namespaces.forEach(namespace => {\r\n\r\n        const name = namespace.name;\r\n\r\n        const data = getJSON(\r\n            `${POD_KEY}[${name}]`\r\n        );\r\n\r\n        if (!validatePodSummary(data, name)) {\r\n\r\n            missingNamespaces.push(name);\r\n\r\n            return;\r\n        }\r\n\r\n        collectedNamespaces++;\r\n\r\n        if (data.summary.total === 0) {\r\n\r\n            emptyNamespaces++;\r\n        }\r\n\r\n        metrics.forEach(metric => {\r\n\r\n            pods[metric] += data.summary[metric];\r\n        });\r\n\r\n        namespaceInventory.push({\r\n            namespace: name,\r\n            ...data.summary\r\n        });\r\n    });\r\n\r\n    const completeCoverage =\r\n        namespaceValid &&\r\n        collectedNamespaces === expectedNamespaces;\r\n\r\n    const coverage = expectedNamespaces > 0\r\n        ? collectedNamespaces / expectedNamespaces * 100\r\n        : null;\r\n\r\n    const readinessTotal =\r\n        pods.ready + pods.not_ready;\r\n\r\n    const readiness =\r\n        completeCoverage && readinessTotal > 0\r\n            ? pods.ready / readinessTotal * 100\r\n            : null;\r\n\r\n    // ==================================================\r\n    // HEALTH CLASSIFICATION\r\n    // ==================================================\r\n\r\n    function getOverallStatus() {\r\n\r\n        if (\r\n            pods.failed > 0 ||\r\n            pods.crashloop > 0 ||\r\n            pods.imagepull > 0\r\n        ) return \"unhealthy\";\r\n\r\n        if (\r\n            !completeCoverage ||\r\n            collectors.size !== 1 ||\r\n            pods.unknown > 0\r\n        ) return \"unknown\";\r\n\r\n        if (\r\n            pods.pending > 0 ||\r\n            pods.not_ready > 0 ||\r\n            pods.terminating > 0\r\n        ) return \"degraded\";\r\n\r\n        if (pods.total === 0) return \"neutral\";\r\n\r\n        return \"healthy\";\r\n    }\r\n\r\n    const overall = getOverallStatus();\r\n\r\n    const statusLabels = {\r\n        healthy: \"HEALTHY\",\r\n        degraded: \"ATTENTION\",\r\n        unhealthy: \"UNHEALTHY\",\r\n        unknown: \"UNKNOWN\",\r\n        neutral: \"EMPTY\"\r\n    };\r\n\r\n    summaryEl.textContent =\r\n        statusLabels[overall];\r\n\r\n    summaryEl.style.color =\r\n        colors[overall];\r\n\r\n    summaryEl.title = [\r\n        `Total pods: ${completeCoverage ? pods.total : \"Unknown\"}`,\r\n        `Namespaces collected: ${collectedNamespaces}`,\r\n        `Empty namespaces: ${emptyNamespaces}`,\r\n        `Missing namespaces: ${missingNamespaces.join(\", \") || \"None\"}`\r\n    ].join(\"\\n\");\r\n\r\n    // ==================================================\r\n    // POD LIFECYCLE PHASES\r\n    // ==================================================\r\n\r\n    const phases = [\r\n        {\r\n            key: \"running\",\r\n            label: \"Running\",\r\n            color: colors.healthy\r\n        },\r\n        {\r\n            key: \"succeeded\",\r\n            label: \"Succeeded\",\r\n            color: colors.neutral\r\n        },\r\n        {\r\n            key: \"pending\",\r\n            label: \"Pending\",\r\n            color: colors.degraded\r\n        },\r\n        {\r\n            key: \"failed\",\r\n            label: \"Failed\",\r\n            color: colors.unhealthy\r\n        },\r\n        {\r\n            key: \"unknown\",\r\n            label: \"Unknown\",\r\n            color: colors.unknown\r\n        }\r\n    ];\r\n\r\n    // ==================================================\r\n    // DONUT CHART\r\n    // ==================================================\r\n\r\n    function renderDonut() {\r\n\r\n        const radius = 67;\r\n        const circumference = 2 * Math.PI * radius;\r\n\r\n        let offset = 0;\r\n\r\n        const segments = completeCoverage && pods.total > 0\r\n            ? phases.map(phase => {\r\n\r\n                const value = pods[phase.key];\r\n\r\n                if (value === 0) return \"\";\r\n\r\n                const length =\r\n                    value / pods.total * circumference;\r\n\r\n                const segment = `<circle cx=\"90\" cy=\"90\" r=\"${radius}\" fill=\"none\" stroke=\"${phase.color}\" stroke-width=\"12\" stroke-dasharray=\"${length} ${circumference - length}\" stroke-dashoffset=\"${-offset}\" transform=\"rotate(-90 90 90)\"><title>${escape(phase.label)}: ${value}</title></circle>`;\r\n\r\n                offset += length;\r\n\r\n                return segment;\r\n\r\n            }).join(\"\")\r\n            : \"\";\r\n\r\n        const totalLabel = completeCoverage\r\n            ? formatNumber(pods.total)\r\n            : \"—\";\r\n\r\n        const subtitle = !completeCoverage\r\n            ? \"INCOMPLETE DATA\"\r\n            : pods.total === 0\r\n                ? \"NO PODS\"\r\n                : \"TOTAL PODS\";\r\n\r\n        return `<svg class=\"mr-pod-donut\" viewBox=\"0 0 180 180\" role=\"img\" aria-label=\"${escape(`${totalLabel} total pods`)}\"><circle cx=\"90\" cy=\"90\" r=\"${radius}\" fill=\"none\" stroke=\"rgba(148,163,184,.13)\" stroke-width=\"12\"/>${segments}<text x=\"90\" y=\"87\" class=\"mr-pod-donut-value\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"${completeCoverage ? \"currentColor\" : colors.unknown}\">${escape(totalLabel)}</text><text x=\"90\" y=\"112\" class=\"mr-pod-donut-label\" text-anchor=\"middle\" fill=\"currentColor\">${subtitle}</text></svg>`;\r\n    }\r\n\r\n    chartEl.innerHTML = renderDonut();\r\n\r\n    // ==================================================\r\n    // PHASE DISTRIBUTION\r\n    // ==================================================\r\n\r\n    phasesEl.innerHTML = phases.map(phase => {\r\n\r\n        const value = completeCoverage\r\n            ? formatNumber(pods[phase.key])\r\n            : \"—\";\r\n\r\n        const color = completeCoverage\r\n            ? phase.color\r\n            : colors.unknown;\r\n\r\n        return `<div class=\"mr-pod-phase\"><span class=\"mr-pod-phase-marker\" style=\"background:${color}\"></span><span class=\"mr-pod-phase-label\">${phase.label}</span><span class=\"mr-pod-phase-value\">${value}</span></div>`;\r\n\r\n    }).join(\"\");\r\n\r\n    // ==================================================\r\n    // OPERATIONAL CONDITIONS\r\n    // ==================================================\r\n\r\n    const icons = {\r\n\r\n        ready: '<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/>',\r\n\r\n        notready: '<path d=\"M12 3 2 21h20L12 3z\"/><path d=\"M12 9v4m0 4h.01\"/>',\r\n\r\n        crashloop: '<path d=\"M20 7v5h-5M4 17v-5h5\"/><path d=\"M6 8a7 7 0 0 1 12-2l2 6M4 12l2 6a7 7 0 0 0 12-2\"/>',\r\n\r\n        imagepull: '<path d=\"M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4\"/>',\r\n\r\n        terminating: '<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>',\r\n\r\n        readiness: '<path d=\"M3 12h4l3-7 4 14 3-7h4\"/>'\r\n    };\r\n\r\n    function icon(name) {\r\n\r\n        return `<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\">${icons[name] ?? \"\"}</svg>`;\r\n    }\r\n\r\n    function getMetricColor(value, severity) {\r\n\r\n        // Preserve known problems even with partial coverage.\r\n\r\n        if (value > 0) {\r\n\r\n            return severity === \"critical\"\r\n                ? colors.unhealthy\r\n                : colors.degraded;\r\n        }\r\n\r\n        return completeCoverage\r\n            ? colors.healthy\r\n            : colors.unknown;\r\n    }\r\n\r\n    function displayCondition(value) {\r\n\r\n        if (completeCoverage) {\r\n\r\n            return formatNumber(value);\r\n        }\r\n\r\n        return value > 0\r\n            ? `≥${formatNumber(value)}`\r\n            : \"—\";\r\n    }\r\n\r\n    const conditions = [\r\n\r\n        {\r\n            label: \"READY\",\r\n            value: completeCoverage\r\n                ? formatNumber(pods.ready)\r\n                : \"—\",\r\n            color: !completeCoverage\r\n                ? colors.unknown\r\n                : readinessTotal === 0\r\n                    ? colors.neutral\r\n                    : pods.not_ready > 0\r\n                        ? colors.degraded\r\n                        : colors.healthy,\r\n            icon: \"ready\",\r\n            tooltip: \"Pods with confirmed readiness\"\r\n        },\r\n\r\n        {\r\n            label: \"NOT READY\",\r\n            value: displayCondition(pods.not_ready),\r\n            color: getMetricColor(\r\n                pods.not_ready,\r\n                \"warning\"\r\n            ),\r\n            icon: \"notready\",\r\n            tooltip: \"Running pods without confirmed readiness\"\r\n        },\r\n\r\n        {\r\n            label: \"CRASH LOOP\",\r\n            value: displayCondition(pods.crashloop),\r\n            color: getMetricColor(\r\n                pods.crashloop,\r\n                \"critical\"\r\n            ),\r\n            icon: \"crashloop\",\r\n            tooltip: \"Pods experiencing CrashLoopBackOff\"\r\n        },\r\n\r\n        {\r\n            label: \"IMAGE PULL FAILURE\",\r\n            value: displayCondition(pods.imagepull),\r\n            color: getMetricColor(\r\n                pods.imagepull,\r\n                \"critical\"\r\n            ),\r\n            icon: \"imagepull\",\r\n            tooltip: \"Pods experiencing container image pull failures\"\r\n        },\r\n\r\n        {\r\n            label: \"TERMINATING\",\r\n            value: displayCondition(pods.terminating),\r\n            color: getMetricColor(\r\n                pods.terminating,\r\n                \"warning\"\r\n            ),\r\n            icon: \"terminating\",\r\n            tooltip: \"Pods currently being terminated\"\r\n        },\r\n\r\n        {\r\n            label: \"READINESS\",\r\n            value: !completeCoverage\r\n                ? \"—\"\r\n                : readiness === null\r\n                    ? \"N/A\"\r\n                    : `${readiness.toFixed(1)}%`,\r\n            color: readiness === null\r\n                ? colors.unknown\r\n                : readiness === 100\r\n                    ? colors.healthy\r\n                    : colors.degraded,\r\n            icon: \"readiness\",\r\n            tooltip: \"Ready / (Ready + Not Ready)\"\r\n        }\r\n    ];\r\n\r\n    conditionsEl.innerHTML = conditions.map(item =>\r\n\r\n        `<div class=\"mr-pod-kpi\" title=\"${escape(item.tooltip)}\"><div class=\"mr-pod-kpi-header\"><span class=\"mr-pod-kpi-icon\">${icon(item.icon)}</span><span class=\"mr-pod-kpi-label\">${item.label}</span></div><div class=\"mr-pod-kpi-value\" style=\"color:${item.color}\">${escape(item.value)}</div></div>`\r\n\r\n    ).join(\"\");\r\n\r\n    // ==================================================\r\n    // COLLECTION FOOTER\r\n    // ==================================================\r\n\r\n    let footerLabel;\r\n    let footerColor;\r\n\r\n    if (collectors.size > 1) {\r\n\r\n        footerLabel = \"Multiple collectors detected\";\r\n        footerColor = colors.unknown;\r\n\r\n    } else if (!namespaceValid) {\r\n\r\n        footerLabel = \"Namespace inventory unavailable\";\r\n        footerColor = colors.unknown;\r\n\r\n    } else {\r\n\r\n        footerLabel =\r\n            `${collectedNamespaces} / ${expectedNamespaces} namespaces collected`;\r\n\r\n        footerColor = completeCoverage\r\n            ? colors.healthy\r\n            : colors.unknown;\r\n    }\r\n\r\n    const footerTooltip = [\r\n        `Collection coverage: ${coverage === null ? \"N/A\" : coverage.toFixed(1) + \"%\"}`,\r\n        `Empty namespaces: ${emptyNamespaces}`,\r\n        `Missing namespaces: ${missingNamespaces.join(\", \") || \"None\"}`\r\n    ].join(\"\\n\");\r\n\r\n    collectionEl.innerHTML = `<span style=\"color:${footerColor}\" title=\"${escape(footerTooltip)}\">${escape(footerLabel)}</span>`;\r\n\r\n})();\r\n",
+                "content": "\n<div class=\"mr-panel mr-pod-panel\">\n<div class=\"mr-header mr-header-flex\">\n<div class=\"mr-title\">POD HEALTH OVERVIEW</div>\n<div class=\"mr-header-summary\" data-ref=\"health-summary\">UNKNOWN</div>\n</div>\n<div class=\"mr-pod-body\">\n<div class=\"mr-pod-distribution\">\n<div class=\"mr-pod-chart\" data-ref=\"chart\"></div>\n<div class=\"mr-pod-phases\" data-ref=\"phases\"></div>\n</div>\n<div class=\"mr-pod-section-title\">OPERATIONAL CONDITIONS</div>\n<div class=\"mr-pod-kpis\" data-ref=\"conditions\"></div>\n</div>\n<div class=\"mr-pod-footer\" data-ref=\"collection\"></div>\n</div>\n",
+                "contentPartials": [],
+                "defaultContent": "\r\n<div class=\"mr-panel mr-pod-panel\">\r\n<div class=\"mr-header mr-header-flex\">\r\n<div class=\"mr-title\">POD HEALTH OVERVIEW</div>\r\n<div class=\"mr-header-summary\" style=\"color:var(--mr-gray)\">UNKNOWN</div>\r\n</div>\r\n<div class=\"mr-pod-body\">\r\n<div class=\"mr-empty\">Kubernetes pod health data unavailable.</div>\r\n</div>\r\n<div class=\"mr-pod-footer\">\r\n<span style=\"color:var(--mr-gray)\">Collection unavailable</span>\r\n</div>\r\n</div>\r\n",
+                "editor": {
+                  "format": "auto",
+                  "language": "html"
+                },
+                "editors": [
+                  "styles",
+                  "afterRender"
+                ],
+                "externalStyles": [],
+                "helpers": "",
+                "renderMode": "data",
+                "styles": "\r\n/* ==================================================\r\n   M-RAY 2.0 — STANDARD VARIABLES\r\n   ================================================== */\r\n\r\n.mr-panel {\r\n    --mr-green: rgb(34,197,94);\r\n    --mr-yellow: rgb(234,179,8);\r\n    --mr-red: rgb(239,68,68);\r\n    --mr-gray: rgb(100,116,139);\r\n    --mr-blue: rgb(147,197,253);\r\n    --mr-border: rgba(148,163,184,.18);\r\n    --mr-card-bg: rgba(148,163,184,.045);\r\n\r\n    font-family: \"Segoe UI\", Roboto, Arial, sans-serif;\r\n    font-size: 12px;\r\n    width: 100%;\r\n    height: 100%;\r\n    box-sizing: border-box;\r\n}\r\n\r\n.mr-panel *,\r\n.mr-panel *::before,\r\n.mr-panel *::after {\r\n    box-sizing: border-box;\r\n}\r\n\r\n/* ==================================================\r\n   PANEL HEADER\r\n   ================================================== */\r\n\r\n.mr-panel .mr-header {\r\n    background: linear-gradient(\r\n        90deg,\r\n        rgb(30,58,95),\r\n        rgb(22,30,44)\r\n    );\r\n    border-radius: 5px;\r\n    min-height: 36px;\r\n    padding: 8px 12px;\r\n    margin-bottom: 10px;\r\n    color: rgb(219,234,254);\r\n}\r\n\r\n.mr-panel .mr-header-flex {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n}\r\n\r\n.mr-panel .mr-title {\r\n    font-size: 14px;\r\n    font-weight: 700;\r\n    letter-spacing: .4px;\r\n}\r\n\r\n.mr-panel .mr-header-summary {\r\n    font-size: 12px;\r\n    font-weight: 700;\r\n}\r\n\r\n/* ==================================================\r\n   NODE CONDITIONS LAYOUT\r\n   ================================================== */\r\n\r\n.mr-node-conditions {\r\n    display: flex;\r\n    flex-direction: column;\r\n    min-height: 0;\r\n    overflow: hidden;\r\n}\r\n\r\n.mr-condition-body {\r\n    flex: 1;\r\n    min-height: 0;\r\n}\r\n\r\n/* ==================================================\r\n   KPI SUMMARY\r\n   ================================================== */\r\n\r\n.mr-condition-kpis {\r\n    display: grid;\r\n    grid-template-columns: repeat(4,minmax(0,1fr));\r\n    gap: 8px;\r\n    margin-bottom: 12px;\r\n}\r\n\r\n.mr-condition-kpi {\r\n    min-width: 0;\r\n    background: var(--mr-card-bg);\r\n    border: 1px solid var(--mr-border);\r\n    border-radius: 6px;\r\n    padding: 9px 10px;\r\n}\r\n\r\n.mr-condition-kpi-label {\r\n    font-size: 10px;\r\n    font-weight: 600;\r\n    letter-spacing: .4px;\r\n    opacity: .8;\r\n}\r\n\r\n.mr-condition-kpi-value {\r\n    font-size: 26px;\r\n    font-weight: 650;\r\n    line-height: 1.3;\r\n    font-variant-numeric: tabular-nums;\r\n}\r\n\r\n/* ==================================================\r\n   CONDITIONS TABLE\r\n   ================================================== */\r\n\r\n.mr-condition-table {\r\n    width: 100%;\r\n    table-layout: fixed;\r\n    border-collapse: separate;\r\n    border-spacing: 0 4px;\r\n}\r\n\r\n.mr-condition-table th {\r\n    padding: 7px 3px;\r\n    font-size: 10px;\r\n    font-weight: 600;\r\n    letter-spacing: .3px;\r\n    text-align: center;\r\n    opacity: .75;\r\n}\r\n\r\n.mr-condition-table th:first-child {\r\n    width: 25%;\r\n    text-align: left;\r\n    padding-left: 10px;\r\n}\r\n\r\n.mr-condition-table th:nth-child(2) {\r\n    width: 11%;\r\n}\r\n\r\n.mr-condition-table td {\r\n    height: 34px;\r\n    padding: 5px 3px;\r\n    background: var(--mr-card-bg);\r\n    vertical-align: middle;\r\n}\r\n\r\n.mr-condition-table tbody tr:hover td {\r\n    background: rgba(148,163,184,.10);\r\n}\r\n\r\n.mr-condition-host {\r\n    font-size: 12px;\r\n    font-weight: 600;\r\n    padding-left: 8px !important;\r\n    border-radius: 4px 0 0 4px;\r\n    white-space: nowrap;\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n}\r\n\r\n.mr-condition-role {\r\n    text-align: center;\r\n}\r\n\r\n.mr-condition-role span {\r\n    display: inline-block;\r\n    background: rgba(96,165,250,.10);\r\n    color: var(--mr-blue);\r\n    font-size: 10px;\r\n    font-weight: 600;\r\n    padding: 3px 6px;\r\n    border-radius: 4px;\r\n}\r\n\r\n.mr-condition-cell {\r\n    text-align: center;\r\n}\r\n\r\n.mr-condition-table td:last-child {\r\n    border-radius: 0 4px 4px 0;\r\n}\r\n\r\n.mr-condition-icon {\r\n    display: inline-flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    width: 19px;\r\n    height: 19px;\r\n    vertical-align: middle;\r\n}\r\n\r\n.mr-condition-icon svg {\r\n    width: 100%;\r\n    height: 100%;\r\n}\r\n\r\n/* ==================================================\r\n   PAGINATION\r\n   ================================================== */\r\n\r\n.mr-panel .mr-pager {\r\n    display: flex;\r\n    justify-content: space-between;\r\n    align-items: center;\r\n    flex-shrink: 0;\r\n    gap: 8px;\r\n    min-height: 34px;\r\n    padding: 7px 2px 0;\r\n    margin-top: auto;\r\n    border-top: 1px solid var(--mr-border);\r\n    font-size: 11px;\r\n    opacity: .85;\r\n}\r\n\r\n.mr-pager-controls {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 8px;\r\n}\r\n\r\n.mr-pager-controls button {\r\n    width: 27px;\r\n    height: 25px;\r\n    padding: 0;\r\n    border: 1px solid var(--mr-border);\r\n    border-radius: 4px;\r\n    background: rgba(148,163,184,.06);\r\n    color: inherit;\r\n    font-size: 17px;\r\n    cursor: pointer;\r\n}\r\n\r\n.mr-pager-controls button:hover:not(:disabled) {\r\n    background: rgba(148,163,184,.16);\r\n}\r\n\r\n.mr-pager-controls button:disabled {\r\n    opacity: .3;\r\n    cursor: default;\r\n}\r\n\r\n/* ==================================================\r\n   EMPTY STATE\r\n   ================================================== */\r\n\r\n.mr-empty {\r\n    padding: 25px 10px;\r\n    text-align: center;\r\n    font-size: 12px;\r\n    color: var(--mr-gray);\r\n}\r\n\r\n\r\n/* ==================================================\r\n   M-RAY 2.0 — STANDARD VARIABLES\r\n   ================================================== */\r\n\r\n.mr-panel {\r\n    --mr-green: rgb(34,197,94);\r\n    --mr-yellow: rgb(234,179,8);\r\n    --mr-red: rgb(239,68,68);\r\n    --mr-gray: rgb(100,116,139);\r\n    --mr-blue: rgb(147,197,253);\r\n    --mr-border: rgba(148,163,184,.18);\r\n    --mr-card-bg: rgba(148,163,184,.045);\r\n\r\n    font-family: \"Segoe UI\", Roboto, Arial, sans-serif;\r\n    font-size: 12px;\r\n    width: 100%;\r\n    height: 100%;\r\n    box-sizing: border-box;\r\n}\r\n\r\n.mr-panel *,\r\n.mr-panel *::before,\r\n.mr-panel *::after {\r\n    box-sizing: border-box;\r\n}\r\n\r\n/* ==================================================\r\n   PANEL HEADER\r\n   ================================================== */\r\n\r\n.mr-panel .mr-header {\r\n    background: linear-gradient(\r\n        90deg,\r\n        rgb(30,58,95),\r\n        rgb(22,30,44)\r\n    );\r\n    border-radius: 5px;\r\n    min-height: 36px;\r\n    padding: 8px 12px;\r\n    margin-bottom: 10px;\r\n    color: rgb(219,234,254);\r\n    flex-shrink: 0;\r\n}\r\n\r\n.mr-panel .mr-header-flex {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    gap: 8px;\r\n}\r\n\r\n.mr-panel .mr-title {\r\n    font-size: 14px;\r\n    font-weight: 700;\r\n    letter-spacing: .4px;\r\n}\r\n\r\n.mr-panel .mr-header-summary {\r\n    font-size: 12px;\r\n    font-weight: 700;\r\n    letter-spacing: .4px;\r\n}\r\n\r\n/* ==================================================\r\n   POD PANEL LAYOUT\r\n   ================================================== */\r\n\r\n.mr-pod-panel {\r\n    display: flex;\r\n    flex-direction: column;\r\n    min-height: 0;\r\n    overflow: hidden;\r\n}\r\n\r\n.mr-pod-body {\r\n    flex: 1;\r\n    min-height: 0;\r\n    display: flex;\r\n    flex-direction: column;\r\n    gap: 10px;\r\n}\r\n\r\n/* ==================================================\r\n   POD DISTRIBUTION\r\n   ================================================== */\r\n\r\n.mr-pod-distribution {\r\n    display: grid;\r\n    grid-template-columns: 42% minmax(0,1fr);\r\n    align-items: center;\r\n    gap: 12px;\r\n    padding: 4px 8px 10px;\r\n    border-bottom: 1px solid var(--mr-border);\r\n}\r\n\r\n/* ==================================================\r\n   DONUT CHART\r\n   ================================================== */\r\n\r\n.mr-pod-chart {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    min-width: 0;\r\n}\r\n\r\n.mr-pod-donut {\r\n    display: block;\r\n    width: 100%;\r\n    max-width: 185px;\r\n    max-height: 185px;\r\n    aspect-ratio: 1;\r\n}\r\n\r\n.mr-pod-donut-value {\r\n    font-family: inherit;\r\n    font-size: 38px;\r\n    font-weight: 650;\r\n    font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.mr-pod-donut-label {\r\n    font-family: inherit;\r\n    font-size: 10px;\r\n    font-weight: 600;\r\n    letter-spacing: .8px;\r\n    opacity: .65;\r\n}\r\n\r\n/* ==================================================\r\n   POD PHASES\r\n   ================================================== */\r\n\r\n.mr-pod-phases {\r\n    display: flex;\r\n    flex-direction: column;\r\n    gap: 8px;\r\n    min-width: 0;\r\n}\r\n\r\n.mr-pod-phase {\r\n    display: grid;\r\n    grid-template-columns: 8px minmax(0,1fr) auto;\r\n    align-items: center;\r\n    gap: 9px;\r\n    padding: 3px 0;\r\n}\r\n\r\n.mr-pod-phase-marker {\r\n    width: 8px;\r\n    height: 8px;\r\n    border-radius: 2px;\r\n}\r\n\r\n.mr-pod-phase-label {\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    opacity: .85;\r\n}\r\n\r\n.mr-pod-phase-value {\r\n    font-size: 16px;\r\n    font-weight: 600;\r\n    font-variant-numeric: tabular-nums;\r\n    text-align: right;\r\n}\r\n\r\n/* ==================================================\r\n   SECTION TITLE\r\n   ================================================== */\r\n\r\n.mr-pod-section-title {\r\n    font-size: 10px;\r\n    font-weight: 700;\r\n    letter-spacing: .7px;\r\n    opacity: .75;\r\n    padding: 0 2px;\r\n}\r\n\r\n/* ==================================================\r\n   OPERATIONAL CONDITIONS\r\n   ================================================== */\r\n\r\n.mr-pod-kpis {\r\n    display: grid;\r\n    grid-template-columns: repeat(2,minmax(0,1fr));\r\n    gap: 8px;\r\n    align-items: stretch;\r\n}\r\n\r\n.mr-pod-kpi {\r\n    display: flex;\r\n    flex-direction: column;\r\n    justify-content: space-between;\r\n    min-width: 0;\r\n    min-height: 66px;\r\n    padding: 8px 12px;\r\n    background: var(--mr-card-bg);\r\n    border: 1px solid var(--mr-border);\r\n    border-radius: 6px;\r\n    gap: 5px;\r\n}\r\n\r\n.mr-pod-kpi-header {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 7px;\r\n    min-width: 0;\r\n}\r\n\r\n.mr-pod-kpi-icon {\r\n    display: inline-flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    width: 17px;\r\n    height: 17px;\r\n    color: var(--mr-blue);\r\n    flex-shrink: 0;\r\n}\r\n\r\n.mr-pod-kpi-icon svg {\r\n    width: 100%;\r\n    height: 100%;\r\n}\r\n\r\n.mr-pod-kpi-label {\r\n    font-size: 10px;\r\n    font-weight: 600;\r\n    letter-spacing: .3px;\r\n    opacity: .85;\r\n}\r\n\r\n.mr-pod-kpi-value {\r\n    font-size: 27px;\r\n    font-weight: 650;\r\n    line-height: 1.15;\r\n    font-variant-numeric: tabular-nums;\r\n}\r\n\r\n/* ==================================================\r\n   COLLECTION FOOTER\r\n   ================================================== */\r\n\r\n.mr-pod-footer {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: flex-end;\r\n    flex-shrink: 0;\r\n    min-height: 34px;\r\n    padding: 8px 2px 0;\r\n    margin-top: auto;\r\n    border-top: 1px solid var(--mr-border);\r\n    font-size: 11px;\r\n}\r\n\r\n/* ==================================================\r\n   EMPTY STATE\r\n   ================================================== */\r\n\r\n.mr-empty {\r\n    padding: 25px 10px;\r\n    text-align: center;\r\n    color: var(--mr-gray);\r\n    font-size: 12px;\r\n}\r\n",
+                "wrap": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-9": {
+        "kind": "Panel",
+        "spec": {
+          "id": 9,
+          "title": "",
+          "description": "Provides namespace-level visibility into Kubernetes lifecycle, pod readiness and operational failure conditions.\nPrioritizes affected namespaces and validates collection coverage to support proactive monitoring and incident investigation.",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "-- Dashboard --"
+                      },
+                      "spec": {
+                        "panelId": 5
+                      }
+                    },
+                    "refId": "GET PODS",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "marcusolsson-dynamictext-panel",
+            "version": "6.3.1",
+            "spec": {
+              "options": {
+                "afterRender": "\r\n(() => {\r\n\r\n    const root = context.element;\r\n\r\n    if (!root) return;\r\n\r\n    const find = ref =>\r\n        root.querySelector(`[data-ref=\"${ref}\"]`);\r\n\r\n    const summaryEl = find(\"health-summary\");\r\n    const kpisEl = find(\"kpis\");\r\n    const namespacesEl = find(\"namespaces\");\r\n    const pagerEl = find(\"pager\");\r\n\r\n    if (!summaryEl || !kpisEl || !namespacesEl || !pagerEl) return;\r\n\r\n    // ==================================================\r\n    // CONFIGURATION\r\n    // ==================================================\r\n\r\n    const NOW = Date.now();\r\n    const MAX_AGE = 15 * 60 * 1000;\r\n    const PAGE_SIZE = 10;\r\n\r\n    const NAMESPACE_KEY = \"k8s.cluster.namespaces.get\";\r\n    const POD_KEY = \"k8s.namespace.pods.get\";\r\n\r\n    const colors = {\r\n        healthy: \"var(--mr-green,#22c55e)\",\r\n        degraded: \"var(--mr-yellow,#eab308)\",\r\n        unhealthy: \"var(--mr-red,#ef4444)\",\r\n        unknown: \"var(--mr-gray,#64748b)\",\r\n        empty: \"var(--mr-blue,#93c5fd)\",\r\n        neutral: \"var(--mr-blue,#93c5fd)\"\r\n    };\r\n\r\n    const priority = {\r\n        unhealthy: 0,\r\n        degraded: 1,\r\n        unknown: 2,\r\n        healthy: 3,\r\n        empty: 4\r\n    };\r\n\r\n    const statusLabels = {\r\n        healthy: \"HEALTHY\",\r\n        degraded: \"ATTENTION\",\r\n        unhealthy: \"UNHEALTHY\",\r\n        unknown: \"UNKNOWN\",\r\n        empty: \"EMPTY\"\r\n    };\r\n\r\n    const metrics = [\r\n        \"total\",\r\n        \"running\",\r\n        \"ready\",\r\n        \"not_ready\",\r\n        \"pending\",\r\n        \"failed\",\r\n        \"succeeded\",\r\n        \"unknown\",\r\n        \"terminating\",\r\n        \"crashloop\",\r\n        \"imagepull\"\r\n    ];\r\n\r\n    const samples = new Map();\r\n    const collectors = new Set();\r\n\r\n    // ==================================================\r\n    // UTILITIES\r\n    // ==================================================\r\n\r\n    const escape = value =>\r\n        String(value ?? \"\").replace(/[&<>\"']/g, char => ({\r\n            \"&\": \"&amp;\",\r\n            \"<\": \"&lt;\",\r\n            \">\": \"&gt;\",\r\n            '\"': \"&quot;\",\r\n            \"'\": \"&#39;\"\r\n        })[char]);\r\n\r\n    function fieldValue(field, index) {\r\n\r\n        if (!field?.values) return null;\r\n\r\n        return typeof field.values.get === \"function\"\r\n            ? field.values.get(index)\r\n            : field.values[index];\r\n    }\r\n\r\n    function validCounter(value) {\r\n\r\n        return typeof value === \"number\" &&\r\n            Number.isInteger(value) &&\r\n            value >= 0;\r\n    }\r\n\r\n    function formatNumber(value) {\r\n\r\n        return validCounter(value)\r\n            ? new Intl.NumberFormat(\"en-US\").format(value)\r\n            : \"—\";\r\n    }\r\n\r\n    function parseJSON(value) {\r\n\r\n        try {\r\n\r\n            return typeof value === \"string\"\r\n                ? JSON.parse(value)\r\n                : value;\r\n\r\n        } catch {\r\n\r\n            return null;\r\n        }\r\n    }\r\n\r\n    // ==================================================\r\n    // DATAFRAME COLLECTION\r\n    // ==================================================\r\n\r\n    const frames =\r\n        context.panelData?.series ??\r\n        context.panel?.data?.series ??\r\n        [];\r\n\r\n    frames.forEach(frame => {\r\n\r\n        const fields = frame.fields ?? [];\r\n\r\n        const timeField = fields.find(\r\n            field => field.type === \"time\"\r\n        );\r\n\r\n        const valueField = fields.find(field => {\r\n\r\n            const key = field.labels?.item_key;\r\n\r\n            return typeof key === \"string\" && (\r\n                key === NAMESPACE_KEY ||\r\n                key.startsWith(`${POD_KEY}[`)\r\n            );\r\n        });\r\n\r\n        if (!timeField || !valueField) return;\r\n\r\n        const key = valueField.labels.item_key;\r\n        const host = valueField.labels.host;\r\n\r\n        if (!host || !key) return;\r\n\r\n        collectors.add(host);\r\n\r\n        const length = Math.min(\r\n            timeField.values?.length ?? 0,\r\n            valueField.values?.length ?? 0\r\n        );\r\n\r\n        for (let i = 0; i < length; i++) {\r\n\r\n            const value = fieldValue(valueField, i);\r\n            const rawTime = fieldValue(timeField, i);\r\n\r\n            if (\r\n                value === null ||\r\n                value === undefined ||\r\n                value === \"\" ||\r\n                rawTime === null ||\r\n                rawTime === undefined\r\n            ) continue;\r\n\r\n            const timestamp = Number(rawTime);\r\n\r\n            if (!Number.isFinite(timestamp)) continue;\r\n\r\n            const previous = samples.get(key);\r\n\r\n            if (!previous || timestamp >= previous.timestamp) {\r\n\r\n                samples.set(key, {\r\n                    key,\r\n                    host,\r\n                    value,\r\n                    timestamp\r\n                });\r\n            }\r\n        }\r\n    });\r\n\r\n    // ==================================================\r\n    // SAMPLE VALIDATION\r\n    // ==================================================\r\n\r\n    function getSample(key) {\r\n\r\n        if (collectors.size !== 1) {\r\n\r\n            return {\r\n                data: null,\r\n                reason: \"Invalid collector selection\"\r\n            };\r\n        }\r\n\r\n        const sample = samples.get(key);\r\n\r\n        if (!sample) {\r\n\r\n            return {\r\n                data: null,\r\n                reason: \"No data\"\r\n            };\r\n        }\r\n\r\n        const age = NOW - sample.timestamp;\r\n\r\n        if (age > MAX_AGE || age < -60000) {\r\n\r\n            return {\r\n                data: null,\r\n                reason: \"Outdated or invalid timestamp\"\r\n            };\r\n        }\r\n\r\n        const data = parseJSON(sample.value);\r\n\r\n        if (!data) {\r\n\r\n            return {\r\n                data: null,\r\n                reason: \"Invalid JSON response\"\r\n            };\r\n        }\r\n\r\n        return {\r\n            data,\r\n            timestamp: sample.timestamp,\r\n            reason: null\r\n        };\r\n    }\r\n\r\n    // ==================================================\r\n    // NAMESPACE INVENTORY\r\n    // ==================================================\r\n\r\n    const namespaceSample = getSample(NAMESPACE_KEY);\r\n    const namespaceData = namespaceSample.data;\r\n\r\n    const namespaceValid =\r\n        !!namespaceData?.summary &&\r\n        validCounter(namespaceData.summary.total) &&\r\n        Array.isArray(namespaceData.namespaces) &&\r\n        namespaceData.namespaces.length ===\r\n            namespaceData.summary.total &&\r\n        namespaceData.namespaces.every(ns =>\r\n            typeof ns?.name === \"string\" &&\r\n            ns.name.trim() !== \"\"\r\n        ) &&\r\n        new Set(\r\n            namespaceData.namespaces.map(ns => ns.name)\r\n        ).size === namespaceData.summary.total;\r\n\r\n    const namespaces = namespaceValid\r\n        ? namespaceData.namespaces\r\n        : [];\r\n\r\n    // ==================================================\r\n    // POD VALIDATION\r\n    // ==================================================\r\n\r\n    function validPodSummary(data, namespace) {\r\n\r\n        if (\r\n            !data ||\r\n            data.namespace !== namespace ||\r\n            !data.summary\r\n        ) return false;\r\n\r\n        const s = data.summary;\r\n\r\n        if (\r\n            !metrics.every(metric =>\r\n                validCounter(s[metric])\r\n            )\r\n        ) return false;\r\n\r\n        if (\r\n            metrics.some(metric =>\r\n                s[metric] > s.total\r\n            )\r\n        ) return false;\r\n\r\n        const phases =\r\n            s.running +\r\n            s.pending +\r\n            s.failed +\r\n            s.succeeded +\r\n            s.unknown;\r\n\r\n        if (phases !== s.total) return false;\r\n\r\n        if (s.ready + s.not_ready > s.running) {\r\n\r\n            return false;\r\n        }\r\n\r\n        return true;\r\n    }\r\n\r\n    // ==================================================\r\n    // NAMESPACE LIFECYCLE\r\n    // ==================================================\r\n\r\n    function getLifecycle(value) {\r\n\r\n        if (value === 1) {\r\n\r\n            return {\r\n                label: \"ACTIVE\",\r\n                status: \"healthy\"\r\n            };\r\n        }\r\n\r\n        if (value === 0) {\r\n\r\n            return {\r\n                label: \"TERMINATING\",\r\n                status: \"degraded\"\r\n            };\r\n        }\r\n\r\n        return {\r\n            label: \"UNKNOWN\",\r\n            status: \"unknown\"\r\n        };\r\n    }\r\n\r\n    // ==================================================\r\n    // HEALTH CLASSIFICATION\r\n    // ==================================================\r\n\r\n    function getNamespaceStatus(lifecycle, pods) {\r\n\r\n        // Preserve confirmed failures.\r\n\r\n        if (\r\n            pods &&\r\n            (\r\n                pods.failed > 0 ||\r\n                pods.crashloop > 0 ||\r\n                pods.imagepull > 0\r\n            )\r\n        ) return \"unhealthy\";\r\n\r\n        // Incomplete or unknown data.\r\n\r\n        if (\r\n            !pods ||\r\n            lifecycle.status === \"unknown\" ||\r\n            pods.unknown > 0\r\n        ) return \"unknown\";\r\n\r\n        // Operational attention.\r\n\r\n        if (\r\n            lifecycle.status === \"degraded\" ||\r\n            pods.pending > 0 ||\r\n            pods.not_ready > 0 ||\r\n            pods.terminating > 0\r\n        ) return \"degraded\";\r\n\r\n        // Empty namespace is not a failure.\r\n\r\n        if (pods.total === 0) return \"empty\";\r\n\r\n        return \"healthy\";\r\n    }\r\n\r\n    // ==================================================\r\n    // CONSOLIDATED INVENTORY\r\n    // ==================================================\r\n\r\n    const inventory = namespaces.map(namespace => {\r\n\r\n        const name = namespace.name;\r\n\r\n        const lifecycle = getLifecycle(\r\n            namespace.status\r\n        );\r\n\r\n        const sample = getSample(\r\n            `${POD_KEY}[${name}]`\r\n        );\r\n\r\n        const valid = validPodSummary(\r\n            sample.data,\r\n            name\r\n        );\r\n\r\n        const pods = valid\r\n            ? sample.data.summary\r\n            : null;\r\n\r\n        const status = getNamespaceStatus(\r\n            lifecycle,\r\n            pods\r\n        );\r\n\r\n        return {\r\n            name,\r\n            lifecycle,\r\n            pods,\r\n            status,\r\n            collected: valid,\r\n            timestamp: valid ? sample.timestamp : null,\r\n            reason: valid\r\n                ? null\r\n                : sample.reason ?? \"Inconsistent pod summary\"\r\n        };\r\n\r\n    }).sort((a, b) =>\r\n\r\n        priority[a.status] - priority[b.status] ||\r\n\r\n        a.name.localeCompare(b.name)\r\n    );\r\n\r\n    const total = inventory.length;\r\n\r\n    const counters = {\r\n        healthy: 0,\r\n        degraded: 0,\r\n        unhealthy: 0,\r\n        unknown: 0,\r\n        empty: 0\r\n    };\r\n\r\n    inventory.forEach(namespace => {\r\n\r\n        counters[namespace.status]++;\r\n    });\r\n\r\n    const collected = inventory.filter(\r\n        namespace => namespace.collected\r\n    ).length;\r\n\r\n    const affected =\r\n        counters.degraded +\r\n        counters.unhealthy;\r\n\r\n    const completeCoverage =\r\n        namespaceValid &&\r\n        collected === total;\r\n\r\n    // ==================================================\r\n    // HEADER SUMMARY\r\n    // ==================================================\r\n\r\n    const overall =\r\n        counters.unhealthy > 0 ? \"unhealthy\" :\r\n        !completeCoverage ||\r\n        counters.unknown > 0 ? \"unknown\" :\r\n        counters.degraded > 0 ? \"degraded\" :\r\n        total === 0 ? \"empty\" :\r\n        \"healthy\";\r\n\r\n    summaryEl.style.color = colors[overall];\r\n\r\n    summaryEl.textContent = namespaceValid\r\n        ? `${collected} / ${total} Collected`\r\n        : \"UNKNOWN\";\r\n\r\n    summaryEl.title = [\r\n        `Healthy: ${counters.healthy}`,\r\n        `Affected: ${affected}`,\r\n        `Empty: ${counters.empty}`,\r\n        `Unknown: ${counters.unknown}`\r\n    ].join(\"\\n\");\r\n\r\n    // ==================================================\r\n    // KPI SUMMARY\r\n    // ==================================================\r\n\r\n    const kpis = [\r\n        {\r\n            label: \"NAMESPACES\",\r\n            value: total,\r\n            color: colors.neutral\r\n        },\r\n        {\r\n            label: \"HEALTHY\",\r\n            value: counters.healthy,\r\n            color: colors.healthy\r\n        },\r\n        {\r\n            label: \"AFFECTED\",\r\n            value: affected,\r\n            color: counters.unhealthy > 0\r\n                ? colors.unhealthy\r\n                : affected > 0\r\n                    ? colors.degraded\r\n                    : colors.healthy\r\n        },\r\n        {\r\n            label: \"EMPTY\",\r\n            value: counters.empty,\r\n            color: colors.empty\r\n        },\r\n        {\r\n            label: \"UNKNOWN\",\r\n            value: counters.unknown,\r\n            color: colors.unknown\r\n        }\r\n    ];\r\n\r\n    kpisEl.innerHTML = kpis.map(kpi =>\r\n\r\n        `<div class=\"mr-namespace-kpi\"><div class=\"mr-namespace-kpi-label\">${kpi.label}</div><div class=\"mr-namespace-kpi-value\" style=\"color:${namespaceValid ? kpi.color : colors.unknown}\">${namespaceValid ? formatNumber(kpi.value) : \"—\"}</div></div>`\r\n\r\n    ).join(\"\");\r\n\r\n    // ==================================================\r\n    // TABLE UTILITIES\r\n    // ==================================================\r\n\r\n    function renderCounter(value, severity = \"neutral\") {\r\n\r\n        if (!validCounter(value)) {\r\n\r\n            return `<span style=\"color:${colors.unknown}\">—</span>`;\r\n        }\r\n\r\n        const color = severity === \"neutral\"\r\n            ? \"inherit\"\r\n            : value === 0\r\n                ? colors.unknown\r\n                : colors[severity];\r\n\r\n        return `<span style=\"color:${color}\">${formatNumber(value)}</span>`;\r\n    }\r\n\r\n    function renderReadiness(pods) {\r\n\r\n        if (!pods) {\r\n\r\n            return `<span style=\"color:${colors.unknown}\">—</span>`;\r\n        }\r\n\r\n        const eligible =\r\n            pods.ready + pods.not_ready;\r\n\r\n        if (eligible === 0) {\r\n\r\n            return `<span style=\"color:${colors.unknown}\">N/A</span>`;\r\n        }\r\n\r\n        const percentage =\r\n            pods.ready / eligible * 100;\r\n\r\n        const color = percentage === 100\r\n            ? colors.healthy\r\n            : colors.degraded;\r\n\r\n        return `<div class=\"mr-namespace-readiness\"><span style=\"color:${color}\">${percentage.toFixed(0)}%</span><div class=\"mr-namespace-track\"><div class=\"mr-namespace-fill\" style=\"width:${percentage}%;background:${color}\"></div></div></div>`;\r\n    }\r\n\r\n    // ==================================================\r\n    // TOOLTIP\r\n    // ==================================================\r\n\r\n    function getTooltip(namespace) {\r\n\r\n        const lines = [\r\n            namespace.name,\r\n            `Lifecycle: ${namespace.lifecycle.label}`,\r\n            `Health: ${statusLabels[namespace.status]}`\r\n        ];\r\n\r\n        if (!namespace.pods) {\r\n\r\n            lines.push(\r\n                `Collection: ${namespace.reason ?? \"Unavailable\"}`\r\n            );\r\n\r\n            return lines.join(\"\\n\");\r\n        }\r\n\r\n        const labels = {\r\n            total: \"Total pods\",\r\n            running: \"Running\",\r\n            ready: \"Ready\",\r\n            not_ready: \"Not Ready\",\r\n            pending: \"Pending\",\r\n            failed: \"Failed\",\r\n            succeeded: \"Succeeded\",\r\n            unknown: \"Unknown\",\r\n            terminating: \"Terminating\",\r\n            crashloop: \"CrashLoopBackOff\",\r\n            imagepull: \"Image Pull Failure\"\r\n        };\r\n\r\n        metrics.forEach(metric => {\r\n\r\n            lines.push(\r\n                `${labels[metric]}: ${namespace.pods[metric]}`\r\n            );\r\n        });\r\n\r\n        return lines.join(\"\\n\");\r\n    }\r\n\r\n    // ==================================================\r\n    // TABLE ROW\r\n    // ==================================================\r\n\r\n    function renderNamespace(namespace) {\r\n\r\n        const pods = namespace.pods;\r\n        const color = colors[namespace.status];\r\n\r\n        const tooltip = getTooltip(namespace);\r\n\r\n        return `<tr data-namespace=\"${escape(namespace.name)}\"><td class=\"mr-namespace-name\" style=\"border-left:3px solid ${color}\" title=\"${escape(tooltip)}\">${escape(namespace.name)}</td><td><span class=\"mr-namespace-lifecycle\" style=\"color:${colors[namespace.lifecycle.status]}\">${namespace.lifecycle.label}</span></td><td>${renderCounter(pods?.total)}</td><td>${renderCounter(pods?.running)}</td><td>${renderCounter(pods?.ready,\"healthy\")}</td><td>${renderCounter(pods?.not_ready,\"degraded\")}</td><td>${renderCounter(pods?.pending,\"degraded\")}</td><td>${renderCounter(pods?.failed,\"unhealthy\")}</td><td>${renderCounter(pods?.crashloop,\"unhealthy\")}</td><td>${renderCounter(pods?.imagepull,\"unhealthy\")}</td><td>${renderReadiness(pods)}</td><td><span class=\"mr-namespace-status mr-status-${namespace.status}\" style=\"color:${color}\" title=\"${escape(tooltip)}\">${statusLabels[namespace.status]}</span></td></tr>`;\r\n    }\r\n\r\n    // ==================================================\r\n    // PAGINATION\r\n    // ==================================================\r\n\r\n    let page = 0;\r\n\r\n    function renderPage() {\r\n\r\n        if (!namespaceValid || total === 0) {\r\n\r\n            const message =\r\n                collectors.size > 1\r\n                    ? \"Multiple cluster collectors detected.\"\r\n                    : !namespaceValid\r\n                        ? namespaceSample.reason ??\r\n                          \"Invalid namespace inventory.\"\r\n                        : \"No namespaces discovered.\";\r\n\r\n            namespacesEl.innerHTML =\r\n                `<div class=\"mr-empty\">${escape(message)}</div>`;\r\n\r\n            pagerEl.innerHTML =\r\n                `<span>${namespaceValid ? \"0 namespaces\" : \"Inventory unavailable\"}</span><div class=\"mr-pager-controls\"><button disabled>&#8249;</button><span>0 / 0</span><button disabled>&#8250;</button></div>`;\r\n\r\n            return;\r\n        }\r\n\r\n        const pages = Math.ceil(total / PAGE_SIZE);\r\n\r\n        page = Math.max(\r\n            0,\r\n            Math.min(page, pages - 1)\r\n        );\r\n\r\n        const start = page * PAGE_SIZE;\r\n        const end = Math.min(start + PAGE_SIZE, total);\r\n\r\n        const visible = inventory.slice(start, end);\r\n\r\n        namespacesEl.innerHTML = `<table class=\"mr-namespace-table\"><thead><tr><th>NAMESPACE</th><th>LIFECYCLE</th><th>TOTAL</th><th>RUNNING</th><th>READY</th><th>NOT READY</th><th>PENDING</th><th>FAILED</th><th>CRASH LOOP</th><th>IMAGE PULL</th><th>READINESS</th><th>HEALTH</th></tr></thead><tbody>${visible.map(renderNamespace).join(\"\")}</tbody></table>`;\r\n\r\n        pagerEl.innerHTML = `<span>${start + 1}–${end} of ${total} namespaces</span><div class=\"mr-pager-controls\"><button type=\"button\" data-action=\"prev\" aria-label=\"Previous page\" ${page === 0 ? \"disabled\" : \"\"}>&#8249;</button><span>${page + 1} / ${pages}</span><button type=\"button\" data-action=\"next\" aria-label=\"Next page\" ${page >= pages - 1 ? \"disabled\" : \"\"}>&#8250;</button></div>`;\r\n\r\n        const previous = pagerEl.querySelector(\r\n            '[data-action=\"prev\"]'\r\n        );\r\n\r\n        const next = pagerEl.querySelector(\r\n            '[data-action=\"next\"]'\r\n        );\r\n\r\n        if (previous) {\r\n\r\n            previous.onclick = () => {\r\n\r\n                if (page > 0) {\r\n\r\n                    page--;\r\n                    renderPage();\r\n                }\r\n            };\r\n        }\r\n\r\n        if (next) {\r\n\r\n            next.onclick = () => {\r\n\r\n                if (page < pages - 1) {\r\n\r\n                    page++;\r\n                    renderPage();\r\n                }\r\n            };\r\n        }\r\n    }\r\n\r\n    renderPage();\r\n\r\n})();\r\n",
+                "content": "\n<div class=\"mr-panel mr-namespace-panel\">\n<div class=\"mr-header mr-header-flex\">\n<div class=\"mr-title\">NAMESPACE &amp; POD HEALTH</div>\n<div class=\"mr-header-summary\" data-ref=\"health-summary\">UNKNOWN</div>\n</div>\n<div class=\"mr-namespace-kpis\" data-ref=\"kpis\"></div>\n<div class=\"mr-namespace-body\" data-ref=\"namespaces\"></div>\n<div class=\"mr-pager\" data-ref=\"pager\"></div>\n</div>\n",
+                "contentPartials": [],
+                "defaultContent": "\r\n<div class=\"mr-panel mr-namespace-panel\">\r\n<div class=\"mr-header mr-header-flex\">\r\n<div class=\"mr-title\">NAMESPACE &amp; POD HEALTH</div>\r\n<div class=\"mr-header-summary\" style=\"color:var(--mr-gray)\">UNKNOWN</div>\r\n</div>\r\n<div class=\"mr-namespace-body\">\r\n<div class=\"mr-empty\">Kubernetes namespace and pod health data unavailable.</div>\r\n</div>\r\n<div class=\"mr-pager\">\r\n<span>Inventory unavailable</span>\r\n<div class=\"mr-pager-controls\">\r\n<button disabled>&#8249;</button>\r\n<span>0 / 0</span>\r\n<button disabled>&#8250;</button>\r\n</div>\r\n</div>\r\n</div>\r\n",
+                "editor": {
+                  "format": "auto",
+                  "language": "html"
+                },
+                "editors": [
+                  "styles",
+                  "afterRender"
+                ],
+                "externalStyles": [],
+                "helpers": "",
+                "renderMode": "data",
+                "styles": "\r\n/* ==================================================\r\n   M-RAY 2.0 — STANDARD VARIABLES\r\n   ================================================== */\r\n\r\n.mr-panel {\r\n    --mr-green: rgb(34,197,94);\r\n    --mr-yellow: rgb(234,179,8);\r\n    --mr-red: rgb(239,68,68);\r\n    --mr-gray: rgb(100,116,139);\r\n    --mr-blue: rgb(147,197,253);\r\n    --mr-border: rgba(148,163,184,.18);\r\n    --mr-card-bg: rgba(148,163,184,.045);\r\n\r\n    font-family: \"Segoe UI\", Roboto, Arial, sans-serif;\r\n    font-size: 12px;\r\n    width: 100%;\r\n    height: 100%;\r\n    box-sizing: border-box;\r\n}\r\n\r\n.mr-panel *,\r\n.mr-panel *::before,\r\n.mr-panel *::after {\r\n    box-sizing: border-box;\r\n}\r\n\r\n/* ==================================================\r\n   PANEL HEADER\r\n   ================================================== */\r\n\r\n.mr-panel .mr-header {\r\n    background: linear-gradient(\r\n        90deg,\r\n        rgb(30,58,95),\r\n        rgb(22,30,44)\r\n    );\r\n    border-radius: 5px;\r\n    min-height: 36px;\r\n    padding: 8px 12px;\r\n    margin-bottom: 10px;\r\n    color: rgb(219,234,254);\r\n}\r\n\r\n.mr-panel .mr-header-flex {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n}\r\n\r\n.mr-panel .mr-title {\r\n    font-size: 14px;\r\n    font-weight: 700;\r\n    letter-spacing: .4px;\r\n}\r\n\r\n.mr-panel .mr-header-summary {\r\n    font-size: 12px;\r\n    font-weight: 700;\r\n}\r\n\r\n/* ==================================================\r\n   NODE CONDITIONS LAYOUT\r\n   ================================================== */\r\n\r\n.mr-node-conditions {\r\n    display: flex;\r\n    flex-direction: column;\r\n    min-height: 0;\r\n    overflow: hidden;\r\n}\r\n\r\n.mr-condition-body {\r\n    flex: 1;\r\n    min-height: 0;\r\n}\r\n\r\n/* ==================================================\r\n   KPI SUMMARY\r\n   ================================================== */\r\n\r\n.mr-condition-kpis {\r\n    display: grid;\r\n    grid-template-columns: repeat(4,minmax(0,1fr));\r\n    gap: 8px;\r\n    margin-bottom: 12px;\r\n}\r\n\r\n.mr-condition-kpi {\r\n    min-width: 0;\r\n    background: var(--mr-card-bg);\r\n    border: 1px solid var(--mr-border);\r\n    border-radius: 6px;\r\n    padding: 9px 10px;\r\n}\r\n\r\n.mr-condition-kpi-label {\r\n    font-size: 10px;\r\n    font-weight: 600;\r\n    letter-spacing: .4px;\r\n    opacity: .8;\r\n}\r\n\r\n.mr-condition-kpi-value {\r\n    font-size: 26px;\r\n    font-weight: 650;\r\n    line-height: 1.3;\r\n    font-variant-numeric: tabular-nums;\r\n}\r\n\r\n/* ==================================================\r\n   CONDITIONS TABLE\r\n   ================================================== */\r\n\r\n.mr-condition-table {\r\n    width: 100%;\r\n    table-layout: fixed;\r\n    border-collapse: separate;\r\n    border-spacing: 0 4px;\r\n}\r\n\r\n.mr-condition-table th {\r\n    padding: 7px 3px;\r\n    font-size: 10px;\r\n    font-weight: 600;\r\n    letter-spacing: .3px;\r\n    text-align: center;\r\n    opacity: .75;\r\n}\r\n\r\n.mr-condition-table th:first-child {\r\n    width: 25%;\r\n    text-align: left;\r\n    padding-left: 10px;\r\n}\r\n\r\n.mr-condition-table th:nth-child(2) {\r\n    width: 11%;\r\n}\r\n\r\n.mr-condition-table td {\r\n    height: 34px;\r\n    padding: 5px 3px;\r\n    background: var(--mr-card-bg);\r\n    vertical-align: middle;\r\n}\r\n\r\n.mr-condition-table tbody tr:hover td {\r\n    background: rgba(148,163,184,.10);\r\n}\r\n\r\n.mr-condition-host {\r\n    font-size: 12px;\r\n    font-weight: 600;\r\n    padding-left: 8px !important;\r\n    border-radius: 4px 0 0 4px;\r\n    white-space: nowrap;\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n}\r\n\r\n.mr-condition-role {\r\n    text-align: center;\r\n}\r\n\r\n.mr-condition-role span {\r\n    display: inline-block;\r\n    background: rgba(96,165,250,.10);\r\n    color: var(--mr-blue);\r\n    font-size: 10px;\r\n    font-weight: 600;\r\n    padding: 3px 6px;\r\n    border-radius: 4px;\r\n}\r\n\r\n.mr-condition-cell {\r\n    text-align: center;\r\n}\r\n\r\n.mr-condition-table td:last-child {\r\n    border-radius: 0 4px 4px 0;\r\n}\r\n\r\n.mr-condition-icon {\r\n    display: inline-flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    width: 19px;\r\n    height: 19px;\r\n    vertical-align: middle;\r\n}\r\n\r\n.mr-condition-icon svg {\r\n    width: 100%;\r\n    height: 100%;\r\n}\r\n\r\n/* ==================================================\r\n   PAGINATION\r\n   ================================================== */\r\n\r\n.mr-panel .mr-pager {\r\n    display: flex;\r\n    justify-content: space-between;\r\n    align-items: center;\r\n    flex-shrink: 0;\r\n    gap: 8px;\r\n    min-height: 34px;\r\n    padding: 7px 2px 0;\r\n    margin-top: auto;\r\n    border-top: 1px solid var(--mr-border);\r\n    font-size: 11px;\r\n    opacity: .85;\r\n}\r\n\r\n.mr-pager-controls {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 8px;\r\n}\r\n\r\n.mr-pager-controls button {\r\n    width: 27px;\r\n    height: 25px;\r\n    padding: 0;\r\n    border: 1px solid var(--mr-border);\r\n    border-radius: 4px;\r\n    background: rgba(148,163,184,.06);\r\n    color: inherit;\r\n    font-size: 17px;\r\n    cursor: pointer;\r\n}\r\n\r\n.mr-pager-controls button:hover:not(:disabled) {\r\n    background: rgba(148,163,184,.16);\r\n}\r\n\r\n.mr-pager-controls button:disabled {\r\n    opacity: .3;\r\n    cursor: default;\r\n}\r\n\r\n/* ==================================================\r\n   EMPTY STATE\r\n   ================================================== */\r\n\r\n.mr-empty {\r\n    padding: 25px 10px;\r\n    text-align: center;\r\n    font-size: 12px;\r\n    color: var(--mr-gray);\r\n}\r\n\r\n\r\n/* ==================================================\r\n   M-RAY 2.0 — STANDARD VARIABLES\r\n   ================================================== */\r\n\r\n.mr-panel {\r\n    --mr-green: rgb(34,197,94);\r\n    --mr-yellow: rgb(234,179,8);\r\n    --mr-red: rgb(239,68,68);\r\n    --mr-gray: rgb(100,116,139);\r\n    --mr-blue: rgb(147,197,253);\r\n    --mr-border: rgba(148,163,184,.18);\r\n    --mr-card-bg: rgba(148,163,184,.045);\r\n\r\n    font-family: \"Segoe UI\", Roboto, Arial, sans-serif;\r\n    font-size: 12px;\r\n    width: 100%;\r\n    height: 100%;\r\n    box-sizing: border-box;\r\n}\r\n\r\n.mr-panel *,\r\n.mr-panel *::before,\r\n.mr-panel *::after {\r\n    box-sizing: border-box;\r\n}\r\n\r\n/* ==================================================\r\n   PANEL HEADER\r\n   ================================================== */\r\n\r\n.mr-panel .mr-header {\r\n    background: linear-gradient(\r\n        90deg,\r\n        rgb(30,58,95),\r\n        rgb(22,30,44)\r\n    );\r\n    border-radius: 5px;\r\n    min-height: 36px;\r\n    padding: 8px 12px;\r\n    margin-bottom: 10px;\r\n    color: rgb(219,234,254);\r\n    flex-shrink: 0;\r\n}\r\n\r\n.mr-panel .mr-header-flex {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    gap: 8px;\r\n}\r\n\r\n.mr-panel .mr-title {\r\n    font-size: 14px;\r\n    font-weight: 700;\r\n    letter-spacing: .4px;\r\n}\r\n\r\n.mr-panel .mr-header-summary {\r\n    font-size: 12px;\r\n    font-weight: 700;\r\n}\r\n\r\n/* ==================================================\r\n   NAMESPACE LAYOUT\r\n   ================================================== */\r\n\r\n.mr-namespace-panel {\r\n    display: flex;\r\n    flex-direction: column;\r\n    min-height: 0;\r\n    overflow: hidden;\r\n}\r\n\r\n.mr-namespace-body {\r\n    flex: 1;\r\n    min-height: 0;\r\n}\r\n\r\n/* ==================================================\r\n   KPI SUMMARY\r\n   ================================================== */\r\n\r\n.mr-namespace-kpis {\r\n    display: grid;\r\n    grid-template-columns: repeat(5,minmax(0,1fr));\r\n    gap: 8px;\r\n    margin-bottom: 12px;\r\n    flex-shrink: 0;\r\n}\r\n\r\n.mr-namespace-kpi {\r\n    min-width: 0;\r\n    padding: 9px 12px;\r\n    background: var(--mr-card-bg);\r\n    border: 1px solid var(--mr-border);\r\n    border-radius: 6px;\r\n}\r\n\r\n.mr-namespace-kpi-label {\r\n    font-size: 10px;\r\n    font-weight: 600;\r\n    letter-spacing: .4px;\r\n    opacity: .8;\r\n}\r\n\r\n.mr-namespace-kpi-value {\r\n    font-size: 26px;\r\n    font-weight: 650;\r\n    line-height: 1.3;\r\n    font-variant-numeric: tabular-nums;\r\n}\r\n\r\n/* ==================================================\r\n   NAMESPACE TABLE\r\n   ================================================== */\r\n\r\n.mr-namespace-table {\r\n    width: 100%;\r\n    table-layout: fixed;\r\n    border-collapse: separate;\r\n    border-spacing: 0 4px;\r\n}\r\n\r\n.mr-namespace-table th {\r\n    padding: 6px 3px;\r\n    font-size: 10px;\r\n    font-weight: 600;\r\n    letter-spacing: .2px;\r\n    text-align: center;\r\n    opacity: .75;\r\n}\r\n\r\n.mr-namespace-table th:first-child {\r\n    width: 19%;\r\n    text-align: left;\r\n    padding-left: 10px;\r\n}\r\n\r\n.mr-namespace-table th:nth-child(2) {\r\n    width: 9%;\r\n}\r\n\r\n.mr-namespace-table th:nth-child(11) {\r\n    width: 10%;\r\n}\r\n\r\n.mr-namespace-table th:last-child {\r\n    width: 11%;\r\n}\r\n\r\n.mr-namespace-table td {\r\n    height: 30px;\r\n    padding: 4px 3px;\r\n    background: var(--mr-card-bg);\r\n    vertical-align: middle;\r\n    text-align: center;\r\n    font-size: 12px;\r\n    font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.mr-namespace-table tbody tr:hover td {\r\n    background: rgba(148,163,184,.10);\r\n}\r\n\r\n.mr-namespace-table td.mr-namespace-name {\r\n    text-align: left;\r\n    padding-left: 9px;\r\n    font-weight: 600;\r\n    white-space: nowrap;\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    border-radius: 4px 0 0 4px;\r\n}\r\n\r\n.mr-namespace-table td:last-child {\r\n    border-radius: 0 4px 4px 0;\r\n}\r\n\r\n/* ==================================================\r\n   LIFECYCLE AND HEALTH\r\n   ================================================== */\r\n\r\n.mr-namespace-lifecycle {\r\n    font-size: 10px;\r\n    font-weight: 600;\r\n}\r\n\r\n.mr-namespace-status {\r\n    display: inline-block;\r\n    max-width: 100%;\r\n    padding: 4px 7px;\r\n    border-radius: 4px;\r\n    font-size: 10px;\r\n    font-weight: 700;\r\n    letter-spacing: .2px;\r\n    white-space: nowrap;\r\n}\r\n\r\n.mr-status-healthy {\r\n    background: rgba(34,197,94,.09);\r\n}\r\n\r\n.mr-status-degraded {\r\n    background: rgba(234,179,8,.09);\r\n}\r\n\r\n.mr-status-unhealthy {\r\n    background: rgba(239,68,68,.09);\r\n}\r\n\r\n.mr-status-unknown {\r\n    background: rgba(100,116,139,.12);\r\n}\r\n\r\n.mr-status-empty {\r\n    background: rgba(147,197,253,.07);\r\n}\r\n\r\n/* ==================================================\r\n   READINESS BAR\r\n   ================================================== */\r\n\r\n.mr-namespace-readiness {\r\n    display: flex;\r\n    flex-direction: column;\r\n    gap: 3px;\r\n    align-items: center;\r\n    justify-content: center;\r\n    padding: 0 8px;\r\n    font-size: 11px;\r\n    font-weight: 600;\r\n}\r\n\r\n.mr-namespace-track {\r\n    width: 100%;\r\n    height: 4px;\r\n    background: rgba(148,163,184,.15);\r\n    border-radius: 4px;\r\n    overflow: hidden;\r\n}\r\n\r\n.mr-namespace-fill {\r\n    height: 100%;\r\n    border-radius: 4px;\r\n}\r\n\r\n/* ==================================================\r\n   PAGINATION\r\n   ================================================== */\r\n\r\n.mr-panel .mr-pager {\r\n    display: flex;\r\n    justify-content: space-between;\r\n    align-items: center;\r\n    flex-shrink: 0;\r\n    min-height: 34px;\r\n    padding: 7px 2px 0;\r\n    margin-top: auto;\r\n    border-top: 1px solid var(--mr-border);\r\n    font-size: 11px;\r\n    opacity: .85;\r\n}\r\n\r\n.mr-pager-controls {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 8px;\r\n}\r\n\r\n.mr-pager-controls button {\r\n    width: 27px;\r\n    height: 25px;\r\n    padding: 0;\r\n    border: 1px solid var(--mr-border);\r\n    border-radius: 4px;\r\n    background: rgba(148,163,184,.06);\r\n    color: inherit;\r\n    font-size: 17px;\r\n    cursor: pointer;\r\n}\r\n\r\n.mr-pager-controls button:hover:not(:disabled) {\r\n    background: rgba(148,163,184,.16);\r\n}\r\n\r\n.mr-pager-controls button:disabled {\r\n    opacity: .3;\r\n    cursor: default;\r\n}\r\n\r\n/* ==================================================\r\n   EMPTY STATE\r\n   ================================================== */\r\n\r\n.mr-empty {\r\n    padding: 25px 10px;\r\n    text-align: center;\r\n    color: var(--mr-gray);\r\n    font-size: 12px;\r\n}\r\n",
+                "wrap": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "layout": {
+      "kind": "GridLayout",
+      "spec": {
+        "items": [
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 0,
+              "y": 0,
+              "width": 24,
+              "height": 3,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-1"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 0,
+              "y": 3,
+              "width": 19,
+              "height": 7,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-5"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 19,
+              "y": 3,
+              "width": 5,
+              "height": 7,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-10"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 0,
+              "y": 10,
+              "width": 16,
+              "height": 16,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-6"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 16,
+              "y": 10,
+              "width": 8,
+              "height": 16,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-8"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 0,
+              "y": 26,
+              "width": 24,
+              "height": 16,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-9"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 0,
+              "y": 42,
+              "width": 24,
+              "height": 2,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-11"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "links": [],
+    "liveNow": false,
+    "preload": false,
+    "tags": [
+      "kubernetes",
+      "infrastructure",
+      "cluster-health",
+      "sre",
+      "zabbix"
+    ],
+    "timeSettings": {
+      "timezone": "browser",
+      "from": "now-1h",
+      "to": "now",
+      "autoRefresh": "",
+      "autoRefreshIntervals": [
+        "5m",
+        "30m",
+        "1h",
+        "1d"
+      ],
+      "hideTimepicker": false,
+      "fiscalYearStartMonth": 0
+    },
+    "title": "Kubernetes Cluster Health",
+    "variables": [
+      {
+        "kind": "QueryVariable",
+        "spec": {
+          "name": "customer",
+          "current": {
+            "text": "MIZUHO",
+            "value": "MIZUHO"
+          },
+          "label": "Customer",
+          "hide": "dontHide",
+          "refresh": "onDashboardLoad",
+          "skipUrlSync": false,
+          "query": {
+            "kind": "DataQuery",
+            "group": "alexanderzobnin-zabbix-datasource",
+            "version": "v0",
+            "datasource": {
+              "name": "adyf7oz4cqvwgd"
+            },
+            "spec": {
+              "application": "",
+              "group": "/^CUSTOMER\\/([^\\/]+)/",
+              "host": "",
+              "hostTags": [],
+              "item": "",
+              "itemTag": "",
+              "queryType": "group",
+              "showDisabledItems": false
+            }
+          },
+          "regex": "/^CUSTOMER\\/(?<text>[^/]+)$/",
+          "regexApplyTo": "value",
+          "sort": "disabled",
+          "definition": "",
+          "options": [],
+          "multi": false,
+          "includeAll": false,
+          "allowCustomValue": true
+        }
+      },
+      {
+        "kind": "QueryVariable",
+        "spec": {
+          "name": "environment",
+          "current": {
+            "text": "HML",
+            "value": "CUSTOMER/MIZUHO/KUBERNETES/HML"
+          },
+          "label": "Environment",
+          "hide": "dontHide",
+          "refresh": "onDashboardLoad",
+          "skipUrlSync": false,
+          "query": {
+            "kind": "DataQuery",
+            "group": "alexanderzobnin-zabbix-datasource",
+            "version": "v0",
+            "datasource": {
+              "name": "adyf7oz4cqvwgd"
+            },
+            "spec": {
+              "application": "",
+              "group": "/^CUSTOMER\\/${customer:regex}\\/KUBERNETES\\/[^/]+\\/[^/]+$/",
+              "host": "",
+              "hostTags": [],
+              "item": "",
+              "itemTag": "",
+              "queryType": "group",
+              "showDisabledItems": false
+            }
+          },
+          "regex": "/^(?<value>CUSTOMER\\/[^/]+\\/KUBERNETES\\/(?<text>[^/]+))\\/[^/]+$/",
+          "regexApplyTo": "value",
+          "sort": "disabled",
+          "definition": "",
+          "options": [],
+          "multi": false,
+          "includeAll": false,
+          "allowCustomValue": true
+        }
+      },
+      {
+        "kind": "QueryVariable",
+        "spec": {
+          "name": "role",
+          "current": {
+            "text": "WORKER",
+            "value": "CUSTOMER/MIZUHO/KUBERNETES/HML/WORKER"
+          },
+          "label": "Role",
+          "hide": "hideVariable",
+          "refresh": "onDashboardLoad",
+          "skipUrlSync": false,
+          "query": {
+            "kind": "DataQuery",
+            "group": "alexanderzobnin-zabbix-datasource",
+            "version": "v0",
+            "datasource": {
+              "name": "adyf7oz4cqvwgd"
+            },
+            "spec": {
+              "application": "",
+              "group": "/^${environment:regex}\\/[^/]+$/",
+              "host": "",
+              "hostTags": [],
+              "item": "",
+              "itemTag": "",
+              "queryType": "group",
+              "showDisabledItems": false
+            }
+          },
+          "regex": "/^(?<value>CUSTOMER\\/[^/]+\\/KUBERNETES\\/[^/]+\\/(?<text>[^/]+))$/",
+          "regexApplyTo": "value",
+          "sort": "disabled",
+          "definition": "",
+          "options": [],
+          "multi": false,
+          "includeAll": false,
+          "allowCustomValue": true
+        }
+      },
+      {
+        "kind": "QueryVariable",
+        "spec": {
+          "name": "hostname",
+          "current": {
+            "text": "SAOS1200",
+            "value": "SAOS1200"
+          },
+          "label": "Hostname",
+          "hide": "hideVariable",
+          "refresh": "onDashboardLoad",
+          "skipUrlSync": false,
+          "query": {
+            "kind": "DataQuery",
+            "group": "alexanderzobnin-zabbix-datasource",
+            "version": "v0",
+            "datasource": {
+              "name": "adyf7oz4cqvwgd"
+            },
+            "spec": {
+              "application": "",
+              "group": "$role",
+              "host": "/.*/",
+              "hostTags": [],
+              "item": "",
+              "itemTag": "",
+              "queryType": "host",
+              "showDisabledItems": false
+            }
+          },
+          "regex": "",
+          "regexApplyTo": "value",
+          "sort": "disabled",
+          "definition": "",
+          "options": [],
+          "multi": false,
+          "includeAll": false,
+          "allowCustomValue": true
+        }
+      },
+      {
+        "kind": "CustomVariable",
+        "spec": {
+          "name": "threshold_enabled",
+          "query": "OFF,ON",
+          "current": {
+            "text": "OFF",
+            "value": "OFF"
+          },
+          "options": [],
+          "multi": false,
+          "includeAll": false,
+          "hide": "hideVariable",
+          "skipUrlSync": false,
+          "allowCustomValue": true,
+          "valuesFormat": "csv"
+        }
+      }
+    ],
+    "preferences": {
+      "layout": {
+        "kind": "AutoGridLayout",
+        "spec": {
+          "maxColumnCount": 3,
+          "columnWidthMode": "standard",
+          "rowHeightMode": "standard",
+          "items": []
+        }
+      }
+    }
+  }
+}

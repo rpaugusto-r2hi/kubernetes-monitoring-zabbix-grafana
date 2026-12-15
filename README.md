@@ -1,79 +1,94 @@
 # Kubernetes Infrastructure Monitoring
 
-**Lightweight Kubernetes monitoring with Zabbix and Grafana.**
+**From infrastructure metrics to executive visibility.**
 
-A monitoring architecture designed to provide infrastructure, cluster and executive visibility across Kubernetes environments without requiring application instrumentation or an additional monitoring stack.
+![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?logo=kubernetes&logoColor=white)
+![Zabbix](https://img.shields.io/badge/Zabbix-6.0-red)
+![Grafana](https://img.shields.io/badge/Grafana-Observability-orange)
+![Status](https://img.shields.io/badge/Status-Development-blue)
 
-## Project Overview
+[Português](README.pt-BR.md)
 
-This project addresses the challenge of transforming Kubernetes infrastructure metrics into actionable operational and management insights.
+## Overview
 
-The architecture combines native Zabbix Agent 2 capabilities, Kubernetes API collection, dependent items, Low-Level Discovery and custom Grafana dashboards.
+A lightweight Kubernetes infrastructure monitoring architecture using Zabbix Agent 2, Kubernetes API and Grafana.
+
+The project focuses on infrastructure availability, operational health, resource capacity and executive visibility without requiring application instrumentation or an additional monitoring stack.
 
 ## Key Features
 
-- Control Plane and Worker node monitoring
-- Kubernetes API readiness
-- Node readiness and resource pressure
-- Namespace lifecycle monitoring
-- Pod readiness and failure conditions
-- Local etcd member health
-- API Server certificate expiration
-- CPU, memory and filesystem capacity risk
-- Multi-environment visibility
-- Dynamic dashboard navigation
-- Monitoring coverage assessment
+- Control Plane and Worker node monitoring.
+- Kubernetes API readiness.
+- Node readiness and resource pressure.
+- Namespace lifecycle and pod health.
+- Local etcd member health.
+- API Server certificate expiration.
+- CPU, memory and filesystem capacity assessment.
+- Automated resource discovery.
+- Multi-environment monitoring.
+- Executive and operational dashboards.
 
 ## Architecture
 
-Kubernetes → Zabbix Agent 2 → Zabbix → Grafana
+Kubernetes → Zabbix Agent 2 → Zabbix Server → Grafana
 
-The solution uses centralized API collection and dependent items to reduce redundant requests and simplify monitoring configuration.
+The solution combines native agent metrics, UserParameters, Master Items, Dependent Items and Low-Level Discovery.
+
+## Monitoring Layers
+
+| Layer | Scope |
+|---|---|
+| Infrastructure | Linux resources and Kubernetes components |
+| Cluster | API, nodes, namespaces and pods |
+| Executive | Platform health, monitoring coverage and capacity risk |
 
 ## Zabbix Templates
 
-| Template | Purpose |
+| Template | Description |
 |---|---|
-| Node Base | Kubelet and Container Runtime |
-| Control Plane | Essential processes, etcd and certificates |
-| API Health | API readiness, node inventory and conditions |
-| Namespace | Namespace lifecycle and pod health |
+| Kubernetes Node Base | Kubelet and Container Runtime |
+| Kubernetes Control Plane | Essential processes, etcd and certificates |
+| Kubernetes API Health | API readiness and node conditions |
+| Kubernetes Namespace | Namespace lifecycle and pod health |
 
 ## Grafana Dashboards
 
-### Executive Overview
-
-Consolidated platform health, monitoring coverage and infrastructure capacity risk.
-
 ### Infrastructure Health
 
-Operational visibility into Linux resources and Kubernetes infrastructure components.
+Operational visibility into Kubernetes infrastructure components and Linux resources.
 
 ### Cluster Health
 
-Detailed visibility into Kubernetes API readiness, nodes, namespaces and pods.
+Monitoring of Kubernetes API readiness, node conditions, namespaces and pods.
+
+### Executive Overview
+
+Consolidated platform health and infrastructure capacity risk across multiple environments.
 
 ## Design Principles
 
-- Lightweight architecture
-- Read-only Kubernetes API access
-- No application instrumentation
-- No system.run dependency
-- Automated resource discovery
-- Separation of operational and executive monitoring
-- Explicit handling of missing or incomplete data
+- Lightweight monitoring architecture.
+- Read-only Kubernetes API access.
+- Centralized API collection.
+- No application instrumentation.
+- No system.run dependency.
+- Automated resource discovery.
+- Explicit handling of missing monitoring data.
+- Separation of operational and executive visibility.
 
 ## Documentation
 
-- Architecture
-- Installation Guide
-- Configuration Guide
-- Monitoring Strategy
-- Troubleshooting
+- [Architecture](docs/architecture.md)
+- [Installation Guide](docs/installation.md)
+- [Configuration Guide](docs/configuration.md)
+- [Monitoring Strategy](docs/monitoring-strategy.md)
+- [Troubleshooting](docs/troubleshooting.md)
 
 ## Project Status
 
-Public reference implementation. Environment-specific configuration and operational validation are required before production deployment.
+Public reference implementation under development.
+
+Environment-specific configuration, compatibility testing and operational validation are required before production deployment.
 
 ## Author
 

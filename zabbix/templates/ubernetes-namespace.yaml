@@ -1,0 +1,96 @@
+zabbix_export:
+  version: '6.0'
+  date: '2026-12-15T01:16:21Z'
+  groups:
+    - uuid: 85fb6ea444df436ab4a43e1a7eb13def
+      name: Templates/Applications/Kubernetes
+  templates:
+    - uuid: db80dd53a41746998f9e31e662aa99e1
+      template: Kubernetes Namespace Health by Zabbix Agent
+      name: Kubernetes Namespace Health by Zabbix Agent
+      description: |
+        Provides lightweight Kubernetes namespace and pod infrastructure monitoring through local Zabbix Agent UserParameters.
+        
+        Monitors namespace lifecycle, pod availability, readiness and essential container failure conditions using centralized, read-only Kubernetes API collection.
+        Designed to complement Kubernetes API Health and node infrastructure monitoring without requiring application instrumentation or APM.
+        
+        SRE Monitoring and Observability
+      groups:
+        - name: Templates/Applications/Kubernetes
+      items:
+        - uuid: 44eed278de6e4a678269cbc4bbe609cf
+          name: 'Kubernetes: Cluster namespaces data'
+          key: k8s.cluster.namespaces.get
+          delay: 5m
+          history: 1d
+          trends: '0'
+          value_type: TEXT
+          description: |
+            Collects Kubernetes namespace inventory and lifecycle status through the local Zabbix Agent UserParameter.
+            Provides the master data source for namespace discovery and cluster-level namespace indicators.
+          preprocessing:
+            - type: JAVASCRIPT
+              parameters:
+                - |
+                  var data = JSON.parse(value);
+                  
+                  if (data.kind !== "NamespaceList" || !Array.isArray(data.items)) {
+                      throw "Invalid Kubernetes NamespaceList response";
+                  }
+                  
+                  if (data.metadata && data.metadata["continue"]) {
+                      throw "Incomplete Kubernetes NamespaceList response";
+                  }
+                  
+                  var result = {
+                      summary: {
+                          total: 0,
+                          active: 0,
+                          terminating: 0,
+                          unknown: 0
+                      },
+                      namespaces: []
+                  };
+                  
+                  for (var i = 0; i < data.items.length; i++) {
+                  
+                      var item = data.items[i];
+                  
+                      var metadata = item.metadata || {};
+                      var status = item.status || {};
+                  
+                      if (!metadata.name) {
+                          throw "Namespace name unavailable";
+                      }
+                  
+                      var state = 2;
+                  
+                      if (status.phase === "Active") {
+                          state = 1;
+                      } else if (status.phase === "Terminating") {
+                          state = 0;
+                      }
+                  
+                      result.summary.total++;
+                  
+                      if (state === 1) {
+                          result.summary.active++;
+                      } else if (state === 0) {
+                          result.summary.terminating++;
+                      } else {
+                          result.summary.unknown++;
+                      }
+                  
+                      result.namespaces.push({
+                          name: metadata.name,
+                          status: state
+                      });
+                  }
+                  
+                  result.namespaces.sort(function(a, b) {
+                      return a.name.localeCompare(b.name);
+                  });
+                  
+                  return JSON.stringify(result);
+          tags:
+            - tag: component

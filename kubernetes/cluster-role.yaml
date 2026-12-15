@@ -1,0 +1,25 @@
+# Kubernetes Infrastructure Monitoring
+# Read-only monitoring permissions
+# Author: Rui Penteado
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: zabbix-monitoring-reader
+
+rules:
+  - apiGroups:
+      - ""
+    resources:
+      - nodes
+      - namespaces
+      - pods
+    verbs:
+      - get
+      - list
+
+  - nonResourceURLs:
+      - /readyz
+      - /version
+    verbs:
+      - get

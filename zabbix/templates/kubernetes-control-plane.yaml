@@ -1,0 +1,96 @@
+zabbix_export:
+  version: '6.0'
+  date: '2026-12-15T01:13:39Z'
+  groups:
+    - uuid: 85fb6ea444df436ab4a43e1a7eb13def
+      name: Templates/Applications/Kubernetes
+  templates:
+    - uuid: 939d9bba252c46e990ab43267363ae71
+      template: Kubernetes Control Plane Health by Zabbix Agent
+      name: Kubernetes Control Plane Health by Zabbix Agent
+      description: |
+        Provides lightweight infrastructure monitoring for Kubernetes Control Plane nodes, covering essential process availability, local etcd member health and API Server certificate expiration.
+        Designed to complement Kubernetes Node Base and operating system monitoring using native Zabbix agent capabilities.
+        No external scripts, remote command execution or Kubernetes API credentials are required.
+        
+        Scope: Kubernetes infrastructure health monitoring.
+        SRE Monitoring and Observability
+      templates:
+        - name: Kubernetes Node Base by Zabbix Agent
+      groups:
+        - name: Templates/Applications/Kubernetes
+      items:
+        - uuid: 3f332d2bfe4a46d185f7c0ea2a131e1c
+          name: 'Kubernetes: Etcd process count'
+          key: 'proc.num[etcd]'
+          history: 31d
+          trends: '0'
+          units: '!processes'
+          description: |
+            Returns the number of running etcd processes on the Kubernetes Control Plane node.
+            Used to detect process unavailability that may compromise cluster state management and Control Plane operations.
+          tags:
+            - tag: component
+              value: kubernetes
+            - tag: subcomponent
+              value: etcd
+          triggers:
+            - uuid: 6a04f952bea74b4d94cc5d6c2bbb1b52
+              expression: 'max(/Kubernetes Control Plane Health by Zabbix Agent/proc.num[etcd],{$K8S.PROCESS.DOWN.TIME})=0'
+              name: 'Kubernetes: Etcd process is not running'
+              priority: HIGH
+              manual_close: 'YES'
+              tags:
+                - tag: owner
+                  value: '{$K8S.OWNER}'
+                - tag: scope
+                  value: availability
+        - uuid: fdff3251c3a0447795d71aab7cf616f6
+          name: 'Kubernetes: API Server process count'
+          key: 'proc.num[kube-apiserver]'
+          history: 31d
+          trends: '0'
+          units: '!processes'
+          description: |
+            Returns the number of running Kubernetes API Server processes on the Control Plane node.
+            Used to detect local API Server process unavailability.
+          tags:
+            - tag: component
+              value: kubernetes
+            - tag: subcomponent
+              value: apiserver
+          triggers:
+            - uuid: c75aeb3b0b6c4da2b59f062857c73ef3
+              expression: 'max(/Kubernetes Control Plane Health by Zabbix Agent/proc.num[kube-apiserver],{$K8S.PROCESS.DOWN.TIME})=0'
+              name: 'Kubernetes: API Server process is not running'
+              priority: HIGH
+              manual_close: 'YES'
+              tags:
+                - tag: owner
+                  value: '{$K8S.OWNER}'
+                - tag: scope
+                  value: availability
+        - uuid: 2c5de7892ba846fea9516bb5ac264fc1
+          name: 'Kubernetes: Controller Manager process count'
+          key: 'proc.num[kube-controller-manager]'
+          history: 31d
+          trends: '0'
+          units: '!processes'
+          description: |
+            Returns the number of running Kubernetes Controller Manager processes on the Control Plane node.
+            Used to detect process unavailability that may compromise cluster resource reconciliation.
+          tags:
+            - tag: component
+              value: kubernetes
+            - tag: subcomponent
+              value: controller-manager
+          triggers:
+            - uuid: d0af7de43b0947ac85f635d48811aff8
+              expression: 'max(/Kubernetes Control Plane Health by Zabbix Agent/proc.num[kube-controller-manager],{$K8S.PROCESS.DOWN.TIME})=0'
+              name: 'Kubernetes: Controller Manager process is not running'
+              priority: HIGH
+              manual_close: 'YES'
+              tags:
+                - tag: owner
+                  value: '{$K8S.OWNER}'
+                - tag: scope

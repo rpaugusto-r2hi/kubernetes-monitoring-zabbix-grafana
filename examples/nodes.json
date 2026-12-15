@@ -1,0 +1,87 @@
+{
+  "summary": {
+    "total": 7,
+    "controllers": 3,
+    "workers": 4,
+    "ready": 7,
+    "not_ready": 0,
+    "unknown": 0,
+    "unschedulable": 0,
+    "memory_pressure": 0,
+    "disk_pressure": 0,
+    "pid_pressure": 0,
+    "network_unavailable": 0
+  },
+  "nodes": [
+    {
+      "name": "k8s-master-01",
+      "role": "CONTROL-PLANE",
+      "ready": 1,
+      "memory_pressure": 0,
+      "disk_pressure": 0,
+      "pid_pressure": 0,
+      "network_unavailable": 0,
+      "unschedulable": 0
+    },
+    {
+      "name": "k8s-master-02",
+      "role": "CONTROL-PLANE",
+      "ready": 1,
+      "memory_pressure": 0,
+      "disk_pressure": 0,
+      "pid_pressure": 0,
+      "network_unavailable": 0,
+      "unschedulable": 0
+    },
+    {
+      "name": "k8s-master-03",
+      "role": "CONTROL-PLANE",
+      "ready": 1,
+      "memory_pressure": 0,
+      "disk_pressure": 0,
+      "pid_pressure": 0,
+      "network_unavailable": 0,
+      "unschedulable": 0
+    },
+    {
+      "name": "k8s-worker-01",
+      "role": "WORKER",
+      "ready": 1,
+      "memory_pressure": 0,
+      "disk_pressure": 0,
+      "pid_pressure": 0,
+      "network_unavailable": 0,
+      "unschedulable": 0
+    },
+    {
+      "name": "k8s-worker-02",
+      "role": "WORKER",
+      "ready": 1,
+      "memory_pressure": 0,
+      "disk_pressure": 0,
+      "pid_pressure": 0,
+      "network_unavailable": 0,
+      "unschedulable": 0
+    },
+    {
+      "name": "k8s-worker-03",
+      "role": "WORKER",
+      "ready": 1,
+      "memory_pressure": 0,
+      "disk_pressure": 0,
+      "pid_pressure": 0,
+      "network_unavailable": 0,
+      "unschedulable": 0
+    },
+    {
+      "name": "k8s-worker-04",
+      "role": "WORKER",
+      "ready": 1,
+      "memory_pressure": 0,
+      "disk_pressure": 0,
+      "pid_pressure": 0,
+      "network_unavailable": 0,
+      "unschedulable": 0
+    }
+  ]
+}

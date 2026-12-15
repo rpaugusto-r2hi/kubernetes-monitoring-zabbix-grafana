@@ -1,0 +1,97 @@
+zabbix_export:
+  version: '6.0'
+  date: '2026-12-15T01:09:42Z'
+  groups:
+    - uuid: 85fb6ea444df436ab4a43e1a7eb13def
+      name: Templates/Applications/Kubernetes
+  templates:
+    - uuid: 64cab990fc804935a83f7a1d0cc97c66
+      template: Kubernetes Node Base by Zabbix Agent
+      name: Kubernetes Node Base by Zabbix Agent
+      description: |
+        Provides lightweight infrastructure monitoring for Kubernetes nodes, covering the availability of essential node-level processes, including Kubelet and Container Runtime.
+
+        Applicable to both Control Plane and Worker nodes.
+
+        Designed to complement operating system monitoring without requiring Kubernetes API access, additional collectors or application instrumentation.
+
+        Scope: Kubernetes infrastructure health monitoring.
+
+        SRE Monitoring and Observability
+      groups:
+        - name: Templates/Applications/Kubernetes
+      items:
+        - uuid: a5bf679c3e6247498b10caaeedea7ed2
+          name: 'Kubernetes: Containerd process count'
+          key: 'proc.num[containerd]'
+          history: 31d
+          trends: '0'
+          units: '!processes'
+          description: |
+            Returns the number of running containerd processes on the Kubernetes node.
+
+            Used to detect Container Runtime process unavailability, which may compromise container execution and node operations.
+          tags:
+            - tag: component
+              value: kubernetes
+            - tag: subcomponent
+              value: runtime
+          triggers:
+            - uuid: dc1d114406ce44a99c71bc85bf41e235
+              expression: 'max(/Kubernetes Node Base by Zabbix Agent/proc.num[containerd],{$K8S.PROCESS.DOWN.TIME})=0'
+              name: 'Kubernetes: Container Runtime process is not running'
+              priority: HIGH
+              description: |
+                The containerd process has not been detected during the configured evaluation period.
+
+                Container execution and Kubernetes node operations may be compromised.
+
+                Verify the Container Runtime service status and operating system conditions.
+              manual_close: 'YES'
+              tags:
+                - tag: owner
+                  value: '{$K8S.OWNER}'
+        - uuid: ed773a6f251749d58f37f65c0b1fdd9e
+          name: 'Kubernetes: Kubelet process count'
+          key: 'proc.num[kubelet]'
+          history: 31d
+          trends: '0'
+          units: '!processes'
+          description: |
+            Returns the number of running Kubelet processes on the Kubernetes node.
+
+            Used to detect Kubelet process unavailability, which may compromise node registration, pod lifecycle management and communication with the Kubernetes Control Plane.
+          tags:
+            - tag: component
+              value: kubernetes
+            - tag: subcomponent
+              value: kubelet
+          triggers:
+            - uuid: ccf688a80e9b4eca90a14f9c206cd7e7
+              expression: 'max(/Kubernetes Node Base by Zabbix Agent/proc.num[kubelet],{$K8S.PROCESS.DOWN.TIME})=0'
+              name: 'Kubernetes: Kubelet process is not running'
+              priority: HIGH
+              description: |
+                The Kubelet process has not been detected during the configured evaluation period.
+
+                Kubernetes node management and pod lifecycle operations may be compromised.
+
+                Verify the Kubelet service status and operating system conditions.
+              manual_close: 'YES'
+              tags:
+                - tag: owner
+                  value: '{$K8S.OWNER}'
+      tags:
+        - tag: class
+          value: software
+        - tag: scope
+          value: infrastructure
+        - tag: target
+          value: kubernetes
+      macros:
+        - macro: '{$K8S.PROCESS.DOWN.TIME}'
+          value: 3m
+          description: 'Evaluation period for persistent Kubernetes node process unavailability.'
+        - macro: '{$K8S.OWNER}'
+          value: infrastructure
+          description: 'Defines the operational team responsible for Kubernetes infrastructure monitoring events.'
